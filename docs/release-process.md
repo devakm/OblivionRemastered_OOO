@@ -29,7 +29,7 @@ safe to repeat, and the working tree keeps what you staged between sessions.
 | Stage | Command | Repeatable? |
 |-------|---------|-------------|
 | 1. Devlog | hand-edit `X:\dev\devnull\docs\OOO\OBR\devlog.html` (`sync_pages.py` never touches it) | yes |
-| 2. Gather plan | `py -3 scripts/gather_live.py` (dry run; tag defaults to the next alpha) | yes |
+| 2. Gather plan | `py -3 scripts/gather_live.py` (dry run; tag defaults to the next tag in the newest series, e.g. `beta2` after `beta1`; pass `--tag` to start a series) | yes |
 | 3. Gather copy | `py -3 scripts/gather_live.py --apply [--only GLOB ...]` | yes |
 | 4. Hand edits | edit text files in `release/` directly; resolve any `stale-mtime` rows | yes |
 | 5. Removals | delete `orphan` paks the gather reports (it never deletes) | once |
