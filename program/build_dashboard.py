@@ -9,7 +9,7 @@ import html as _html
 from datetime import datetime
 from pathlib import Path
 
-from .collect import (maps, milestones, pages, plots, releases, repos, runs, sessions)
+from .collect import (creatures, maps, milestones, pages, plots, releases, repos, runs, sessions)
 from .tab_id import tab_head
 
 HERE = Path(__file__).resolve().parent
@@ -144,6 +144,34 @@ def milestones_panel(env: dict) -> str:
                f'<div class=next>Every criterion for '
                f'{_html.escape(str(nxt.get("name", "")))} is MET.</div>'))
     return panel("Program", env, body)
+
+
+def creatures_panel() -> str:
+    """SpawnClone creatures: stage, readiness and flags from its Creature Tracker
+    JSON. The hub only reads it; a stale JSON shows its age and the command."""
+    env = creatures.collect()
+    d = env["data"] if env["ok"] else {}
+    e = _html.escape
+    ready = d.get("readiness_counts", {})
+    age = d.get("age_days")
+    stale = age is not None and age >= 2
+    head = (f'<p>{" · ".join(f"<b>{n}</b> {e(k.replace(chr(95), chr(32)))}" for k, n in ready.items())}'
+            f' — <a href="{e(d.get("url", ""))}">Creature Tracker</a> '
+            f'<span class="{"STALE" if stale else "stamp"}">JSON '
+            f'{"missing date" if age is None else "from today" if age < 1 else f"{age:g} days old"}</span></p>')
+    if stale:
+        head += f'<p class=stamp>Refresh: <code>{e(d.get("regen", ""))}</code></p>'
+    rows = "".join(
+        f'<tr><td>{e(c["name"])}</td><td>{e(c["stage"])}</td>'
+        f'<td class="{"MET" if c["readiness"] in ("released", "ready_for_release") else "PENDING"}">'
+        f'{e(c["readiness"].replace("_", " "))}</td>'
+        f'<td>{e(c["status"])}'
+        + ("".join(f'<br><span class=STALE>⚑ {e(f)}</span>' for f in c["flags"]))
+        + f'</td><td class=stamp>{e(c["ruling_date"])}</td></tr>'
+        for c in d.get("creatures", []))
+    body = head + ('<table><tr><th>Creature</th><th>Stage</th><th>Readiness</th><th>Status</th>'
+                   '<th>Ruling</th></tr>' + rows + '</table>' if rows else "")
+    return panel("Creatures (SpawnClone)", env, body)
 
 
 def maps_panel() -> str:
@@ -358,7 +386,7 @@ def main(out: Path | None = None) -> Path:
     ms = milestones.collect()
     annotations = ms["data"]["branches"] if ms["ok"] else {}
     out.write_text(
-        render([pages_panel(), milestones_panel(ms), maps_panel(), plots_panel(),
+        render([pages_panel(), milestones_panel(ms), creatures_panel(), maps_panel(), plots_panel(),
                 repos_panel(annotations), runs_panel(), sessions_panel()]),
         encoding="utf-8")
     return out

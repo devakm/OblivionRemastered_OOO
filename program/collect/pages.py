@@ -20,12 +20,14 @@ PROJECTS = {
     "IC": {"name": "ItemClone", "color": "#b8860b", "root": DEV / "OblivionRemastered_ItemClone"},
     "MR": {"name": "MapRender", "color": "#0f766e", "root": DEV / "OblivionRemastered_MapRender"},
     "MC": {"name": "MapClone", "color": "#3f7d20", "root": DEV / "OblivionRemastered_MapClone"},
+    "SC": {"name": "SpawnClone (creatures)", "color": "#5f8fa8",
+           "root": DEV / "OblivionRemastered_SpawnClone/work/pub"},
     "RAX": {"name": "RAX (spawn fixes)", "color": "#a8323e", "root": DEV / "RAX/docs"},
     "PUB": {"name": "devnull (published site)", "color": "#1a4d8f",
             "root": DEV / "devnull/docs/OOO"},
 }
 
-IC, MR, MC = (PROJECTS[k]["root"] for k in ("IC", "MR", "MC"))
+IC, MR, MC, SC = (PROJECTS[k]["root"] for k in ("IC", "MR", "MC", "SC"))
 OBR = PROJECTS["PUB"]["root"] / "OBR"
 # (project, kind, label, path, what it answers)
 PAGES = [
@@ -47,6 +49,10 @@ PAGES = [
      "Cave map renders and overlays, per zone"),
     ("MC", "tracker", "Phase 9 zone tracker (markdown)", MC / "docs/phase9-unify-tracker.md",
      "Map zones validated in-game, row by row"),
+    ("SC", "tracker", "Creature Tracker", SC / "creature-tracker.html",
+     "Every SpawnClone creature: stage, your last ruling, dist/ build, SyncMap rows, merged, released"),
+    ("SC", "review", "Review dash", SC / "dash/index.html",
+     "Per-creature candidates and rounds with your rulings"),
     ("RAX", "report", "OOO Spawn Danger heatmap + creature catalog", DEV / "RAX/docs/ooo-spawn-heatmap.html",
      "Where every creature and NPC spawns and how dangerous spawns are, by player level and place; "
      "filter by creature, family, origin or list"),
