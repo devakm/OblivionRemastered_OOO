@@ -13,7 +13,7 @@ DEV = Path(r"X:\dev")
 REPOS = [DEV / n for n in (
     "OblivionRemastered_ItemClone", "OblivionRemastered_MapClone",
     "OblivionRemastered_OOO", "OblivionRemastered_CrashTools",
-    "OblivionRemastered_PluginTools", "OblivionRemastered_SCDA_message_patcher",
+    "OblivionRemastered_PluginTools", "OblivionRemastered_SCDA_message_patcher", "OblivionRemastered_SpawnClone",
     "devnull")]
 SHORT = {p.name: p.name.replace("OblivionRemastered_", "") for p in REPOS}
 
