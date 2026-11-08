@@ -21,6 +21,9 @@ This is the release staging planner (first built for alpha91). It does two jobs:
      map "related"   -- MapClone/ooo_exterior_foliage_config.json (cell keys ->
                                                             <key>Exterior_P)
      map ✓ status    -- MapClone/docs/phase9-unify-tracker.md (review annotation)
+     creature paks   -- SpawnClone/work/pub/creature-tracker.json (facts.paks
+                        of creatures whose readiness is ready_for_release or
+                        released)
 
 Staged gathering: every run is safe to repeat. --apply copies only files whose
 live copy is newer AND different (preserving the live mtime), so a later run
@@ -59,8 +62,9 @@ This script only GATHERS + PLANS; run release.py once everything is staged.
 Usage:
     python scripts/gather_live.py                 # dry-run, report only
     python scripts/gather_live.py --apply         # perform the copies
-    python scripts/gather_live.py --tag alpha92   # report tag (default: next alpha
-                                                  #   after the newest alphaNN tag)
+    python scripts/gather_live.py --tag beta1     # report tag (default: the next
+                                                  #   tag in the newest series,
+                                                  #   e.g. beta2 after beta1)
     python scripts/gather_live.py --apply --only '*.esp' --only '*.lua'
                                                   # stage just a subset; the rest is
                                                   #   reported as 'held'
@@ -68,7 +72,7 @@ Usage:
     python scripts/gather_live.py --report work/alpha92_gathered.json
     # Override any upstream source (defaults to the absolute paths above):
     python scripts/gather_live.py --item-tracker ... --clone-config ... \
-        --exterior-config ... --map-tracker ...
+        --exterior-config ... --map-tracker ... --creature-tracker ...
 """
 
 from __future__ import annotations
@@ -105,6 +109,12 @@ DEFAULT_EXTERIOR_CONFIG = Path(
 DEFAULT_MAP_TRACKER = Path(
     r"X:\dev\OblivionRemastered_MapClone\docs\phase9-unify-tracker.md"
 )
+DEFAULT_CREATURE_TRACKER = Path(
+    r"X:\dev\OblivionRemastered_SpawnClone\work\pub\creature-tracker.json"
+)
+CREATURE_TRACKER_SCHEMA = 1
+# A creature ships once it is ready; it keeps shipping after its first release.
+CREATURE_SHIP_READINESS = ("ready_for_release", "released")
 
 # Relative POSIX paths (from the OblivionRemastered/ root).
 MODS_DIR = "Content/Paks/~mods"
@@ -194,6 +204,31 @@ def parse_exterior_stems(path: Path) -> set[str]:
     return {f"{k}Exterior_P" for k in data if not k.startswith("_")}
 
 
+def parse_creature_pak_stems(path: Path) -> set[str]:
+    """Creature pak stems (e.g. 'GolemCreatures') from SpawnClone's tracker JSON.
+
+    Takes facts.paks[].name of every creature whose readiness is
+    ready_for_release or released. Creature ESPs in facts.esps are ignored --
+    approved ESP changes ride in the main OOO esp, like item ESPs.
+    SpawnClone regenerates the JSON (tools/gen_creature_tracker.py); this
+    script only reads it.
+    """
+    if not path.is_file():
+        _warn(f"creature tracker not found, no creature paks in ship-list: {path}")
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("schema") != CREATURE_TRACKER_SCHEMA:
+        raise SystemExit(f"creature tracker schema {data.get('schema')!r}, "
+                         f"gather_live reads {CREATURE_TRACKER_SCHEMA}: {path}")
+    return {
+        pak["name"]
+        for c in data.get("creatures", [])
+        if c.get("readiness") in CREATURE_SHIP_READINESS
+        for pak in c.get("facts", {}).get("paks", [])
+        if pak.get("name")
+    }
+
+
 def parse_map_status_alarms(path: Path) -> list[dict]:
     """Zones in the phase9 grid that are awaiting or lack in-game validation.
 
@@ -229,7 +264,8 @@ def parse_map_status_alarms(path: Path) -> list[dict]:
 
 
 def build_shiplist(item_tracker: Path, clone_config: Path,
-                   exterior_config: Path) -> tuple[dict, dict]:
+                   exterior_config: Path,
+                   creature_tracker: Path) -> tuple[dict, dict]:
     """Return (rel_path -> stem, provenance) for every ~mods pak that ships.
 
     Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/.
@@ -237,12 +273,14 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
     items = parse_item_pak_stems(item_tracker)
     maps = parse_map_clone_stems(clone_config)
     exts = parse_exterior_stems(exterior_config)
-    stems = items | maps | exts
+    creatures = parse_creature_pak_stems(creature_tracker)
+    stems = items | maps | exts | creatures
     rel_to_stem = {}
     for stem in stems:
         for ext in PAK_EXTS:
             rel_to_stem[f"{MODS_DIR}/{stem}{ext}"] = stem
-    provenance = {"item": items, "map": maps, "exterior": exts}
+    provenance = {"item": items, "map": maps, "exterior": exts,
+                  "creature": creatures}
     return rel_to_stem, provenance
 
 
@@ -447,7 +485,8 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
     print("Ship-list sources: "
           f"{len(provenance['item'])} item-set stems, "
           f"{len(provenance['map'])} dungeon maps, "
-          f"{len(provenance['exterior'])} exterior paks")
+          f"{len(provenance['exterior'])} exterior paks, "
+          f"{len(provenance['creature'])} creature paks")
     print(f"{'STATE':<18} {'PATH'}")
     print("-" * 72)
     order = {"added": 0, "updated": 1, "missing-from-live": 2, "orphan": 3,
@@ -522,16 +561,27 @@ def write_json(report_path: Path, tag: str, game_root: Path, apply: bool,
     print(f"\nReport written: {report_path}")
 
 
-def next_alpha_tag() -> str:
-    """The alpha after the newest plain alphaNN tag (variants like alpha32nex
-    are ignored). The release being gathered is always the next one."""
-    out = subprocess.run(["git", "-C", str(REPO_ROOT), "tag", "-l", "alpha*"],
+TAG_SERIES = ("alpha", "beta")   # in release order
+
+
+def next_tag(tags: list[str]) -> str:
+    """The tag after the newest plain alphaNN / betaN tag: the next number in
+    the newest series (alpha94 after alpha93, beta2 after beta1). Patches
+    (alpha92.1) and variants (alpha32nex) are ignored. Starting a new series
+    (the first beta) needs --tag."""
+    found = [(TAG_SERIES.index(m.group(1)), int(m.group(2)))
+             for t in tags if (m := re.fullmatch(r"(alpha|beta)(\d+)", t))]
+    if not found:
+        raise SystemExit("no alphaNN / betaN tags found; pass --tag explicitly")
+    series, num = max(found)
+    name = TAG_SERIES[series]
+    return f"{name}{num + 1:02d}" if name == "alpha" else f"{name}{num + 1}"
+
+
+def default_tag() -> str:
+    out = subprocess.run(["git", "-C", str(REPO_ROOT), "tag", "-l"],
                          capture_output=True, text=True, check=True).stdout
-    nums = [int(m.group(1)) for t in out.split()
-            if (m := re.fullmatch(r"alpha(\d+)", t))]
-    if not nums:
-        raise SystemExit("no alphaNN tags found; pass --tag explicitly")
-    return f"alpha{max(nums) + 1:02d}"
+    return next_tag(out.split())
 
 
 # --- CLI -------------------------------------------------------------------
@@ -543,8 +593,9 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true",
                     help="perform the copies (default: dry-run report only)")
     ap.add_argument("--tag", default=None,
-                    help="release tag for the report (default: the alpha after "
-                         "the newest alphaNN tag, e.g. alpha92 after alpha91)")
+                    help="release tag for the report (default: the next tag "
+                         "in the newest series, e.g. alpha94 after alpha93, "
+                         "beta2 after beta1)")
     ap.add_argument("--only", action="append", metavar="GLOB",
                     help="stage only added/updated files whose release-relative "
                          "path or file name matches GLOB (repeatable; "
@@ -562,6 +613,9 @@ def main(argv=None):
                     help="MapClone ooo_exterior_foliage_config.json (related paks)")
     ap.add_argument("--map-tracker", type=Path, default=DEFAULT_MAP_TRACKER,
                     help="MapClone phase9-unify-tracker.md (✓-status annotation)")
+    ap.add_argument("--creature-tracker", type=Path,
+                    default=DEFAULT_CREATURE_TRACKER,
+                    help="SpawnClone creature-tracker.json (creature-pak ship-list)")
     args = ap.parse_args(argv)
 
     game_root = args.game_root.resolve()
@@ -570,11 +624,12 @@ def main(argv=None):
     if not RELEASE_ROOT.is_dir():
         ap.error(f"release root not found: {RELEASE_ROOT}")
 
-    args.tag = args.tag or next_alpha_tag()
+    args.tag = args.tag or default_tag()
     report_path = args.report or (REPO_ROOT / "work" / f"{args.tag}_gathered.json")
 
     shiplist, provenance = build_shiplist(
-        args.item_tracker, args.clone_config, args.exterior_config)
+        args.item_tracker, args.clone_config, args.exterior_config,
+        args.creature_tracker)
     alarms = parse_map_status_alarms(args.map_tracker)
 
     entries, counts = gather(game_root, args.apply, shiplist, args.only)
