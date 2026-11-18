@@ -20,18 +20,5 @@
       "Bash(*git push --force*main*)",
       "Bash(*git push --force*master*)"
     ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": ".*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "py -3 \"X:/dev/OblivionRemastered_OOO/.claude/hooks/restrict-path.py\""
-          }
-        ]
-      }
-    ]
   }
 }
