@@ -88,7 +88,7 @@ For every binary file in `release/`, two sibling artifacts live next to it:
 
 ## Source of truth
 
-The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **read-only** for Claude (hook-enforced via `.claude/hooks/restrict-path.py`). Going forward they're only used by `backfill_v2.py` when rebuilding historical state. For new releases, you edit `release/` directly — no separate source folder needed.
+The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **read-only** for Claude (hook-enforced by the user-level workspace guard (`X:\dev\workspace-guard`)). Going forward they're only used by `backfill_v2.py` when rebuilding historical state. For new releases, you edit `release/` directly — no separate source folder needed.
 
 | Tag pattern | Branch |
 |-------------|--------|
@@ -140,9 +140,8 @@ The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **
 | `LICENSE` | GNU GPL v3.0. |
 | `.gitattributes` | Only `eol=lf` rules. No LFS routing. |
 | `.gitignore` | Excludes `dist/`, `work/`, `*.7z`, all binary extensions, `.claude/settings.local.json`. |
-| `.claude/settings.json` | Permissions + the restrict-path hook. Committed. |
+| `.claude/settings.json` | Permissions. Committed. Write limits: the user-level workspace guard (`X:\dev\workspace-guard`). |
 | `.claude/settings.local.json` | Per-user allow list. **Not** committed. |
-| `.claude/hooks/restrict-path.py` | PreToolUse hook. Hard-blocks any tool call that would write to game install or source release folders. Reads anywhere are fine. |
 | `requirements.txt` | Python deps for the parser adapter. |
 
 ## External resources
