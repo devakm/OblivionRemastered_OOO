@@ -65,25 +65,44 @@ These are the runtime components a player installs separately. **None of them ar
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
 
-The default install has no RAX config file. Without one, the fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+The default install has no RAX config file. Without one, all five fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
 
-| Fix | On by default | What it does |
-|-----|---------------|--------------|
-| Custom maps | yes | Loads the custom UE5 maps (the new `L_*_Map` dungeons). |
-| Leveled spells | yes | Works around a vanilla bug with NPCs whose spell list contains a leveled spell. |
-| Leveled lists | yes | Restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. |
-| One form per creature | yes | Gives each creature or NPC that shares a UE5 model with others its own form object, so it keeps its own name, stats and loot. To turn it off, put a `formsplit.json` containing `{ "enabled": false }` in `Mods\RAX\`. |
-| Bare-torso fix | **no** | Puts back an NPC's cuirass when the game drops it while swapping a one-piece outfit for armor (for example a Bosmer ranger woken by combat). On with `"fix": true` in `equipwatch.json` (see below). |
+| Fix | The problem | What RAX does | Turn it off |
+|-----|-------------|---------------|-------------|
+| Custom maps | OOO's new dungeons are custom UE5 maps (`L_*_Map`) that the game's asset registry does not list, so they do not load. | At game start it reads the map list in OOO's MagicLoader file `Oscuro's_Oblivion_Overhaul_CELLMAP.json` and adds each map (`[RAX][AR] Maps: add ...` lines in `UE4SS.log`). | not possible |
+| Leveled spells | NPCs and creatures can carry a leveled spell list (a spell picked by level) in their spell list. | When the game builds such an actor's spell list, RAX sends each leveled spell list on to be resolved into a real spell for that actor, and drops spell IDs that do not exist. (Antrix's fix.) | not possible |
+| Leveled lists | The remaster counts a leveled list's 8-level band down from your level. Classic Oblivion counts it down from the highest entry you qualify for. When your level falls between a list's entries, the remaster leaves out the lower entries (see the skeleton example below). | For "calculate from all levels" lists it gives the game's own picker the level of the highest entry you qualify for. The game still rolls. | not possible |
+| One form per creature | Creatures that share a 3D model show as the same creature. OOO's imps and gargoyles share one: a group of gargoyles shows as five Ancient Gargoyles, with that creature's name, stats and loot. Before the fix 20–28% of creatures showed as the wrong one. | Gives each creature or NPC its own copy of the shared form object. After the fix, 0 of 181 showed as the wrong one. | `formsplit.json` in `Mods\RAX\` containing `{ "enabled": false }` |
+| Torso fix | An NPC asleep in a one-piece outfit and woken by combat (for example OOO's Bosmer rangers) puts on greaves, gauntlets and boots but no cuirass. The chest stays bare until the sleep package ends, although the inventory shows the cuirass equipped. The game starts loading the cuirass, then cancels that load when it takes the outfit off. | Re-sends the cuirass equip that the game cancelled, through the game's own equip function. Upper body only. Results go to `UE4SS.log` as `[RAX][equipfix]` lines. | `equipwatch.json` in `Mods\RAX\` containing `{ "torso_fix": false }` |
+
+**Leveled lists example.** RAX restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. Note that the two rules only differ when your level falls between a list's entries. For example, `LL1SkeletonMelee100Pack`, the melee skeleton pack list. Its entries go up the skeleton ranks, and there's a gap between level 16 and level 26:
+
+| Entry level | Skeleton |
+|-------------|----------|
+| 1 | Skeleton |
+| 8 | Skeleton Guardian |
+| 10 | Skeleton |
+| 12 | Skeleton Hero |
+| 16 | Skeleton Champion |
+| 26 | Hero, Champion ×3, Lord |
+| 30 | Lord ×2 |
+
+At player level 22:
+
+- **Remaster:** it counts 8 levels down from your level, so 14–22. The only entry in that range is the level-16 Champion, so every pack from this list is Skeleton Champions.
+- **Classic (RAX levlist):** it counts 8 levels down from the highest entry you qualify for. That's 16, so the range is 8–16. Guardian, Skeleton, Hero and Champion come up a quarter of the time each.
+
+This holds from level 21 to 25. At 25 the remaster's range (17–25) is empty, so the game falls back to the highest entry you've reached, which is still the Champion. Between levels 17 and 20 the remaster's choice shrinks from three entries to two. With levlist on, the mix stays the same until level 26, where the next entries begin.
 
 #### Debug options (manual deploy)
 
-The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. Each file accepts `//` comments.
+The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
 
 | File | What it records | Output (under `Mods\RAX\`) |
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
 | `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
-| `equipwatch.json` | What watched NPCs equip per body slot, what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the bare-torso fix switch. | `equiplogs\equipwatch_<UTC start>.jsonl`; fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+| `equipwatch.json` | What watched NPCs equip per body slot, what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix settings (`torso_fix*`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
 
 **`spawnlog.json` keys**
 
@@ -111,7 +130,7 @@ The debug settings are **not** in the default install. They ship in the options 
 
 | Key | Test setting | Meaning |
 |-----|--------------|---------|
-| `enabled` | `true` | Turns the equipment probe on. Independent of `fix`. |
+| `enabled` | `true` | Turns the equipment probe on. Independent of `torso_fix`. |
 | `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
 | `radius` | `8000` | NPCs farther than this many Unreal units (8000 = 80 m) are not recorded. |
 | `watch` | (not set) | Base FormIDs (NPC or creature) in load-order form. Not set: the 48 OOO Bosmer camp NPCs, with OOO at load-order index `11`. If OOO has another index in your load order, list the IDs here with that index. |
@@ -120,14 +139,14 @@ The debug settings are **not** in the default install. They ship in the options 
 | `hooks` | `true` | Log the native equip and remove calls (`call` lines). |
 | `keep_files` | `5` | Newest session files kept in `equiplogs\`. |
 | `max_mb` | `50` | Per-file size cap in MB for change and call lines; snapshots are always written. |
-| `fix` | `true` | Turns the bare-torso fix on. Works with `enabled` set to `false`: for the fix without the probe, keep only `{ "fix": true }`. |
-| `fix_interval_ms` | `1000` | Fix scan period in milliseconds (100 to 10000). |
-| `fix_radius` | `12000` | Fix range in Unreal units (12000 = 120 m). |
-| `fix_check_ms` | `2000` | Milliseconds to wait after a restore before checking the slot again (250 to 30000). |
-| `fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
-| `fix_max_attempts` | `2` | Restores tried before giving up on that NPC until its upper body holds something again (1 to 5). |
+| `torso_fix` | `true` | The torso fix (on by default, also with no `equipwatch.json`). `false` turns it off. Independent of `enabled`. |
+| `torso_fix_interval_ms` | `1000` | Torso fix scan period in milliseconds (100 to 10000). |
+| `torso_fix_radius` | `12000` | Torso fix range in Unreal units (12000 = 120 m). |
+| `torso_fix_check_ms` | `2000` | Milliseconds to wait after re-sending the cuirass before checking the upper-body slot again (250 to 30000). |
+| `torso_fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
+| `torso_fix_max_attempts` | `2` | Re-sends tried before giving up on that NPC until its upper body holds something again (1 to 5). |
 
-A key that is not in the file takes the value in the *Test setting* column, except `enabled`, `fix` and `rng_trace`, which are off when missing.
+A key that is not in the file takes the value in the *Test setting* column, except `enabled` and `rng_trace`, which are off when missing. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
 
 ### Optional compatibility patches
 

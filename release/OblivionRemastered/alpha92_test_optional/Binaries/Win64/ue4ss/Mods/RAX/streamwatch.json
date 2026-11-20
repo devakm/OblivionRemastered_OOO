@@ -1,13 +1,7 @@
 {
-  // Copy to Mods/RAX/streamwatch.json to turn the probe on.
-  // Turn on to record the "null StreamingLevels entry" crash. Off by default.
   "enabled": true,
-  // Also watch for the area object being freed and capture a short call stack.
   "delete_listener": true,
-  // Seconds of spawn history to include in a snapshot (only if spawnlog is also on).
   "spawn_history_s": 30,
-  // Radius in Unreal units for the one-shot actor sweep at snapshot time (10000 = 100 m).
   "sweep_radius": 10000,
-  // Newest session files kept in Mods/RAX/streamlogs/.
   "keep_files": 5
 }
