@@ -102,7 +102,7 @@ The debug settings are **not** in the default install. They ship in the options 
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
 | `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
-| `equipwatch.json` | What watched NPCs equip per body slot, what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix settings (`torso_fix*`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 40 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix settings (`torso_fix*`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
 
 **`spawnlog.json` keys**
 
@@ -132,10 +132,10 @@ The debug settings are **not** in the default install. They ship in the options 
 |-----|--------------|---------|
 | `enabled` | `true` | Turns the equipment probe on. Independent of `torso_fix`. |
 | `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
-| `radius` | `8000` | NPCs farther than this many Unreal units (8000 = 80 m) are not recorded. |
-| `watch` | (not set) | Base FormIDs (NPC or creature) in load-order form. Not set: the 48 OOO Bosmer camp NPCs, with OOO at load-order index `11`. If OOO has another index in your load order, list the IDs here with that index. |
+| `radius` | `4000` | NPCs farther than this many Unreal units (4000 = 40 m) are not recorded. |
+| `watch` | `[]` | Base FormIDs (NPC or creature, from any plugin) in load-order form, for example `"11007F85"`. When `watch` and `watch_refs` are both empty, every NPC within `radius` is watched; a list watches only those NPCs. |
 | `watch_refs` | `[]` | Reference FormIDs (click the NPC in the console), watched in addition to `watch`. |
-| `all_npcs` | `false` | `true` watches every NPC within `radius` (large logs; short tests only). |
+| `all_npcs` | `false` | `true` watches every NPC within `radius` as well as the ones listed. |
 | `hooks` | `true` | Log the native equip and remove calls (`call` lines). |
 | `keep_files` | `5` | Newest session files kept in `equiplogs\`. |
 | `max_mb` | `50` | Per-file size cap in MB for change and call lines; snapshots are always written. |
