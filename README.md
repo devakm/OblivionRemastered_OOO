@@ -47,11 +47,87 @@ These are the runtime components a player installs separately. **None of them ar
 | **[TesSyncMapInjector](https://www.nexusmods.com/oblivionremastered/mods/1272)** (UE4SS Lua mod) | Reads `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` (`<TES4 FormID>=<UE5 SoftObjectPath>` lines) at load time and binds each FormID to its UE5 asset. Required to avoid invisible or missing assets and crashes when NPCs and creatures spawn, and for every new item set. |
 | **UE4SS — "UE4SS new", v3.0.1-1164 or later** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for one exact UE4SS version (the alpha92 DLL is not safe on the old UE4SS, and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with "UE4SS new". |
 
-### Bundled UE4SS mod
+### Bundled UE4SS mod: RAX
 
-| Mod (under `…\Binaries\Win64\ue4ss\Mods\`) | Role |
-|--------------------------------------------|------|
-| `RAX/` | Ships inside the OOORF archive (UE4SS must be installed first). Loads the custom UE5 maps (the new `L_*_Map` dungeons). Native DLL built for "UE4SS new" v3.0.1-1164; do not use it with any other UE4SS version. |
+`RAX` (Remastered Adjustments & eXtensions, under `…\Binaries\Win64\ue4ss\Mods\RAX\`) ships inside the OOORF archive. It is a native DLL (`dlls\main.dll`) built for "UE4SS new" v3.0.1-1164; do not use it with any other UE4SS version.
+
+#### Easy setup
+
+1. Install "UE4SS new" (see *Required* above).
+2. Install the OOORF archive. RAX is in it; there is nothing to copy and nothing to configure.
+3. Start the game once and open `…\Binaries\Win64\ue4ss\UE4SS.log`. Look for these lines:
+
+   ```text
+   [RAX] build <git sha>
+   [RAX][levlist] classic level band on
+   [RAX][formsplit] one form object per creature on
+   ```
+
+   No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
+
+The default install has no RAX config file. Without one, the fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+
+| Fix | On by default | What it does |
+|-----|---------------|--------------|
+| Custom maps | yes | Loads the custom UE5 maps (the new `L_*_Map` dungeons). |
+| Leveled spells | yes | Works around a vanilla bug with NPCs whose spell list contains a leveled spell. |
+| Leveled lists | yes | Restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. |
+| One form per creature | yes | Gives each creature or NPC that shares a UE5 model with others its own form object, so it keeps its own name, stats and loot. To turn it off, put a `formsplit.json` containing `{ "enabled": false }` in `Mods\RAX\`. |
+| Bare-torso fix | **no** | Puts back an NPC's cuirass when the game drops it while swapping a one-piece outfit for armor (for example a Bosmer ranger woken by combat). On with `"fix": true` in `equipwatch.json` (see below). |
+
+#### Debug options (manual deploy)
+
+The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. Each file accepts `//` comments.
+
+| File | What it records | Output (under `Mods\RAX\`) |
+|------|-----------------|----------------------------|
+| `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
+| `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
+| `equipwatch.json` | What watched NPCs equip per body slot, what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the bare-torso fix switch. | `equiplogs\equipwatch_<UTC start>.jsonl`; fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+
+**`spawnlog.json` keys**
+
+| Key | Test setting | Meaning |
+|-----|--------------|---------|
+| `enabled` | `true` | Turns the spawn logger on. |
+| `interval_ms` | `1000` | How often to look for new spawns, in milliseconds (minimum 200). |
+| `include_npcs` | `true` | Also log NPCs (bandits, marauders, rangers), not only creatures. |
+| `track_radius` | `10000` | Also write `track_*.csv`: your position and every creature or NPC within this many Unreal units (10000 = 100 m), with position, dead/alive state and shown name. `0` turns the track off. |
+| `rng_trace` | `true` | Also record every leveled-list roll and the game's `rand`/`srand` use (`rnglog_*.csv`). Hooks game functions by address; large logs. Set `false` unless you test spawn randomness. |
+| `watch_form` | (not set) | Editor ID of a UE5 form (for example `"CreatureImp"`). Puts a hardware breakpoint on its FormID and logs the game code that writes and reads it (`formwatch_*.csv`). Leave empty unless you test the same-model spawn collapse. |
+| `output_dir` | `"spawnlogs"` | Folder under `Mods\RAX\` for the logs. |
+
+**`streamwatch.json` keys**
+
+| Key | Test setting | Meaning |
+|-----|--------------|---------|
+| `enabled` | `true` | Turns the probe on. |
+| `delete_listener` | `true` | Also watch for the area object being freed and capture a short call stack. |
+| `spawn_history_s` | `30` | Seconds of spawn history in a snapshot (only if `spawnlog` is also on). |
+| `sweep_radius` | `10000` | Radius in Unreal units for the actor sweep at snapshot time (10000 = 100 m). |
+| `keep_files` | `5` | Newest session files kept in `streamlogs\`. |
+
+**`equipwatch.json` keys**
+
+| Key | Test setting | Meaning |
+|-----|--------------|---------|
+| `enabled` | `true` | Turns the equipment probe on. Independent of `fix`. |
+| `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
+| `radius` | `8000` | NPCs farther than this many Unreal units (8000 = 80 m) are not recorded. |
+| `watch` | (not set) | Base FormIDs (NPC or creature) in load-order form. Not set: the 48 OOO Bosmer camp NPCs, with OOO at load-order index `11`. If OOO has another index in your load order, list the IDs here with that index. |
+| `watch_refs` | `[]` | Reference FormIDs (click the NPC in the console), watched in addition to `watch`. |
+| `all_npcs` | `false` | `true` watches every NPC within `radius` (large logs; short tests only). |
+| `hooks` | `true` | Log the native equip and remove calls (`call` lines). |
+| `keep_files` | `5` | Newest session files kept in `equiplogs\`. |
+| `max_mb` | `50` | Per-file size cap in MB for change and call lines; snapshots are always written. |
+| `fix` | `true` | Turns the bare-torso fix on. Works with `enabled` set to `false`: for the fix without the probe, keep only `{ "fix": true }`. |
+| `fix_interval_ms` | `1000` | Fix scan period in milliseconds (100 to 10000). |
+| `fix_radius` | `12000` | Fix range in Unreal units (12000 = 120 m). |
+| `fix_check_ms` | `2000` | Milliseconds to wait after a restore before checking the slot again (250 to 30000). |
+| `fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
+| `fix_max_attempts` | `2` | Restores tried before giving up on that NPC until its upper body holds something again (1 to 5). |
+
+A key that is not in the file takes the value in the *Test setting* column, except `enabled`, `fix` and `rng_trace`, which are off when missing.
 
 ### Optional compatibility patches
 
