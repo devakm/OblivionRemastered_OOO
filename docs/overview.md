@@ -47,7 +47,7 @@ Plus the **Obsidian set** (Glass-armor recolor from the sister `OblivionRemaster
 
 | Mod | What it does |
 |-----|--------------|
-| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading and the leveled-spell fix. Built for "UE4SS new" v3.0.1-1164 only. The only UE4SS mod installed by default. |
+| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, and one form object per creature that shares a UE5 model. Built for "UE4SS new" v3.0.1-1164 only. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ### Optional test mods (`OblivionRemastered/alpha92_test_optional/`)
 
@@ -57,6 +57,7 @@ From alpha92, these are **not installed by default**. They ship under `alpha92_t
 |-----|--------------|
 | `Begone/` | Removes specific actor/object references at runtime; configured by `Config/OscurosOblivionOverhaul.json`. |
 | `OOO_REFRFix/` | Fixes spawn / placement deltas for OOO references (`Scripts/spawn_deltas.lua`). |
+| `RAX/` (config files only) | RAX debug settings as used in testing: `spawnlog.json` (spawn log), `streamwatch.json` (streaming-level crash probe), `equipwatch.json` (equipment probe and the bare-torso fix switch). Copy a file into the installed `Mods/RAX/` to turn it on. |
 
 ## How a release evolves
 

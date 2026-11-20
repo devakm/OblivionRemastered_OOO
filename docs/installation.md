@@ -30,6 +30,8 @@ Download the latest `.7z` from the [GitHub Releases page](https://github.com/dev
 
 `OblivionRemastered\alpha92_test_optional\` holds UE4SS mods that are not installed by default (`Begone`, `OOO_REFRFix`). Their install tree is intact: to enable one, copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `…\Binaries\Win64\ue4ss\Mods\`.
 
+It also holds the RAX debug settings (`Mods\RAX\spawnlog.json`, `streamwatch.json`, `equipwatch.json`). RAX needs none of them: copy a file into the installed `…\Mods\RAX\` only to turn that debug option on. What each one records: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
+
 ### Optional patches
 
 To enable any OptionalPatch, **drag the relevant `.esp` from `…\Data\OptionalPatches\` up into `…\Data\`** so the engine sees it. Repeat for each you want.
@@ -51,6 +53,8 @@ After the first launch, `<game>\OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.lo
 ```
 UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
 [RAX] build 7e53ab7
+[RAX][levlist] classic level band on
+[RAX][formsplit] one form object per creature on
 [RAX][AR] Maps: add "/game/maps/interiors/..." from "Oscuro's_Oblivion_Overhaul_CELLMAP.json" (MagicLoader)
 [Lua] [BB's TesSyncMapInjector v0.1.8] --[[ Got Oblivion's Unreal Sync Map! ]]--
 [Lua] [BB's TesSyncMapInjector v0.1.8] Applying Oscuro's_Oblivion_Overhaul.ini...

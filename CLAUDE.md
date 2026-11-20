@@ -106,6 +106,7 @@ The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **
 | **No Git LFS** | The repo deliberately does not use LFS. Binaries stay out of git entirely (gitignored), distributed via GitHub Release assets. |
 | **One commit per release** | `git log` is the canonical release history. Subject = release name. |
 | **Tag every release** | Lightweight tag matching the release name. Tags are how `gh release` finds the artifact. |
+| **Debug settings ship only in the options folder** | RAX debug configs (`Mods/RAX/spawnlog.json`, `streamwatch.json`, `equipwatch.json`) live only under `release/OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/RAX/`, never in the default tree; `gather_live.py` refreshes them there from the live install. The README's RAX section documents easy setup and every key. User 2026-11-19: "I want to keep my RAX debug settings running but I don't want them to be in the default install. We have an options folder for things like this." |
 
 ## Implementation rules
 

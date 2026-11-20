@@ -1,0 +1,24 @@
+{
+  "fix": true,
+  // Copy to Mods/RAX/equipwatch.json to turn the probe on. Off by default. Guide: docs/equipwatch.md.
+  // Records what watched NPCs equip per body slot and what the game draws, to Mods/RAX/equiplogs/.
+  "enabled": true,
+  // Scan period in milliseconds (100..10000). A hooked slot call on a watched NPC rescans at once.
+  "interval_ms": 500,
+  // Unreal units from the player (8000 = 80 m). NPCs farther away are not recorded.
+  "radius": 8000,
+  // Base FormIDs (NPC_ or CREA) in load-order form. Leave this key out to watch the 48 OOO Bosmer
+  // camp NPCs (ValenZ*, ValenZ2*, ValenZ3*) with OOO at load-order index 11. If OOO has another index
+  // in your load order, list the IDs here with that index. Example: the three female rangers of camp 1.
+  // "watch": ["11007F85", "11007F89", "11007F8A"],
+  // Reference FormIDs (click the NPC in the console to see it). Watched in addition to "watch".
+  "watch_refs": [],
+  // true: watch every NPC within radius (large logs; use for a short test only).
+  "all_npcs": false,
+  // Hook EquipFormOnSlot / SetNakedOnSlot / SetSlotCovered / RefreshBodyParts (call lines).
+  "hooks": true,
+  // Newest session files kept in Mods/RAX/equiplogs/.
+  "keep_files": 5,
+  // Per-file size cap in MB for change and call lines; snapshots are always written.
+  "max_mb": 50
+}

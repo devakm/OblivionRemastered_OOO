@@ -64,6 +64,7 @@ of the archive as well.
 | **No Git LFS** | Binaries stay out of git; they are distributed as GitHub Release assets. |
 | **One commit per release** | Subject = release name; `git log` is the release history. |
 | **Tag every release** | Lightweight tag matching the release name; `gh release` finds the artifact by tag. |
+| **Debug settings ship only in the options folder** | RAX debug configs (`Mods/RAX/spawnlog.json`, `streamwatch.json`, `equipwatch.json`) live only under `release/OblivionRemastered/alpha92_test_optional/…/Mods/RAX/`, never in the default tree; `gather_live.py` refreshes them there from the live install. |
 | **Edit in place** | The repo is the source of truth for text and metadata; no wipe-and-refill. |
 | **Stable formats** | Manifests: keys sorted, 2-space indent. Inventories: each `<TYPE>.json` sorted by FormID. Paths in JSON are relative POSIX. |
 | **Merges** | Always a merge commit (`merge.ff = false`); no squash or rebase merges. |

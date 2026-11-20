@@ -62,7 +62,7 @@ These ride along *inside* the OOORS Full archive — don't install separately, b
 
 | Mod (under `…\Binaries\Win64\ue4ss\Mods\`) | Role |
 |--------------|------|
-| `RAX/` | Allows loading of custom UE5 maps (the new `L_*_Map` dungeons). Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164. Do not use it with any other UE4SS version. |
+| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band and creatures that share a UE5 model. Nothing to configure. Its debug settings (`spawnlog.json`, `streamwatch.json`, `equipwatch.json`, which also holds the bare-torso fix switch) are not installed by default: they ship in `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`; copy a file into `Mods\RAX\` to turn it on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ## Optional test UE4SS mods (manual deploy)
 
