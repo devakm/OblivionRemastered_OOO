@@ -61,6 +61,7 @@ These are the runtime components a player installs separately. **None of them ar
    [RAX] build <git sha>
    [RAX][levlist] classic level band on
    [RAX][formsplit] one form object per creature on
+   [RAX][equipfix] torso fix on (...): radius 12000, every 1000 ms, ...
    ```
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
