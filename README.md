@@ -1,38 +1,12 @@
-# Oscuro's Oblivion Overhaul Remastered FULL — Release Tracker
+# Oscuro's Oblivion Overhaul Remastered FULL
 
-> **License:** GNU General Public License v3.0 — see [`LICENSE`](LICENSE).
-> Adopted because this project depends on [Wrye Bash](https://github.com/wrye-bash/wrye-bash) (GPL v3) for TES4 plugin parsing.
-
-A version-controlled archive of every alpha / beta / release build of **Oscuro's Oblivion Overhaul Remastered FULL** (OOORF). The repo is the source of truth for the small editable parts of every release (configs, INIs, Lua, MagicLoader JSONs, tracking metadata); binaries (paks, ESPs, DLLs, etc.) live in `dist/<tag>.7z` and are uploaded as **GitHub Release assets**.
-
-For the architecture rationale + every design decision: [`docs/v2-design.md`](docs/v2-design.md).
-
-## What you get
-
-- **Editable working tree at [`release/`](release/)** — text-only mirror of the install layout. Edit JSON / INI / Lua / etc. directly in the repo.
-- **Per-binary `.md` co-files** alongside every binary — track which release shipped which SHA, with direct download URL pointing at the matching GitHub Release asset.
-- **Per-ESP `.records/` inventories** — structured per-record-type JSON files for every ESP/ESM. `git diff alpha85..alpha90 -- '*.records/'` shows actual armor / weapon / leveled-list / cell changes between any two releases.
-- **Per-release notes at [`docs/per-release/`](docs/per-release/)** — auto-generated file-level diff + ESP content diff for every tag.
-- **Manifests at [`manifests/`](manifests/)** — SHA-256 of every file (text + binary) per release; the integrity record.
-
-## How history is organized
-
-- One commit per release; commit subject = the release name (e.g. `alpha37`).
-- One git tag per release; same name.
-- Linear history on `main` from `alpha00-premerge` through the latest alpha.
-- The `alpha32nex` variant lives on `variants/alpha32nex` (forked off the `alpha32` commit).
+**Oscuro's Oblivion Overhaul Remastered FULL** (OOORF) brings Oscuro's Oblivion Overhaul to Oblivion Remastered. The first part of this page is what you need to install and play it: where to download it, what to install first, and the bundled RAX mod. The last part, [For developers: the release tracker](#for-developers-the-release-tracker), is only for people who clone this repository.
 
 ## Downloading a release
 
 Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
 
-To grab a binary that shipped with a specific historical release without downloading the whole `.7z`:
-
-```powershell
-py -3 scripts/fetch_binary.py --tag alpha75 release/.../Oscuro's_Oblivion_Overhaul.esp
-```
-
-This reads the binary's sibling `.md` co-file, downloads the matching `.7z` (cached at `work/_release_cache/`), extracts only the requested file, and verifies its SHA-256.
+Install steps: [`docs/installation.md`](docs/installation.md). What the archive contains: [`docs/overview.md`](docs/overview.md).
 
 ## Dependencies
 
@@ -61,29 +35,49 @@ These are the runtime components a player installs separately. **None of them ar
    [RAX] build <git sha>
    [RAX][levlist] classic level band on
    [RAX][formsplit] one form object per creature on
+   [RAX][equipfix] torso fix on (...): radius 12000, every 1000 ms, ...
    ```
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
 
-The default install has no RAX config file. Without one, the fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+The default install has no RAX config file. Without one, all five fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
 
-| Fix | On by default | What it does |
-|-----|---------------|--------------|
-| Custom maps | yes | Loads the custom UE5 maps (the new `L_*_Map` dungeons). |
-| Leveled spells | yes | Works around a vanilla bug with NPCs whose spell list contains a leveled spell. |
-| Leveled lists | yes | Restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. |
-| One form per creature | yes | Gives each creature or NPC that shares a UE5 model with others its own form object, so it keeps its own name, stats and loot. To turn it off, put a `formsplit.json` containing `{ "enabled": false }` in `Mods\RAX\`. |
-| Bare-torso fix | **no** | Puts back an NPC's cuirass when the game drops it while swapping a one-piece outfit for armor (for example a Bosmer ranger woken by combat). On with `"fix": true` in `equipwatch.json` (see below). |
+| Fix | The problem | What RAX does | Turn it off |
+|-----|-------------|---------------|-------------|
+| Custom maps | OOO's new dungeons are custom UE5 maps (`L_*_Map`) that the game's asset registry does not list, so they do not load. | At game start it reads the map list in OOO's MagicLoader file `Oscuro's_Oblivion_Overhaul_CELLMAP.json` and adds each map (`[RAX][AR] Maps: add ...` lines in `UE4SS.log`). | not possible |
+| Leveled spells | NPCs and creatures can carry a leveled spell list (a spell picked by level) in their spell list. | When the game builds such an actor's spell list, RAX sends each leveled spell list on to be resolved into a real spell for that actor, and drops spell IDs that do not exist. (Antrix's fix.) | not possible |
+| Leveled lists | The remaster counts a leveled list's 8-level band down from your level. Classic Oblivion counts it down from the highest entry you qualify for. When your level falls between a list's entries, the remaster leaves out the lower entries (see the skeleton example below). | For "calculate from all levels" lists it gives the game's own picker the level of the highest entry you qualify for. The game still rolls. | not possible |
+| One form per creature | Creatures that share a 3D model show as the same creature. OOO's imps and gargoyles share one: a group of gargoyles shows as five Ancient Gargoyles, with that creature's name, stats and loot. Before the fix 20–28% of creatures showed as the wrong one. | Gives each creature or NPC its own copy of the shared form object. After the fix, 0 of 181 showed as the wrong one. | `formsplit.json` in `Mods\RAX\` containing `{ "enabled": false }` |
+| Torso fix | An NPC asleep in a one-piece outfit and woken by combat (for example OOO's Bosmer rangers) puts on greaves, gauntlets and boots but no cuirass. The chest stays bare until the sleep package ends, although the inventory shows the cuirass equipped. The game starts loading the cuirass, then cancels that load when it takes the outfit off. | Re-sends the cuirass equip that the game cancelled, through the game's own equip function. Upper body only. Results go to `UE4SS.log` as `[RAX][equipfix]` lines. | `equipwatch.json` in `Mods\RAX\` containing `{ "torso_fix": false }` |
+
+**Leveled lists example.** RAX restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. Note that the two rules only differ when your level falls between a list's entries. For example, `LL1SkeletonMelee100Pack`, the melee skeleton pack list. Its entries go up the skeleton ranks, and there's a gap between level 16 and level 26:
+
+| Entry level | Skeleton |
+|-------------|----------|
+| 1 | Skeleton |
+| 8 | Skeleton Guardian |
+| 10 | Skeleton |
+| 12 | Skeleton Hero |
+| 16 | Skeleton Champion |
+| 26 | Hero, Champion ×3, Lord |
+| 30 | Lord ×2 |
+
+At player level 22:
+
+- **Remaster:** it counts 8 levels down from your level, so 14–22. The only entry in that range is the level-16 Champion, so every pack from this list is Skeleton Champions.
+- **Classic (RAX levlist):** it counts 8 levels down from the highest entry you qualify for. That's 16, so the range is 8–16. Guardian, Skeleton, Hero and Champion come up a quarter of the time each.
+
+This holds from level 21 to 25. At 25 the remaster's range (17–25) is empty, so the game falls back to the highest entry you've reached, which is still the Champion. Between levels 17 and 20 the remaster's choice shrinks from three entries to two. With levlist on, the mix stays the same until level 26, where the next entries begin.
 
 #### Debug options (manual deploy)
 
-The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. Each file accepts `//` comments.
+The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
 
 | File | What it records | Output (under `Mods\RAX\`) |
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
 | `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
-| `equipwatch.json` | What watched NPCs equip per body slot, what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the bare-torso fix switch. | `equiplogs\equipwatch_<UTC start>.jsonl`; fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 40 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix settings (`torso_fix*`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
 
 **`spawnlog.json` keys**
 
@@ -111,23 +105,23 @@ The debug settings are **not** in the default install. They ship in the options 
 
 | Key | Test setting | Meaning |
 |-----|--------------|---------|
-| `enabled` | `true` | Turns the equipment probe on. Independent of `fix`. |
+| `enabled` | `true` | Turns the equipment probe on. Independent of `torso_fix`. |
 | `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
-| `radius` | `8000` | NPCs farther than this many Unreal units (8000 = 80 m) are not recorded. |
-| `watch` | (not set) | Base FormIDs (NPC or creature) in load-order form. Not set: the 48 OOO Bosmer camp NPCs, with OOO at load-order index `11`. If OOO has another index in your load order, list the IDs here with that index. |
+| `radius` | `4000` | NPCs farther than this many Unreal units (4000 = 40 m) are not recorded. |
+| `watch` | `[]` | Base FormIDs (NPC or creature, from any plugin) in load-order form, for example `"11007F85"`. When `watch` and `watch_refs` are both empty, every NPC within `radius` is watched; a list watches only those NPCs. |
 | `watch_refs` | `[]` | Reference FormIDs (click the NPC in the console), watched in addition to `watch`. |
-| `all_npcs` | `false` | `true` watches every NPC within `radius` (large logs; short tests only). |
+| `all_npcs` | `false` | `true` watches every NPC within `radius` as well as the ones listed. |
 | `hooks` | `true` | Log the native equip and remove calls (`call` lines). |
 | `keep_files` | `5` | Newest session files kept in `equiplogs\`. |
 | `max_mb` | `50` | Per-file size cap in MB for change and call lines; snapshots are always written. |
-| `fix` | `true` | Turns the bare-torso fix on. Works with `enabled` set to `false`: for the fix without the probe, keep only `{ "fix": true }`. |
-| `fix_interval_ms` | `1000` | Fix scan period in milliseconds (100 to 10000). |
-| `fix_radius` | `12000` | Fix range in Unreal units (12000 = 120 m). |
-| `fix_check_ms` | `2000` | Milliseconds to wait after a restore before checking the slot again (250 to 30000). |
-| `fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
-| `fix_max_attempts` | `2` | Restores tried before giving up on that NPC until its upper body holds something again (1 to 5). |
+| `torso_fix` | `true` | The torso fix (on by default, also with no `equipwatch.json`). `false` turns it off. Independent of `enabled`. |
+| `torso_fix_interval_ms` | `1000` | Torso fix scan period in milliseconds (100 to 10000). |
+| `torso_fix_radius` | `12000` | Torso fix range in Unreal units (12000 = 120 m). |
+| `torso_fix_check_ms` | `2000` | Milliseconds to wait after re-sending the cuirass before checking the upper-body slot again (250 to 30000). |
+| `torso_fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
+| `torso_fix_max_attempts` | `2` | Re-sends tried before giving up on that NPC until its upper body holds something again (1 to 5). |
 
-A key that is not in the file takes the value in the *Test setting* column, except `enabled`, `fix` and `rng_trace`, which are off when missing.
+A key that is not in the file takes the value in the *Test setting* column, except `enabled` and `rng_trace`, which are off when missing. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
 
 ### Optional compatibility patches
 
@@ -148,41 +142,6 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 |-----|------|
 | `Begone/` | Test recording and debugging. Log-only from alpha92 (it suppresses nothing; ghost suppression is baked into the map paks). |
 | `OOO_REFRFix/` | Save-file migration helper for saves carrying OOO references from older alpha releases. |
-
-## Tooling at a glance
-
-```
-scripts/release.py          # cut a new release end-to-end (the user-facing command)
-scripts/backfill_v2.py      # one-shot historical rebuild from source folders
-scripts/fetch_binary.py     # grab a historical binary from its GitHub Release
-scripts/gather_live.py      # stage live-install files into release/ (dry-run default; --apply, --only)
-scripts/sync_pages.py       # diff-only preview of the devnull OBR pages (pages are hand-maintained)
-scripts/sync_syncmap.py     # generate both SyncMap variants from OOO_SyncGen source (3-gate workflow)
-scripts/publish_github.py   # standalone gh-release uploader
-scripts/build_records.py    # standalone ESP inventory writer
-scripts/diff_records.py     # standalone inventory diff renderer
-scripts/update_cofile.py    # standalone .md co-file appender
-scripts/tes4_parser.py      # Wrye Bash adapter
-scripts/_wrye_bootstrap.py  # bootstraps Wrye Bash as a library
-```
-
-See [`docs/toolchain.md`](docs/toolchain.md) for the full toolchain reference and [`docs/release-process.md`](docs/release-process.md) for the runbook.
-
-## Setup
-
-```powershell
-# 1. Python deps (runtime requirements for the parser adapter)
-py -3 -m pip install -r requirements.txt
-
-# 2. Wrye Bash checkout (GPL v3) — used as a library for TES4 parsing
-git clone https://github.com/wrye-bash/wrye-bash X:\dev\wrye-bash
-# OR set WRYE_BASH_MOPY env var if your checkout is elsewhere
-
-# 3. 7-Zip + GitHub CLI (for packaging + publishing)
-winget install 7zip.7zip
-winget install GitHub.cli
-gh auth login
-```
 
 ## Credits
 
@@ -209,3 +168,76 @@ OOORF stands on the work of many people. Thank you to:
 - **Davitto94** — feedback.
 
 Special thanks to all the [classic OOO](https://www.nexusmods.com/oblivion/mods/15256) fans and contributors over the last 20+ years.
+
+---
+
+## For developers: the release tracker
+
+Everything below is about this repository and its tools, not about playing the mod.
+
+> **License:** GNU General Public License v3.0 — see [`LICENSE`](LICENSE).
+> Adopted because this project depends on [Wrye Bash](https://github.com/wrye-bash/wrye-bash) (GPL v3) for TES4 plugin parsing.
+
+This repository is a version-controlled archive of every alpha / beta / release build of OOORF. It is the source of truth for the small editable parts of every release (configs, INIs, Lua, MagicLoader JSONs, tracking metadata); binaries (paks, ESPs, DLLs, etc.) live in `dist/<tag>.7z` and are uploaded as **GitHub Release assets**.
+
+For the architecture rationale + every design decision: [`docs/v2-design.md`](docs/v2-design.md).
+
+### What you get
+
+- **Editable working tree at [`release/`](release/)** — text-only mirror of the install layout. Edit JSON / INI / Lua / etc. directly in the repo.
+- **Per-binary `.md` co-files** alongside every binary — track which release shipped which SHA, with direct download URL pointing at the matching GitHub Release asset.
+- **Per-ESP `.records/` inventories** — structured per-record-type JSON files for every ESP/ESM. `git diff alpha85..alpha90 -- '*.records/'` shows actual armor / weapon / leveled-list / cell changes between any two releases.
+- **Per-release notes at [`docs/per-release/`](docs/per-release/)** — auto-generated file-level diff + ESP content diff for every tag.
+- **Manifests at [`manifests/`](manifests/)** — SHA-256 of every file (text + binary) per release; the integrity record.
+
+### How history is organized
+
+- One commit per release; commit subject = the release name (e.g. `alpha37`).
+- One git tag per release; same name.
+- Linear history on `main` from `alpha00-premerge` through the latest alpha.
+- The `alpha32nex` variant lives on `variants/alpha32nex` (forked off the `alpha32` commit).
+
+### Fetching one historical binary
+
+To grab a binary that shipped with a specific historical release without downloading the whole `.7z`:
+
+```powershell
+py -3 scripts/fetch_binary.py --tag alpha75 release/.../Oscuro's_Oblivion_Overhaul.esp
+```
+
+This reads the binary's sibling `.md` co-file, downloads the matching `.7z` (cached at `work/_release_cache/`), extracts only the requested file, and verifies its SHA-256.
+
+### Tooling at a glance
+
+```
+scripts/release.py          # cut a new release end-to-end (the user-facing command)
+scripts/backfill_v2.py      # one-shot historical rebuild from source folders
+scripts/fetch_binary.py     # grab a historical binary from its GitHub Release
+scripts/gather_live.py      # stage live-install files into release/ (dry-run default; --apply, --only)
+scripts/sync_pages.py       # diff-only preview of the devnull OBR pages (pages are hand-maintained)
+scripts/sync_syncmap.py     # generate both SyncMap variants from OOO_SyncGen source (3-gate workflow)
+scripts/publish_github.py   # standalone gh-release uploader
+scripts/build_records.py    # standalone ESP inventory writer
+scripts/diff_records.py     # standalone inventory diff renderer
+scripts/update_cofile.py    # standalone .md co-file appender
+scripts/tes4_parser.py      # Wrye Bash adapter
+scripts/_wrye_bootstrap.py  # bootstraps Wrye Bash as a library
+```
+
+See [`docs/toolchain.md`](docs/toolchain.md) for the full toolchain reference and [`docs/release-process.md`](docs/release-process.md) for the runbook.
+
+### Setup
+
+```powershell
+# 1. Python deps (runtime requirements for the parser adapter)
+py -3 -m pip install -r requirements.txt
+
+# 2. Wrye Bash checkout (GPL v3) — used as a library for TES4 parsing
+git clone https://github.com/wrye-bash/wrye-bash X:\dev\wrye-bash
+# OR set WRYE_BASH_MOPY env var if your checkout is elsewhere
+
+# 3. 7-Zip + GitHub CLI (for packaging + publishing)
+winget install 7zip.7zip
+winget install GitHub.cli
+gh auth login
+```
