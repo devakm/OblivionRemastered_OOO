@@ -87,6 +87,11 @@ DEFAULT_SOURCE = Path(
     r"X:/mod-tools/OOO_SyncGen/SyncGen/Overrides/Oscuro's_Oblivion_Overhaul_Overrides.ini"
 )
 
+# Rows the release ships commented out although the source (and the live
+# install) keeps them active: content still in test, whose resources the
+# release does not include. One FormID per line, `#` comments.
+DEFAULT_EXCLUDES = REPO_ROOT / "scripts" / "syncmap_release_excludes.txt"
+
 # Where each variant lands inside `release/` (or wherever --target points).
 REL_DEFAULT = Path("OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/Oscuro's_Oblivion_Overhaul.ini")
 REL_DELUXE = Path("OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini")
@@ -166,6 +171,51 @@ def swap_deluxe_to_default(deluxe_text: str) -> tuple[str, SwapResult]:
     )
 
 
+def read_excludes(path: Path) -> set[str]:
+    """FormIDs (upper-case) listed in the release exclusion file; none if absent."""
+    if not path.is_file():
+        return set()
+    out = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        token = line.split("#", 1)[0].strip()
+        if token:
+            out.add(token.upper())
+    return out
+
+
+def apply_excludes(text: str, excludes: set[str]) -> tuple[str, set[str]]:
+    """Comment out (prefix `;`) every ACTIVE row whose FormID is in `excludes`.
+    Returns the new text and the FormIDs actually found. Line endings and the
+    line count are unchanged, so the Deluxe/default pairwise diff still works."""
+    lines = text.splitlines(keepends=True)
+    hit: set[str] = set()
+    for i, raw in enumerate(lines):
+        m = FORMID_LINE_RE.match(raw.rstrip("\r\n"))
+        if m and not m.group(1) and m.group(2).upper() in excludes:
+            lines[i] = ";" + raw
+            hit.add(m.group(2).upper())
+    return "".join(lines), hit
+
+
+def release_deluxe_bytes(source: Path, excludes_path: Path) -> tuple[bytes, set[str], set[str]]:
+    """The Deluxe release ini: the source with the excluded rows commented out.
+    Returns (bytes, excludes, excludes found in the source)."""
+    excludes = read_excludes(excludes_path)
+    text, hit = apply_excludes(_read_bytes(source).decode("utf-8"), excludes)
+    return text.encode("utf-8"), excludes, hit
+
+
+def _print_excludes(excludes: set[str], hit: set[str], excludes_path: Path) -> None:
+    if not excludes:
+        return
+    print(f"  release excludes ({excludes_path.name}): {len(hit)} of {len(excludes)} "
+          f"row(s) commented out: {', '.join(sorted(hit)) or '-'}", file=sys.stderr)
+    missing = sorted(excludes - hit)
+    if missing:
+        print(f"  WARN: excluded FormID(s) with no active row in the source: "
+              f"{', '.join(missing)}", file=sys.stderr)
+
+
 def _read_bytes(path: Path) -> bytes:
     return path.read_bytes()
 
@@ -192,17 +242,21 @@ class DriftReport:
     deluxe_in_sync: bool
     default_in_sync: bool
     swap_result: SwapResult
+    excludes_path: Path
+    excludes: set[str]
+    excludes_hit: set[str]
 
     @property
     def has_drift(self) -> bool:
         return not (self.deluxe_in_sync and self.default_in_sync)
 
 
-def detect_drift(source: Path, target_root: Path) -> DriftReport:
+def detect_drift(source: Path, target_root: Path,
+                 excludes_path: Path = DEFAULT_EXCLUDES) -> DriftReport:
     if not source.is_file():
         raise SystemExit(f"source INI not found: {source}")
 
-    expected_deluxe = _read_bytes(source)
+    expected_deluxe, excludes, hit = release_deluxe_bytes(source, excludes_path)
     default_text, swap = swap_deluxe_to_default(expected_deluxe.decode("utf-8"))
     expected_default = default_text.encode("utf-8")
 
@@ -226,6 +280,9 @@ def detect_drift(source: Path, target_root: Path) -> DriftReport:
         deluxe_in_sync=deluxe_in_sync,
         default_in_sync=default_in_sync,
         swap_result=swap,
+        excludes_path=excludes_path,
+        excludes=excludes,
+        excludes_hit=hit,
     )
 
 
@@ -241,6 +298,7 @@ def _print_report(report: DriftReport, *, header: str) -> None:
               file=sys.stderr)
         for line_no, formid in report.swap_result.deluxe_actives_unmatched:
             print(f"    line {line_no}: FormID {formid}", file=sys.stderr)
+    _print_excludes(report.excludes, report.excludes_hit, report.excludes_path)
     print(f"  Deluxe target ({report.deluxe_target_path.name}): "
           f"{'matches source' if report.deluxe_in_sync else ('DRIFT' if report.deluxe_target_exists else 'MISSING')}",
           file=sys.stderr)
@@ -312,8 +370,7 @@ def _annotated_diff(default_path: Path, deluxe_path: Path, source_path: Path) ->
         out.append("Actual:   0 differing lines.")
         out.append("")
         out.append("This means the standard variant has NOT had its DEA/DEM pairs swapped.")
-        out.append("Run `sync_syncmap.py diff-fix` to regenerate the standard file from")
-        out.append("the OOO_SyncGen source with the correct swaps applied.")
+        out.append("Expected right after `sync-content`; run `sync_syncmap.py apply-swap` next.")
         return "\n".join(out)
 
     default_lines = default_bytes.decode("utf-8").splitlines()
@@ -322,8 +379,8 @@ def _annotated_diff(default_path: Path, deluxe_path: Path, source_path: Path) ->
     if len(default_lines) != len(deluxe_lines):
         out.append(f"BROKEN: line counts differ — standard={len(default_lines)} "
                    f"Deluxe={len(deluxe_lines)}.")
-        out.append("Cannot do pairwise diff with line-count mismatch. Run `diff-fix` to")
-        out.append("regenerate both files from the source-of-truth.")
+        out.append("Cannot do pairwise diff with line-count mismatch: one target is from an")
+        out.append("older source. Run `sync-content`, review, then `apply-swap`.")
         return "\n".join(out)
 
     # FormIDs that appear in a swap pair — both the DEA/DEM line AND its
@@ -363,12 +420,12 @@ def _annotated_diff(default_path: Path, deluxe_path: Path, source_path: Path) ->
         out.append("")
         out.append("DRIFT lines indicate unexpected differences between standard and Deluxe.")
         out.append("Most likely the OOO_SyncGen source has been edited and one of the targets")
-        out.append("hasn't been regenerated. Run `sync_syncmap.py diff-fix` to resync.")
+        out.append("hasn't been regenerated. Run `sync-content`, review, then `apply-swap`.")
     elif expected_pairs != expected_diff_lines:
         out.append("")
         out.append(f"WARN: only {expected_pairs} DEA/DEM swap lines present, but the source")
-        out.append(f"      expects {expected_diff_lines}. Run `diff-fix` to bring the standard")
-        out.append("      variant in line with the source.")
+        out.append(f"      expects {expected_diff_lines}. Run `sync-content`, review, then")
+        out.append("      `apply-swap` to bring the standard variant in line with the source.")
     return "\n".join(out)
 
 
@@ -376,8 +433,9 @@ def _annotated_diff(default_path: Path, deluxe_path: Path, source_path: Path) ->
 # Mode handlers
 # --------------------------------------------------------------------------- #
 
-def cmd_diff_check(source: Path, target_root: Path) -> int:
-    report = detect_drift(source, target_root)
+def cmd_diff_check(source: Path, target_root: Path,
+                   excludes_path: Path = DEFAULT_EXCLUDES) -> int:
+    report = detect_drift(source, target_root, excludes_path)
     if report.has_drift:
         _print_report(report, header="diff-check: DRIFT DETECTED")
         print(f"  → run the 3-gate fix workflow:", file=sys.stderr)
@@ -392,14 +450,15 @@ def cmd_diff_check(source: Path, target_root: Path) -> int:
     return 0
 
 
-def cmd_sync_content(source: Path, target_root: Path) -> int:
-    """Phase 1 of the 3-gate fix workflow: write source-of-truth bytes to BOTH
-    <target>/ files. After this, Deluxe and default are byte-identical (default
-    is in Deluxe orientation — DEA/DEM lines active). User reviews the auto-
-    refreshed VS Code diff (should be empty) before approving Phase 2."""
+def cmd_sync_content(source: Path, target_root: Path,
+                     excludes_path: Path = DEFAULT_EXCLUDES) -> int:
+    """Phase 1 of the 3-gate fix workflow: write source-of-truth bytes, with the
+    release-excluded rows commented out, to BOTH <target>/ files. After this,
+    Deluxe and default are byte-identical (default is in Deluxe orientation —
+    DEA/DEM lines active). User reviews the diff before approving Phase 2."""
     if not source.is_file():
         raise SystemExit(f"source INI not found: {source}")
-    expected_deluxe = _read_bytes(source)
+    expected_deluxe, excludes, hit = release_deluxe_bytes(source, excludes_path)
 
     deluxe_target = target_root / REL_DELUXE
     default_target = target_root / REL_DEFAULT
@@ -408,6 +467,7 @@ def cmd_sync_content(source: Path, target_root: Path) -> int:
           file=sys.stderr)
     print(f"  source:  {source}", file=sys.stderr)
     print(f"  target:  {target_root}", file=sys.stderr)
+    _print_excludes(excludes, hit, excludes_path)
     _write_bytes(deluxe_target, expected_deluxe)
     print(f"  WROTE Deluxe  → {deluxe_target}", file=sys.stderr)
     _write_bytes(default_target, expected_deluxe)
@@ -484,6 +544,9 @@ def main() -> int:
                         help=f"Deluxe source-of-truth INI (default: {DEFAULT_SOURCE})")
     common.add_argument("--target", type=Path, default=REPO_ROOT / "release",
                         help="Target root (default: <repo>/release/)")
+    common.add_argument("--excludes", type=Path, default=DEFAULT_EXCLUDES,
+                        help="FormIDs the release ships commented out "
+                             f"(default: {DEFAULT_EXCLUDES.relative_to(REPO_ROOT).as_posix()})")
 
     sub.add_parser("diff-check", parents=[common],
                    help="Read-only check: report drift, exit 0 if OK, 1 if drift.")
@@ -501,11 +564,12 @@ def main() -> int:
     if mode == "diff-check":
         source = getattr(args, "source", DEFAULT_SOURCE)
         target = getattr(args, "target", REPO_ROOT / "release")
-        return cmd_diff_check(source, target)
+        excludes = getattr(args, "excludes", DEFAULT_EXCLUDES)
+        return cmd_diff_check(source, target, excludes)
     if mode == "diff-show":
         return cmd_diff_show(args.source, args.target)
     if mode == "sync-content":
-        return cmd_sync_content(args.source, args.target)
+        return cmd_sync_content(args.source, args.target, args.excludes)
     if mode == "apply-swap":
         return cmd_apply_swap(args.target)
     ap.error(f"unknown mode: {mode}")

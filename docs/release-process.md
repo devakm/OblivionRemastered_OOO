@@ -50,6 +50,11 @@ Rules that keep staging safe:
 - **Gather before SyncMap.** The gather copies the Deluxe SyncMap ini from the live
   install; `sync_syncmap.py` checks both variants against the SyncGen source. Run
   the SyncMap gates after the last gather, or the gather overwrites them.
+- **Content in test stays out of the SyncMap too.** When the live install carries
+  rows for content the release does not ship (its paks are held back), list their
+  FormIDs in `scripts/syncmap_release_excludes.txt`, with the reason. `sync-content`
+  writes both variants with those rows commented out (`;`), and `diff-check` expects
+  that. Never edit the release ini by hand: `release.py` would abort on drift.
 - **Staged binaries are invisible to git** (gitignored). Text edits in `release/`
   stay uncommitted until `release.py` commits them as the release commit. While
   committing unrelated work in between, do not use `git commit -a`, `git stash`,
