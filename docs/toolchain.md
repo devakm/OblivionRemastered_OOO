@@ -10,6 +10,7 @@ For the architecture and the reasons behind it, see [`v2-design.md`](v2-design.m
 |--------|------|
 | `scripts/release.py` | **The release command.** End-to-end: check SyncMap drift → hash → parse ESPs → update co-files → write the release notes → commit + tag → build `.7z` → optionally push + `gh release create`. `--patch` builds a delta-only archive for a patch release (`alphaNN.M`); see *Patch releases* in [`release-process.md`](release-process.md). |
 | `scripts/gather_live.py` | **Staging planner.** Dry-run by default: plans which live-install files to add or update in `release/` (the ship-list comes from the ItemClone, MapClone and SpawnClone trackers). `--apply` copies; `--only GLOB` stages a subset. Safe to repeat. See *Staging a release over several sessions* in [`release-process.md`](release-process.md). |
+| `scripts/build_pakset.py` | **One OOO pak set (in test, beta1).** Merges every `release/…/~mods` container into one `OOO_P` triplet under `work/pakset/OOO_P/out/`. Each chunk is copied byte for byte; only the container header (the package list with each package's imports) is rebuilt. Gates: chunk IDs, content hashes, package-store entries, and a full unpack compared file by file. `release/` keeps the loose containers. Not yet wired into `release.py`. |
 | `scripts/sync_syncmap.py` | Generates the two SyncMap variants (default + Deluxe) from the OOO_SyncGen source INI through the 3-gate workflow (`diff-show` → `sync-content` → `apply-swap`). Rows listed in `scripts/syncmap_release_excludes.txt` (content still in test whose resources the release leaves out) ship commented out in both variants; the source and the live install keep them active. `release.py` only runs its read-only `diff-check` and aborts on drift. |
 | `scripts/sync_pages.py` | Diff-only by default: shows what it would render for the OBR pages in the devnull Pages repo. `--apply` skips pages marked `DO-NOT-REGENERATE`, which is currently all of them, so the site is updated by hand. Never commits or pushes. |
 | `scripts/publish_github.py` | Standalone `gh release create / upload` driver for publishing a single tag. Dry-run by default; `--for-real` to publish. |
@@ -76,6 +77,7 @@ of the archive as well.
 | `chardet`, `wxPython`, `lz4`, `pyyaml` | Wrye Bash transitive deps (listed in `requirements.txt`) | `py -3 -m pip install -r requirements.txt` |
 | Wrye Bash checkout | TES4 parsing (GPL v3, hence this repo's licence) | `git clone https://github.com/wrye-bash/wrye-bash X:\dev\wrye-bash` (dev branch); set `WRYE_BASH_MOPY` if elsewhere |
 | 7-Zip | Packaging | `winget install 7zip.7zip` |
+| retoc | IoStore containers (`build_pakset.py`) | Expected at `X:\mod-tools\retoc\retoc.exe` |
 | `gh` CLI | GitHub Releases | `winget install GitHub.cli` |
 
 ## External inputs

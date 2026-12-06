@@ -62,6 +62,7 @@ For every binary file in `release/`, two sibling artifacts live next to it:
 | `scripts/gather_live.py` | **Staging planner.** Dry-run by default: plans which live-install files to add/update in `release/` (ship-list from the ItemClone, MapClone and SpawnClone trackers). `--apply` copies; `--only GLOB` stages a subset. Repeatable — see *Staging a release over several sessions* in `docs/release-process.md`. |
 | `scripts/backfill_v2.py` | One-shot historical rebuild from source folders. Already run for the 89 alpha lineage; rerun only if you need to redo history. |
 | `scripts/fetch_binary.py` | Download a historical binary from a GitHub Release using its `.md` co-file as the URL index. Caches `.7z` at `work/_release_cache/<tag>.7z`. |
+| `scripts/build_pakset.py` | **One OOO pak set (in test, beta1).** Merges every `release/…/~mods` container into one `OOO_P` triplet in `work/pakset/OOO_P/out/`: raw chunks copied byte for byte, one merged container header (v3) written new. Gates: chunk IDs, `retoc list --hash`, `--store`, full unpack byte compare. The retoc `to-legacy`→`to-zen` round trip is rejected (dropped all bulk data, rewrote imports). Not yet in `release.py`. Candidate C-OOO-001. |
 | `scripts/sync_syncmap.py` | Generate the two SyncMap variants (default + Deluxe) from the OOO_SyncGen source-of-truth INI via the 3-gate workflow (`diff-show` → `sync-content` → `apply-swap`). Rows listed in `scripts/syncmap_release_excludes.txt` (content in test whose resources the release leaves out) ship commented out in both variants; the source and live install keep them. `release.py` only runs its read-only `diff-check` and aborts on drift. |
 | `scripts/sync_pages.py` | Diff-only by default: shows what it would render for the OBR pages in `X:\dev\devnull\docs\OOO\OBR\`. `--apply` skips pages marked `DO-NOT-REGENERATE` — currently all of them, so the site is **updated by hand** (checklist in `docs/release-process.md`). Never commits or pushes. |
 | `scripts/publish_github.py` | Standalone `gh release create / upload` driver for ad-hoc publishing of a single tag. Defaults to dry-run; needs `--for-real`. |
@@ -129,6 +130,7 @@ The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **
 | `lz4` | Wrye Bash transitive (BSA handling) | `py -3 -m pip install lz4` |
 | `pyyaml` | Wrye Bash transitive (LOOT parser) | `py -3 -m pip install pyyaml` |
 | `7-Zip` | Packaging | `winget install 7zip.7zip` (or have it on PATH) |
+| `retoc` | IoStore containers (`build_pakset.py`) | `X:\mod-tools\retoc\retoc.exe` |
 | `gh` CLI | GitHub Releases | `winget install GitHub.cli` |
 | Wrye Bash checkout | TES4 parsing | `git clone https://github.com/wrye-bash/wrye-bash X:\dev\wrye-bash` (dev branch); set `WRYE_BASH_MOPY` env var if elsewhere |
 
