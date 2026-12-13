@@ -59,6 +59,79 @@ def test_build_shiplist_includes_creature_triplets(tmp_path):
     assert not any("WipCreature" in k for k in shiplist)
 
 
+def test_stale_creature_tracker_recomputed_from_main(tmp_path, monkeypatch, capsys):
+    """A tracker generated on a SpawnClone branch behind main lacks main's newer
+    creatures; the gather then takes SpawnClone's own collector on main's registry."""
+    monkeypatch.setattr(gather_live, "_spawnclone_main_registry_ids",
+                        lambda root: {"snowleopard", "golems", "seducer", "wip", "old", "leopard"})
+    fresh = {"schema": 1, "creatures": TRACKER["creatures"] + [
+        _creature("leopard", "ready_for_release", ["LeopardCreature"])]}
+    monkeypatch.setattr(gather_live, "_spawnclone_collect_main", lambda root: fresh)
+    stems = gather_live.parse_creature_pak_stems(_write(tmp_path, TRACKER))
+    assert stems == {"SnowLeopardCreature", "GolemCreatures", "LeopardCreature"}
+    assert "leopard" in capsys.readouterr().err
+
+
+def test_current_creature_tracker_used_as_is(tmp_path, monkeypatch):
+    monkeypatch.setattr(gather_live, "_spawnclone_main_registry_ids",
+                        lambda root: {"snowleopard", "golems"})
+
+    def boom(root):
+        raise AssertionError("recomputed a current tracker")
+    monkeypatch.setattr(gather_live, "_spawnclone_collect_main", boom)
+    stems = gather_live.parse_creature_pak_stems(_write(tmp_path, TRACKER))
+    assert stems == {"SnowLeopardCreature", "GolemCreatures"}
+
+
+def test_stale_creature_tracker_falls_back_when_collect_fails(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(gather_live, "_spawnclone_main_registry_ids",
+                        lambda root: {"snowleopard", "golems", "leopard"})
+
+    def fail(root):
+        raise RuntimeError("no collector")
+    monkeypatch.setattr(gather_live, "_spawnclone_collect_main", fail)
+    stems = gather_live.parse_creature_pak_stems(_write(tmp_path, TRACKER))
+    assert stems == {"SnowLeopardCreature", "GolemCreatures"}
+    assert "no collector" in capsys.readouterr().err
+
+
+CAMPS = {"_comment": "x", "WestKvatch": {"paint": {}}, "Marlek": {"landscape_ops": []},
+         "Vyka": {"add_refs": []}}
+
+
+def test_camp_landscape_stems_take_painted_camps(tmp_path):
+    p = _write(tmp_path, CAMPS, "camps.json")
+    assert gather_live.parse_camp_landscape_stems(p) == {
+        "WestKvatchLandscape_P", "MarlekLandscape_P"}
+
+
+def test_navmesh_stem_read_from_build_script(tmp_path):
+    p = tmp_path / "build_exterior_navmesh.py"
+    p.write_text('    nm = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv '
+                 'else "OOOExteriorNavmesh_P"\n', encoding="utf-8")
+    assert gather_live.parse_navmesh_stems(p) == {"OOOExteriorNavmesh_P"}
+
+
+def test_navmesh_stem_missing_name_warns(tmp_path, capsys):
+    p = tmp_path / "build_exterior_navmesh.py"
+    p.write_text("print('no name here')\n", encoding="utf-8")
+    assert gather_live.parse_navmesh_stems(p) == set()
+    assert "navmesh" in capsys.readouterr().err
+
+
+def test_build_shiplist_includes_map_landscape_and_navmesh(tmp_path):
+    missing = tmp_path / "missing"
+    nav = tmp_path / "build_exterior_navmesh.py"
+    nav.write_text('x = a if "--name" in sys.argv else "OOOExteriorNavmesh_P"\n',
+                   encoding="utf-8")
+    shiplist, prov = gather_live.build_shiplist(
+        missing, missing, missing, missing,
+        camps_config=_write(tmp_path, CAMPS, "camps.json"), navmesh_script=nav)
+    assert prov["landscape"] == {"WestKvatchLandscape_P", "MarlekLandscape_P"}
+    assert prov["navmesh"] == {"OOOExteriorNavmesh_P"}
+    assert shiplist["Content/Paks/~mods/OOOExteriorNavmesh_P.utoc"] == "OOOExteriorNavmesh_P"
+
+
 RAX_OPT = "alpha92_test_optional/Binaries/Win64/ue4ss/Mods/RAX/equipwatch.json"
 RAX_LIVE = "Binaries/Win64/ue4ss/Mods/RAX/equipwatch.json"
 

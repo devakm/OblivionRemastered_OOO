@@ -44,6 +44,12 @@ Rules that keep staging safe:
   as `added` / `updated` is not staged yet. `--apply` copies only files whose live
   copy is newer *and* different, and keeps the live mtime, so a re-run picks up
   only what changed since.
+- **A new pak is staged only if a ship-list source names it.** The sources are
+  listed in [`toolchain.md`](toolchain.md) (*External resources*). A pak that is
+  installed but appears in no source is never reported, so compare the live
+  `~mods` folder with `release/` when a release adds new content. A creature
+  tracker generated on a SpawnClone branch behind `main` misses main's newer
+  creatures; the gather then warns and reads main's registry itself.
 - **`--only GLOB`** (repeatable, case-insensitive, matches the release-relative
   path or the file name) stages a subset, e.g. `--only '*.esp' --only 'WornSteel*'`.
   Everything else is reported as `held`.

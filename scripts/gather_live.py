@@ -21,9 +21,19 @@ This is the release staging planner (first built for alpha91). It does two jobs:
      map "related"   -- MapClone/ooo_exterior_foliage_config.json (cell keys ->
                                                             <key>Exterior_P)
      map ✓ status    -- MapClone/docs/phase9-unify-tracker.md (review annotation)
+     camp ground     -- MapClone/ooo_exterior_camps_config.json (camps with
+                                                            `paint` or
+                                                            `landscape_ops` ->
+                                                            <camp>Landscape_P)
+     NPC navmesh     -- MapClone/build_exterior_navmesh.py (its default --name:
+                                                            the one combined
+                                                            Tamriel navmesh pak)
      creature paks   -- SpawnClone/work/pub/creature-tracker.json (facts.paks
                         of creatures whose readiness is ready_for_release or
-                        released)
+                        released). If that JSON lacks creatures that SpawnClone
+                        main's docs/creatures.toml registers (it was generated
+                        on a branch behind main), SpawnClone's own collector is
+                        run on main's registry instead (read-only).
 
 Staged gathering: every run is safe to repeat. --apply copies only files whose
 live copy is newer AND different (preserving the live mtime), so a later run
@@ -72,7 +82,8 @@ Usage:
     python scripts/gather_live.py --report work/alpha92_gathered.json
     # Override any upstream source (defaults to the absolute paths above):
     python scripts/gather_live.py --item-tracker ... --clone-config ... \
-        --exterior-config ... --map-tracker ... --creature-tracker ...
+        --exterior-config ... --map-tracker ... --creature-tracker ... \
+        --camps-config ... --navmesh-script ...
 """
 
 from __future__ import annotations
@@ -80,11 +91,13 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
 import subprocess
 import sys
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
@@ -108,6 +121,12 @@ DEFAULT_EXTERIOR_CONFIG = Path(
 )
 DEFAULT_MAP_TRACKER = Path(
     r"X:\dev\OblivionRemastered_MapClone\docs\phase9-unify-tracker.md"
+)
+DEFAULT_CAMPS_CONFIG = Path(
+    r"X:\dev\OblivionRemastered_MapClone\ooo_exterior_camps_config.json"
+)
+DEFAULT_NAVMESH_SCRIPT = Path(
+    r"X:\dev\OblivionRemastered_MapClone\build_exterior_navmesh.py"
 )
 DEFAULT_CREATURE_TRACKER = Path(
     r"X:\dev\OblivionRemastered_SpawnClone\work\pub\creature-tracker.json"
@@ -208,6 +227,105 @@ def parse_exterior_stems(path: Path) -> set[str]:
     return {f"{k}Exterior_P" for k in data if not k.startswith("_")}
 
 
+def parse_camp_landscape_stems(path: Path) -> set[str]:
+    """Camp ground-paint pak stems (<camp>Landscape_P) from MapClone's camps config.
+
+    Every camp with a `paint` or a `landscape_ops` entry gets a ground-paint
+    container: MapClone's fix_ooo_exterior_camps.py packs it as <camp>Landscape_P.
+    """
+    if not path.is_file():
+        _warn(f"camps config not found, no camp landscape paks in ship-list: {path}")
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        f"{k}Landscape_P"
+        for k, v in data.items()
+        if not k.startswith("_") and isinstance(v, dict)
+        and ("paint" in v or "landscape_ops" in v)
+    }
+
+
+def parse_navmesh_stems(path: Path) -> set[str]:
+    """The combined Tamriel NPC navmesh pak stem (OOOExteriorNavmesh_P).
+
+    MapClone's build_exterior_navmesh.py packs every baked tile into one pak; its
+    default --name is that pak's name.
+    """
+    if not path.is_file():
+        _warn(f"navmesh build script not found, no navmesh pak in ship-list: {path}")
+        return set()
+    m = re.search(r'"--name" in sys\.argv else "([A-Za-z0-9_]+)"',
+                  path.read_text(encoding="utf-8"))
+    if not m:
+        _warn(f"navmesh pak name (default --name) not found in {path}; "
+              "no navmesh pak in ship-list")
+        return set()
+    return {m.group(1)}
+
+
+def _spawnclone_main_registry_ids(root: Path) -> set[str] | None:
+    """Creature ids in SpawnClone main's docs/creatures.toml, or None when root is
+    not a SpawnClone checkout (or has no main branch)."""
+    if not (root / "docs" / "creatures.toml").is_file():
+        return None
+    out = subprocess.run(["git", "-C", str(root), "show", "main:docs/creatures.toml"],
+                         capture_output=True, text=True, encoding="utf-8",
+                         errors="replace", timeout=30)
+    if out.returncode != 0:
+        return None
+    return set(tomllib.loads(out.stdout))
+
+
+def _spawnclone_collect_main(root: Path) -> dict:
+    """SpawnClone's own tracker collector run on main's registry. Read-only: it
+    measures dist/, the SyncMap and git, and writes nothing."""
+    reg = subprocess.run(["git", "-C", str(root), "show", "main:docs/creatures.toml"],
+                         capture_output=True, text=True, encoding="utf-8",
+                         errors="replace", timeout=30, check=True).stdout
+    tools = root / "tools"
+    sys.path.insert(0, str(tools))
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "_spawnclone_gen_creature_tracker", tools / "gen_creature_tracker.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.collect(tomllib.loads(reg))
+    finally:
+        sys.path.remove(str(tools))
+        # Drop the SpawnClone modules the collector imported (tab_id etc.), so
+        # same-named modules of this repo are not shadowed later.
+        for name, m in list(sys.modules.items()):
+            f = getattr(m, "__file__", None) or ""
+            if f and Path(f).resolve().parent == tools.resolve():
+                del sys.modules[name]
+
+
+def _current_creature_data(path: Path, data: dict) -> dict:
+    """The tracker JSON, or SpawnClone's collector on main's registry when the
+    JSON lacks creatures main registers (generated on a branch behind main)."""
+    root = path.resolve().parents[2]          # <SpawnClone>/work/pub/<file>
+    main_ids = _spawnclone_main_registry_ids(root)
+    if not main_ids:
+        return data
+    have = {c.get("id") for c in data.get("creatures", [])}
+    missing = sorted(main_ids - have)
+    if not missing:
+        return data
+    _warn(f"creature tracker lacks {len(missing)} creature(s) that SpawnClone main "
+          f"registers ({', '.join(missing)}): it was generated on a branch behind "
+          "main. Using SpawnClone's collector on main's registry instead.")
+    try:
+        fresh = _spawnclone_collect_main(root)
+    except Exception as e:  # noqa: BLE001 -- any failure falls back to the JSON
+        _warn(f"SpawnClone's collector failed ({e}); using {path.name} as it is")
+        return data
+    if fresh.get("schema") != CREATURE_TRACKER_SCHEMA:
+        _warn(f"SpawnClone's collector gave schema {fresh.get('schema')!r}; "
+              f"using {path.name} as it is")
+        return data
+    return fresh
+
+
 def parse_creature_pak_stems(path: Path) -> set[str]:
     """Creature pak stems (e.g. 'GolemCreatures') from SpawnClone's tracker JSON.
 
@@ -215,7 +333,8 @@ def parse_creature_pak_stems(path: Path) -> set[str]:
     ready_for_release or released. Creature ESPs in facts.esps are ignored --
     approved ESP changes ride in the main OOO esp, like item ESPs.
     SpawnClone regenerates the JSON (tools/gen_creature_tracker.py); this
-    script only reads it.
+    script reads it, and re-runs SpawnClone's collector on main's registry
+    only when the JSON lacks creatures main registers (_current_creature_data).
     """
     if not path.is_file():
         _warn(f"creature tracker not found, no creature paks in ship-list: {path}")
@@ -224,6 +343,7 @@ def parse_creature_pak_stems(path: Path) -> set[str]:
     if data.get("schema") != CREATURE_TRACKER_SCHEMA:
         raise SystemExit(f"creature tracker schema {data.get('schema')!r}, "
                          f"gather_live reads {CREATURE_TRACKER_SCHEMA}: {path}")
+    data = _current_creature_data(path, data)
     return {
         pak["name"]
         for c in data.get("creatures", [])
@@ -269,22 +389,28 @@ def parse_map_status_alarms(path: Path) -> list[dict]:
 
 def build_shiplist(item_tracker: Path, clone_config: Path,
                    exterior_config: Path,
-                   creature_tracker: Path) -> tuple[dict, dict]:
+                   creature_tracker: Path,
+                   camps_config: Path | None = None,
+                   navmesh_script: Path | None = None) -> tuple[dict, dict]:
     """Return (rel_path -> stem, provenance) for every ~mods pak that ships.
 
-    Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/.
+    Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/. A source
+    passed as None is skipped.
     """
     items = parse_item_pak_stems(item_tracker)
     maps = parse_map_clone_stems(clone_config)
     exts = parse_exterior_stems(exterior_config)
     creatures = parse_creature_pak_stems(creature_tracker)
-    stems = items | maps | exts | creatures
+    landscapes = parse_camp_landscape_stems(camps_config) if camps_config else set()
+    navmesh = parse_navmesh_stems(navmesh_script) if navmesh_script else set()
+    stems = items | maps | exts | creatures | landscapes | navmesh
     rel_to_stem = {}
     for stem in stems:
         for ext in PAK_EXTS:
             rel_to_stem[f"{MODS_DIR}/{stem}{ext}"] = stem
     provenance = {"item": items, "map": maps, "exterior": exts,
-                  "creature": creatures}
+                  "creature": creatures, "landscape": landscapes,
+                  "navmesh": navmesh}
     return rel_to_stem, provenance
 
 
@@ -490,6 +616,8 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           f"{len(provenance['item'])} item-set stems, "
           f"{len(provenance['map'])} dungeon maps, "
           f"{len(provenance['exterior'])} exterior paks, "
+          f"{len(provenance.get('landscape', ()))} camp landscape paks, "
+          f"{len(provenance.get('navmesh', ()))} navmesh pak, "
           f"{len(provenance['creature'])} creature paks")
     print(f"{'STATE':<18} {'PATH'}")
     print("-" * 72)
@@ -620,6 +748,12 @@ def main(argv=None):
     ap.add_argument("--creature-tracker", type=Path,
                     default=DEFAULT_CREATURE_TRACKER,
                     help="SpawnClone creature-tracker.json (creature-pak ship-list)")
+    ap.add_argument("--camps-config", type=Path, default=DEFAULT_CAMPS_CONFIG,
+                    help="MapClone ooo_exterior_camps_config.json (camp "
+                         "<camp>Landscape_P ship-list)")
+    ap.add_argument("--navmesh-script", type=Path, default=DEFAULT_NAVMESH_SCRIPT,
+                    help="MapClone build_exterior_navmesh.py (its default --name "
+                         "is the navmesh pak)")
     args = ap.parse_args(argv)
 
     game_root = args.game_root.resolve()
@@ -633,7 +767,7 @@ def main(argv=None):
 
     shiplist, provenance = build_shiplist(
         args.item_tracker, args.clone_config, args.exterior_config,
-        args.creature_tracker)
+        args.creature_tracker, args.camps_config, args.navmesh_script)
     alarms = parse_map_status_alarms(args.map_tracker)
 
     entries, counts = gather(game_root, args.apply, shiplist, args.only)
