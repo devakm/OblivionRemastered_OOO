@@ -108,6 +108,7 @@ The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **
 | **One commit per release** | `git log` is the canonical release history. Subject = release name. |
 | **Tag every release** | Lightweight tag matching the release name. Tags are how `gh release` finds the artifact. |
 | **Debug settings ship only in the options folder** | RAX debug configs (`Mods/RAX/spawnlog.json`, `streamwatch.json`, `equipwatch.json`) live only under `release/OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/RAX/`, never in the default tree; `gather_live.py` refreshes them there from the live install. The README's RAX section documents easy setup and every key. User 2026-11-19: "I want to keep my RAX debug settings running but I don't want them to be in the default install. We have an options folder for things like this." |
+| **RAX leveled-spell log lines stay on** | The `[RAX][LVSP]` lines (`PreDefer`, `Apply`, `Spell: from=…`) are on in the default install with no switch, by design; a logging audit does not propose gating them. User 2026-12-19: "The lines are already minimal useful information if something goes wrong with that fix process. It shows that RAX is working and it is not much bloat compared to the amount of things fixed" |
 
 ## Implementation rules
 

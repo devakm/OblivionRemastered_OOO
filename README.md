@@ -79,7 +79,7 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 |------|-------|
 | Game start, once | `[RAX] build`, an on or off line per fix, about 16 `Hooked` lines, and one `[RAX][AR] Maps: add` line per custom interior map (about 200 for OOO). |
 | Each custom interior load | About 7 `[RAX][AR]` lines (query, guard, load, result). |
-| An actor with an OOO leveled spell or spell | `[RAX][LVSP]` lines (`PreDefer`, `Apply`, `Spell: from=...`) for each such spell: a few hundred lines after a save loads in a busy area. No setting turns them off. |
+| An actor with an OOO leveled spell or spell | `[RAX][LVSP]` lines (`PreDefer`, `Apply`, `Spell: from=...`) for each such spell: a few hundred lines after a save loads in a busy area. They stay on by design: they show the leveled-spell fix at work, and they are what to check if a creature or NPC has a missing or wrong spell. |
 | pairfix | One line per save load, one line per bind (at most 200 of each kind), and a `last minute:` summary every 60 seconds while the game pairs actors. |
 | formsplit | Up to 50 `own copy` lines. |
 | Torso fix | 3 `[RAX][equipfix]` lines for each NPC it acts on, again when that NPC comes back within 120 m or a map loads. |
