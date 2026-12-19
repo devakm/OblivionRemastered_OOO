@@ -28,6 +28,10 @@ This is the release staging planner (first built for alpha91). It does two jobs:
      NPC navmesh     -- MapClone/build_exterior_navmesh.py (its default --name:
                                                             the one combined
                                                             Tamriel navmesh pak)
+     extra map paks  -- MapClone/ooo_release_extra_paks.json (paks no other
+                                                            MapClone source
+                                                            names; entries with
+                                                            status "ready")
      creature paks   -- SpawnClone/work/pub/creature-tracker.json (facts.paks
                         of creatures whose readiness is ready_for_release or
                         released). If that JSON lacks creatures that SpawnClone
@@ -83,7 +87,7 @@ Usage:
     # Override any upstream source (defaults to the absolute paths above):
     python scripts/gather_live.py --item-tracker ... --clone-config ... \
         --exterior-config ... --map-tracker ... --creature-tracker ... \
-        --camps-config ... --navmesh-script ...
+        --camps-config ... --navmesh-script ... --extra-paks ...
 """
 
 from __future__ import annotations
@@ -127,6 +131,9 @@ DEFAULT_CAMPS_CONFIG = Path(
 )
 DEFAULT_NAVMESH_SCRIPT = Path(
     r"X:\dev\OblivionRemastered_MapClone\build_exterior_navmesh.py"
+)
+DEFAULT_EXTRA_PAKS = Path(
+    r"X:\dev\OblivionRemastered_MapClone\ooo_release_extra_paks.json"
 )
 DEFAULT_CREATURE_TRACKER = Path(
     r"X:\dev\OblivionRemastered_SpawnClone\work\pub\creature-tracker.json"
@@ -263,6 +270,25 @@ def parse_navmesh_stems(path: Path) -> set[str]:
     return {m.group(1)}
 
 
+def parse_extra_pak_stems(path: Path) -> set[str]:
+    """Pak stems from MapClone's ooo_release_extra_paks.json with status "ready".
+
+    The file names the paks that a MapClone script outside the other sources
+    builds (camp height paks, the shared camp asset pak). Keys starting with "_"
+    are notes (including `_not_shipped`); an entry ships only when its status is
+    "ready", which MapClone sets after the user confirmed the pak in game.
+    """
+    if not path.is_file():
+        _warn(f"extra paks file not found, no extra paks in ship-list: {path}")
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        k for k, v in data.items()
+        if not k.startswith("_") and isinstance(v, dict)
+        and v.get("status") == "ready"
+    }
+
+
 def _spawnclone_main_registry_ids(root: Path) -> set[str] | None:
     """Creature ids in SpawnClone main's docs/creatures.toml, or None when root is
     not a SpawnClone checkout (or has no main branch)."""
@@ -391,7 +417,8 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
                    exterior_config: Path,
                    creature_tracker: Path,
                    camps_config: Path | None = None,
-                   navmesh_script: Path | None = None) -> tuple[dict, dict]:
+                   navmesh_script: Path | None = None,
+                   extra_paks: Path | None = None) -> tuple[dict, dict]:
     """Return (rel_path -> stem, provenance) for every ~mods pak that ships.
 
     Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/. A source
@@ -403,14 +430,15 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
     creatures = parse_creature_pak_stems(creature_tracker)
     landscapes = parse_camp_landscape_stems(camps_config) if camps_config else set()
     navmesh = parse_navmesh_stems(navmesh_script) if navmesh_script else set()
-    stems = items | maps | exts | creatures | landscapes | navmesh
+    extra = parse_extra_pak_stems(extra_paks) if extra_paks else set()
+    stems = items | maps | exts | creatures | landscapes | navmesh | extra
     rel_to_stem = {}
     for stem in stems:
         for ext in PAK_EXTS:
             rel_to_stem[f"{MODS_DIR}/{stem}{ext}"] = stem
     provenance = {"item": items, "map": maps, "exterior": exts,
                   "creature": creatures, "landscape": landscapes,
-                  "navmesh": navmesh}
+                  "navmesh": navmesh, "extra": extra}
     return rel_to_stem, provenance
 
 
@@ -618,6 +646,7 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           f"{len(provenance['exterior'])} exterior paks, "
           f"{len(provenance.get('landscape', ()))} camp landscape paks, "
           f"{len(provenance.get('navmesh', ()))} navmesh pak, "
+          f"{len(provenance.get('extra', ()))} extra map paks, "
           f"{len(provenance['creature'])} creature paks")
     print(f"{'STATE':<18} {'PATH'}")
     print("-" * 72)
@@ -754,6 +783,9 @@ def main(argv=None):
     ap.add_argument("--navmesh-script", type=Path, default=DEFAULT_NAVMESH_SCRIPT,
                     help="MapClone build_exterior_navmesh.py (its default --name "
                          "is the navmesh pak)")
+    ap.add_argument("--extra-paks", type=Path, default=DEFAULT_EXTRA_PAKS,
+                    help="MapClone ooo_release_extra_paks.json (paks no other "
+                         "MapClone source names; status \"ready\" ships)")
     args = ap.parse_args(argv)
 
     game_root = args.game_root.resolve()
@@ -767,7 +799,8 @@ def main(argv=None):
 
     shiplist, provenance = build_shiplist(
         args.item_tracker, args.clone_config, args.exterior_config,
-        args.creature_tracker, args.camps_config, args.navmesh_script)
+        args.creature_tracker, args.camps_config, args.navmesh_script,
+        args.extra_paks)
     alarms = parse_map_status_alarms(args.map_tracker)
 
     entries, counts = gather(game_root, args.apply, shiplist, args.only)

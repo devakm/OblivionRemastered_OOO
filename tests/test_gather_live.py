@@ -132,6 +132,37 @@ def test_build_shiplist_includes_map_landscape_and_navmesh(tmp_path):
     assert shiplist["Content/Paks/~mods/OOOExteriorNavmesh_P.utoc"] == "OOOExteriorNavmesh_P"
 
 
+EXTRA_PAKS = {
+    "_comment": "paks no other MapClone source names",
+    "_rule": "status ready only after the user confirmed the pak in game",
+    "ArcticCamp1Landscape_P": {"status": "ready", "build": "python build_height.py arctic1"},
+    "OOO_CampAssets": {"status": "ready", "build": "python pack_assets.py"},
+    "SnowRoofTest_P": {"status": "testing"},
+    "_not_shipped": {"ArcticWolvesNavmesh_P": "Do not ship."},
+}
+
+
+def test_extra_pak_stems_take_ready_entries_only(tmp_path):
+    p = _write(tmp_path, EXTRA_PAKS, "extra.json")
+    assert gather_live.parse_extra_pak_stems(p) == {
+        "ArcticCamp1Landscape_P", "OOO_CampAssets"}
+
+
+def test_extra_pak_stems_missing_file_warns(tmp_path, capsys):
+    assert gather_live.parse_extra_pak_stems(tmp_path / "missing.json") == set()
+    assert "extra paks" in capsys.readouterr().err
+
+
+def test_build_shiplist_includes_extra_paks(tmp_path):
+    missing = tmp_path / "missing"
+    shiplist, prov = gather_live.build_shiplist(
+        missing, missing, missing, missing,
+        extra_paks=_write(tmp_path, EXTRA_PAKS, "extra.json"))
+    assert prov["extra"] == {"ArcticCamp1Landscape_P", "OOO_CampAssets"}
+    assert shiplist["Content/Paks/~mods/OOO_CampAssets.ucas"] == "OOO_CampAssets"
+    assert "Content/Paks/~mods/SnowRoofTest_P.pak" not in shiplist
+
+
 RAX_OPT = "alpha92_test_optional/Binaries/Win64/ue4ss/Mods/RAX/equipwatch.json"
 RAX_LIVE = "Binaries/Win64/ue4ss/Mods/RAX/equipwatch.json"
 
