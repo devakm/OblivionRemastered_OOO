@@ -406,7 +406,7 @@ def to_sets(rels: list[str]) -> list[str]:
 
 def stage_install(dest: Path) -> int:
     """Make the tree a player installs: release/ without repo metadata, with the
-    three sets in place of the loose containers. Hard links, so it costs no space."""
+    three sets (hard links) in place of the loose containers."""
     bad = problems()
     if bad:
         sys.exit("pak sets are not current, run scripts/build_pakset.py:\n  " + "\n  ".join(bad))
@@ -419,7 +419,10 @@ def stage_install(dest: Path) -> int:
     todo += [(p, f"{MODS_REL}/{p.name}") for name in GROUPS for p in sorted((WORK / name / "out").iterdir())]
     for p, rel in todo:
         (dest / rel).parent.mkdir(parents=True, exist_ok=True)
-        os.link(p, dest / rel)
+        if is_loose_pak(rel):
+            os.link(p, dest / rel)          # the sets are GBs, and only work/ holds them
+        else:
+            shutil.copy2(p, dest / rel)     # a link would let an edit here change release/
         n += 1
     (dest / OLD_PAKS).write_text("\n".join(old_pak_files()) + "\n", encoding="utf-8")
     return n + 1

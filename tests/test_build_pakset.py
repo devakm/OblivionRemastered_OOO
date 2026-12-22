@@ -94,6 +94,8 @@ def test_stage_install_swaps_loose_containers_for_sets(tmp_path, monkeypatch):
     got = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
     assert got == {f"{MODS}/{n}{e}" for n in bp.GROUPS for e in bp.PAK_EXTS} | {
         "OblivionRemastered/Content/Dev/ObvData/Data/O.esp", "old_pak_files.txt"}
+    # a file edited in the install tree must not change release/
+    assert (dest / "OblivionRemastered/Content/Dev/ObvData/Data/O.esp").stat().st_nlink == 1
     old = (dest / "old_pak_files.txt").read_text(encoding="utf-8").split()
     assert "WargCreature.ucas" in old and not [f for f in old if Path(f).stem in bp.GROUPS]
 
