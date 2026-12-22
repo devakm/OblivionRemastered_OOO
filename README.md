@@ -36,12 +36,13 @@ These are the runtime components a player installs separately. **None of them ar
    [RAX][levlist] classic level band on
    [RAX][formsplit] one form object per creature on
    [RAX][pairfix] on (default, no Mods/RAX/formsplit.json): binds a NotFoundInDatatable REFR to the cooked actor with its Guid; ...
+   [RAX][equipfix] slot fix on
    [RAX][equipfix] torso fix on (...): radius 12000, every 1000 ms, ...
    ```
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
 
-The default install has no RAX config file. Without one, all six fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+The default install has no RAX config file. Without one, all seven fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
 
 | Fix | The problem | What RAX does | Turn it off |
 |-----|-------------|---------------|-------------|
@@ -51,6 +52,7 @@ The default install has no RAX config file. Without one, all six fixes below are
 | One form per creature | Creatures that share a 3D model show as the same creature. OOO's imps and gargoyles share one: a group of gargoyles shows as five Ancient Gargoyles, with that creature's name, stats and loot. Before the fix 20–28% of creatures showed as the wrong one. | Gives each creature or NPC its own copy of the shared form object. After the fix, 0 of 181 showed as the wrong one. | `formsplit.json` in `Mods\RAX\` containing `{ "enabled": false }` (pairfix stays on) |
 | Placed-actor pairing (pairfix) | The game pairs each placed reference with the UE5 actor cooked into the map, through a table that lists only base-game references. A mod reference with its own cooked actor (OOO's snow tents at the Arctic camps) finds no row, so the game spawns a second, run-time copy at the same spot: two tents in one place. | When the game is about to spawn that copy, RAX finds the cooked actor with the same ID and binds the reference to it, so nothing extra spawns. It never binds an `Oblivion.esm` reference. Results go to `UE4SS.log` as `[RAX][pairfix]` lines. | `formsplit.json` in `Mods\RAX\` containing `{ "pairfix": false }`. `{ "pairfix_rebind": false }` turns off only its rebind step. |
 | Torso fix | An NPC asleep in a one-piece outfit and woken by combat (for example OOO's Bosmer rangers) puts on greaves, gauntlets and boots but no cuirass. The chest stays bare until the sleep package ends, although the inventory shows the cuirass equipped. The game starts loading the cuirass, then cancels that load when it takes the outfit off. | Re-sends the cuirass equip that the game cancelled, through the game's own equip function. Upper body only. Results go to `UE4SS.log` as `[RAX][equipfix]` lines. | `equipwatch.json` in `Mods\RAX\` containing `{ "torso_fix": false }` |
+| Slot fix | An NPC shows one item in a body slot while the game last asked for another, for example a shirt drawn where the NPC wears a cuirass. | When a slot (helmet, head, upper body, lower body, hands, feet) shows a different item than the newest one the game requested for it, RAX sends that request again through the game's own equip function. It needs *One form per creature* on. It does not cover an outfit that fills several slots at once (a robe over a cuirass); OOO avoids that case in its item lists. | `equipwatch.json` in `Mods\RAX\` containing `{ "slot_fix": false }` |
 
 **Leveled lists example.** RAX restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. Note that the two rules only differ when your level falls between a list's entries. For example, `LL1SkeletonMelee100Pack`, the melee skeleton pack list. Its entries go up the skeleton ranks, and there's a gap between level 16 and level 26:
 
@@ -83,6 +85,7 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 | pairfix | One line per save load, one line per bind (at most 200 of each kind), and a `last minute:` summary every 60 seconds while the game pairs actors. |
 | formsplit | Up to 50 `own copy` lines. |
 | Torso fix | 3 `[RAX][equipfix]` lines for each NPC it acts on, again when that NPC comes back within 120 m or a map loads. |
+| Slot fix | A `re-sent` line and a `fixed` or `no effect` line for each slot it corrects, and a `first seen` line for an NPC whose newest equip requests name a different item than the one shown. |
 
 #### Debug options (manual deploy)
 
@@ -92,7 +95,7 @@ The debug settings are **not** in the default install. They ship in the options 
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
 | `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
-| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 40 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix settings (`torso_fix*`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 60 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix and slot fix settings (`torso_fix*`, `slot_fix`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
 
 **`spawnlog.json` keys**
 
@@ -122,7 +125,7 @@ The debug settings are **not** in the default install. They ship in the options 
 |-----|--------------|---------|
 | `enabled` | `true` | Turns the equipment probe on. Independent of `torso_fix`. |
 | `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
-| `radius` | `4000` | NPCs farther than this many Unreal units (4000 = 40 m) are not recorded (0 to 100000). |
+| `radius` | `6000` | NPCs farther than this many Unreal units (6000 = 60 m; 4000 when the key is missing) are not recorded (0 to 100000). |
 | `watch` | `[]` | Base FormIDs (NPC or creature, from any plugin) in load-order form, for example `"11007F85"`. When `watch` and `watch_refs` are both empty, every NPC within `radius` is watched; a list watches only those NPCs. |
 | `watch_refs` | `[]` | Reference FormIDs (click the NPC in the console), watched in addition to `watch`. |
 | `all_npcs` | `false` | `true` watches every NPC within `radius` as well as the ones listed. |
@@ -135,8 +138,9 @@ The debug settings are **not** in the default install. They ship in the options 
 | `torso_fix_check_ms` | `2000` | Milliseconds to wait after re-sending the cuirass before checking the upper-body slot again (250 to 30000). |
 | `torso_fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
 | `torso_fix_max_attempts` | `2` | Re-sends tried before giving up on that NPC until its upper body holds something again (1 to 5). |
+| `slot_fix` | `true` | The slot fix (on by default, also with no `equipwatch.json`). `false` turns it off. Independent of `enabled` and `torso_fix`; it uses the `torso_fix_*` interval, radius, check time and attempts. |
 
-A key that is not in the file takes the value in the *Test setting* column, except `enabled`, which is off when missing. A value out of its range is clamped to it. The files may hold `//` comments. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
+A key that is not in the file takes the value in the *Test setting* column, except `enabled`, which is off when missing, and `radius` in `equipwatch.json`. A value out of its range is clamped to it. The files may hold `//` comments. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
 
 ### Optional compatibility patches
 
