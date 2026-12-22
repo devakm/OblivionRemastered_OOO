@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""build_pakset.py -- merge the release's ~mods IoStore containers into one pak set.
+"""build_pakset.py -- merge the release's ~mods IoStore containers into three pak sets.
 
-beta1 onward installs OOO as one pak triplet (default name ``OOO_P``) instead of
-one triplet per item set, creature, dungeon map and camp. ``release/`` keeps the
-loose containers (gather_live.py refreshes them one by one from the live
-install); this script packs them into one set at build time.
+beta1 onward installs OOO as three pak triplets instead of one triplet per item
+set, creature, dungeon map and camp:
 
-Method: raw chunks, one rebuilt container header. Every chunk (package export
-data, bulk data) is copied byte for byte; only the ContainerHeader chunk -- the
-package list and each package's imports -- is written new, as the union of the
+  OOO_Maps_P       dungeon maps, camp exteriors, camp ground, NPC navmesh, camp assets
+  OOO_Items_P      armor, weapon and object art
+  OOO_Creatures_P  creature art
+
+One set per group (user, 2026-12-22): a map fix rebuilds, tests and ships the map
+set only. ``release/`` keeps the loose containers (gather_live.py refreshes them
+one by one from the live install); this script packs them at build time, and
+release.py packs the player install tree that ``stage_install`` makes from them.
+
+Method: raw chunks, one rebuilt container header per set. Every chunk (package
+export data, bulk data) is copied byte for byte; only the ContainerHeader chunk --
+the package list and each package's imports -- is written new, as the union of the
 input headers. Nothing is converted, so nothing can change in conversion.
 
   Rejected (2026-12-05 test): ``retoc to-legacy`` -> ``to-zen``. It dropped all
@@ -17,9 +24,9 @@ input headers. Nothing is converted, so nothing can change in conversion.
   its input). ``retoc pack-raw`` alone copies each input's own header chunk
   instead of merging them.
 
-Pipeline (under ``work/pakset/<name>/``):
+Pipeline for each set (under ``work/pakset/<name>/``):
 
-  1. unpack   ``retoc unpack-raw`` each ~mods container into ``raw/<stem>/``
+  1. unpack   ``retoc unpack-raw`` each of its containers into ``raw/<stem>/``
   2. merge    hard-link every non-header chunk into ``merged/chunks/``, union the
               chunk-path manifests, write the merged ContainerHeader chunk
   3. pack     ``retoc pack-raw merged/ out/<name>.utoc``; copy the .pak stub
@@ -28,21 +35,29 @@ Pipeline (under ``work/pakset/<name>/``):
               (b) content hash of every chunk (``retoc list --hash``) equal;
               (c) package-store entry of every package (``retoc list --store``) equal;
               (d) ``retoc unpack`` of the merged set equals the union of the
-                  inputs' unpacks, file for file, byte for byte (skip: --quick).
+                  inputs' unpacks, file for file, byte for byte (skip: --quick);
+              (e) ``retoc verify``.
+Then across the sets: no chunk in two sets, and together they hold every chunk of
+every release container.
 
-Priority: the name must end in ``_P``. The camp and landscape paks replace
+Priority: each name must end in ``_P``. The camp and landscape paks replace
 vanilla cells, and only a ``_P`` pak outranks the base game (knowledge OB-24).
+The three sets share one priority, which is safe because no chunk is in two sets.
+An old loose ``_P`` pak left in ~mods has the SAME priority as OOO_Maps_P, so an
+upgrade must delete the loose paks (``old_pak_files.txt``).
 
 Header format handled: signature ``IoCn``, version 3 (NoExportInfo, UE 5.3),
 no optional segments, empty name map, no localized packages or redirects (an
 all-zero tail of 24 or 32 bytes). Any other input header stops the build.
 
-Output stops at ``work/`` (or ``--out``). Nothing is written to the game install.
+Output stops at ``work/pakset/``. Nothing is written to the game install.
 
 Usage:
-  py -3 scripts/build_pakset.py                 # full build + all gates
-  py -3 scripts/build_pakset.py --quick         # skip gate (d)
-  py -3 scripts/build_pakset.py --gates-only    # re-run the gates on an existing build
+  py -3 scripts/build_pakset.py                      # build all three sets, all gates
+  py -3 scripts/build_pakset.py --group OOO_Maps_P   # build one set
+  py -3 scripts/build_pakset.py --quick              # skip gate (d); not releasable
+  py -3 scripts/build_pakset.py --gates-only         # re-run the gates on existing builds
+  py -3 scripts/build_pakset.py --stage              # only make work/pakset/install/
 """
 from __future__ import annotations
 
@@ -57,6 +72,7 @@ import struct
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -65,7 +81,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import gather_live  # noqa: E402  (MODS_DIR)
 
-MODS = REPO_ROOT / "release" / "OblivionRemastered" / Path(gather_live.MODS_DIR)
+RELEASE = REPO_ROOT / "release"
+MODS_REL = f"OblivionRemastered/{gather_live.MODS_DIR}"
+MODS = RELEASE / MODS_REL
+WORK = REPO_ROOT / "work" / "pakset"
+MANIFESTS = REPO_ROOT / "manifests"
 RETOC = Path(r"X:\mod-tools\retoc\retoc.exe")
 HEADER_TYPE = "ContainerHeader"
 PAK_EXTS = (".utoc", ".ucas", ".pak")
@@ -78,6 +98,15 @@ HEADER_VERSION = 3                 # EIoContainerHeaderVersion::NoExportInfo
 HEADER_TAIL = bytes(32)
 HEADER_TAILS_OK = (bytes(24), bytes(32))
 ENTRY_SIZE = 16                    # 2 x (int32 count, uint32 offset-from-field)
+# Set name -> file-name rule of the containers it holds. A name no rule matches
+# stops the build, so a new kind of pak cannot land in the wrong set unseen.
+GROUPS = {
+    "OOO_Maps_P": re.compile(r"_Map$|(Exterior|Landscape|Navmesh)_P$|^OOO_CampAssets$"),
+    "OOO_Items_P": re.compile(r"(Items|Materials|Activators)$|^OOOWallNotices$"),
+    "OOO_Creatures_P": re.compile(r"Creatures?$|^OOOWispColours$"),
+}
+OLD_PAKS = "old_pak_files.txt"      # archive root: loose paks an upgrade deletes
+UNPACK_JOBS = 4                    # retoc processes at a time for one set
 LIST_RE = re.compile(r"^(\S+)\s+([0-9a-f]{24})\s+(\S+)\s*(.*)$")
 
 
@@ -166,21 +195,45 @@ def container_id(name: str) -> bytes:
 
 # ---------------------------------------------------------------------- steps
 
-def inputs() -> list[Path]:
+def group_of(stem: str) -> str:
+    """The pak set that holds this loose container."""
+    hits = [name for name, rule in GROUPS.items() if rule.search(stem)]
+    if len(hits) != 1:
+        sys.exit(f"{stem}: matches {hits or 'no'} pak group; add a rule to GROUPS")
+    return hits[0]
+
+
+def inputs(name: str | None = None) -> list[Path]:
+    """Loose containers of release ~mods (of one set, when named)."""
     utocs = sorted(MODS.glob("*.utoc"))
     for u in utocs:
         for ext in (".ucas", ".pak"):
             if not u.with_suffix(ext).exists():
                 sys.exit(f"incomplete triplet: {u.with_suffix(ext).name} missing")
-    return utocs
+    return [u for u in utocs if name is None or group_of(u.stem) == name]
+
+
+def sha256(p: Path) -> str:
+    with open(p, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def input_hashes(utocs: list[Path]) -> dict[str, str]:
+    files = [u.with_suffix(e) for u in utocs for e in PAK_EXTS]
+    with ThreadPoolExecutor(8) as ex:
+        return dict(zip((f.name for f in files), ex.map(sha256, files)))
+
+
+def output_hashes(out_dir: Path) -> dict[str, dict]:
+    return {p.name: {"bytes": p.stat().st_size, "sha256": sha256(p)} for p in sorted(out_dir.iterdir())}
 
 
 def unpack(utocs: list[Path], raw: Path) -> None:
     if raw.exists():
         shutil.rmtree(raw)
     raw.mkdir(parents=True)
-    for u in utocs:
-        retoc(["unpack-raw", u, raw / u.stem])
+    with ThreadPoolExecutor(UNPACK_JOBS) as ex:
+        list(ex.map(lambda u: retoc(["unpack-raw", u, raw / u.stem]), utocs))
     print(f"  {len(utocs)} containers unpacked")
 
 
@@ -268,8 +321,8 @@ def gates(utocs: list[Path], merged_utoc: Path, root: Path, deep: bool, report: 
         for d in (a, b):
             if d.exists():
                 shutil.rmtree(d)
-        for u in utocs:
-            retoc(["unpack", u, a])
+        with ThreadPoolExecutor(UNPACK_JOBS) as ex:
+            list(ex.map(lambda u: retoc(["unpack", u, a]), utocs))
         retoc(["unpack", merged_utoc, b])
         # Paths compare case-insensitively: inputs spell one folder both ways
         # (weapons/Silver and weapons/silver); the merged directory index keeps
@@ -286,42 +339,128 @@ def gates(utocs: list[Path], merged_utoc: Path, root: Path, deep: bool, report: 
         print(f"  gate files   {'PASS' if passed else 'FAIL'}: {len(fa)} unpacked files from inputs, "
               f"{len(fb)} from merged, missing {len(missing)}, extra {len(extra)}, differ {len(differ)}")
         shutil.rmtree(a); shutil.rmtree(b)
+    verified = "verified" in retoc(["verify", merged_utoc])
+    ok &= verified
+    report["gate_verify"] = {"passed": verified}
+    print(f"  gate verify  {'PASS' if verified else 'FAIL'}")
     return ok
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--name", default="OOO_P", help="pak set name (must end in _P)")
-    ap.add_argument("--out", type=Path, default=None, help="output dir (default work/pakset/<name>/out)")
-    ap.add_argument("--gates-only", action="store_true", help="skip the build, re-run the gates")
-    ap.add_argument("--quick", action="store_true", help="skip the full unpack-and-compare gate")
-    ap.add_argument("--keep-intermediate", action="store_true", help="keep raw/ and merged/")
-    a = ap.parse_args()
-    if not a.name.endswith("_P"):
-        sys.exit(f"--name {a.name!r} must end in _P (OB-24: camps/landscapes must outrank the base game)")
+def cross_gate(report: dict) -> bool:
+    """No chunk in two sets, and the sets together hold every release chunk."""
+    want = {c for u in inputs() for c, v in list_chunks(u).items() if v[0] != HEADER_TYPE}
+    owner: dict[str, str] = {}
+    shared = []
+    for name in GROUPS:
+        for c, v in list_chunks(WORK / name / "out" / f"{name}.utoc").items():
+            if v[0] != HEADER_TYPE:
+                if c in owner:
+                    shared.append(f"{c} ({owner[c]}, {name})")
+                owner[c] = name
+    missing, extra = want - set(owner), set(owner) - want
+    ok = bool(want) and not (shared or missing or extra)
+    report["cross_gate"] = {"passed": ok, "chunks": len(want), "shared": shared[:10],
+                            "missing": len(missing), "extra": len(extra)}
+    print(f"cross gate {'PASS' if ok else 'FAIL'}: {len(want)} release chunks, in two sets "
+          f"{len(shared)}, missing {len(missing)}, extra {len(extra)}")
+    return ok
 
-    root = REPO_ROOT / "work" / "pakset" / a.name
-    out_dir = a.out or root / "out"
-    merged_utoc = out_dir / f"{a.name}.utoc"
+
+# ------------------------------------------------------- player install tree
+
+def problems() -> list[str]:
+    """Why the built sets cannot ship: not built, gates not all passed, or a release
+    container changed since the build. Empty when they are current."""
+    out = []
+    for name in GROUPS:
+        rep = WORK / name / "report.json"
+        if not rep.is_file():
+            out.append(f"{name}: not built")
+            continue
+        r = json.loads(rep.read_text(encoding="utf-8"))
+        if not (r.get("passed") and r.get("deep")):
+            out.append(f"{name}: its last build did not pass every gate")
+        now, then = input_hashes(inputs(name)), r.get("input_sha256", {})
+        changed = sorted({Path(f).stem for f in set(now) | set(then) if now.get(f) != then.get(f)})
+        if changed:
+            out.append(f"{name}: release changed since the build: {', '.join(changed)}")
+        if output_hashes(WORK / name / "out") != r.get("outputs"):
+            out.append(f"{name}: the built files differ from its report")
+    return out
+
+
+def is_loose_pak(rel: str) -> bool:
+    return rel.startswith(MODS_REL + "/") and rel.endswith(PAK_EXTS)
+
+
+def to_sets(rels: list[str]) -> list[str]:
+    """Release paths -> player paths: a loose container becomes its whole set."""
+    out = set()
+    for rel in rels:
+        if is_loose_pak(rel):
+            out |= {f"{MODS_REL}/{group_of(Path(rel).stem)}{e}" for e in PAK_EXTS}
+        else:
+            out.add(rel)
+    return sorted(out)
+
+
+def stage_install(dest: Path) -> int:
+    """Make the tree a player installs: release/ without repo metadata, with the
+    three sets in place of the loose containers. Hard links, so it costs no space."""
+    bad = problems()
+    if bad:
+        sys.exit("pak sets are not current, run scripts/build_pakset.py:\n  " + "\n  ".join(bad))
+    if dest.exists():
+        shutil.rmtree(dest)
+    n = 0
+    files = [(p, p.relative_to(RELEASE).as_posix()) for p in RELEASE.rglob("*") if p.is_file()]
+    todo = [(p, rel) for p, rel in files
+            if p.suffix != ".md" and p.name != ".gitkeep" and ".records/" not in rel and not is_loose_pak(rel)]
+    todo += [(p, f"{MODS_REL}/{p.name}") for name in GROUPS for p in sorted((WORK / name / "out").iterdir())]
+    for p, rel in todo:
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        os.link(p, dest / rel)
+        n += 1
+    (dest / OLD_PAKS).write_text("\n".join(old_pak_files()) + "\n", encoding="utf-8")
+    return n + 1
+
+
+def old_pak_files() -> list[str]:
+    """Every loose ~mods file an OOO release or this staging tree has held: what an
+    upgrade to the three sets must delete."""
+    names = {f"{u.stem}{e}" for u in inputs() for e in PAK_EXTS}
+    for m in MANIFESTS.glob("*.json"):
+        names |= {k.rsplit("/", 1)[1] for k in json.loads(m.read_text(encoding="utf-8"))
+                  if "/~mods/" in k and k.endswith(PAK_EXTS)}
+    return sorted(names - {f"{g}{e}" for g in GROUPS for e in PAK_EXTS}, key=str.lower)
+
+
+def build_group(name: str, a: argparse.Namespace) -> int:
+    root = WORK / name
+    out_dir = root / "out"
+    merged_utoc = out_dir / f"{name}.utoc"
     (root / "logs").mkdir(parents=True, exist_ok=True)
-    utocs = inputs()
-    report: dict = {"name": a.name, "inputs": [u.stem for u in utocs], "retoc": str(RETOC),
-                    "method": "raw chunks + merged container header"}
-    print(f"{len(utocs)} input containers from release ~mods -> {merged_utoc}")
+    utocs = inputs(name)
+    if not utocs:
+        sys.exit(f"{name}: no input containers")
+    report: dict = {"name": name, "inputs": [u.stem for u in utocs], "retoc": str(RETOC),
+                    "method": "raw chunks + merged container header", "deep": not a.quick,
+                    "input_sha256": input_hashes(utocs)}
+    print(f"{name}: {len(utocs)} input containers from release ~mods")
 
     if not a.gates_only:
         t0 = time.time()
         print("[1/4] unpack-raw"); unpack(utocs, root / "raw")
-        print("[2/4] merge"); merge(utocs, root / "raw", root / "merged", a.name, report)
+        print("[2/4] merge"); merge(utocs, root / "raw", root / "merged", name, report)
         print("[3/4] pack-raw")
         if out_dir.exists():
             shutil.rmtree(out_dir)
         out_dir.mkdir(parents=True)
         retoc(["pack-raw", root / "merged", merged_utoc], root / "logs" / "pack-raw.log")
-        stubs = {hashlib.sha256(u.with_suffix(".pak").read_bytes()).hexdigest() for u in utocs}
+        stubs = {sha256(u.with_suffix(".pak")) for u in utocs}
         if len(stubs) != 1:
             sys.exit(f"input .pak stubs differ ({len(stubs)} variants); cannot pick one")
-        shutil.copy2(utocs[0].with_suffix(".pak"), out_dir / f"{a.name}.pak")
+        shutil.copy2(utocs[0].with_suffix(".pak"), out_dir / f"{name}.pak")
         report["build_seconds"] = round(time.time() - t0)
         if not a.keep_intermediate:
             shutil.rmtree(root / "raw"); shutil.rmtree(root / "merged")
@@ -331,21 +470,55 @@ def main() -> int:
     print("[4/4] gates")
     ok = gates(utocs, merged_utoc, root, not a.quick, report)
     report["passed"] = ok
-    report["outputs"] = {p.name: {"bytes": p.stat().st_size,
-                                  "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-                         for p in sorted(out_dir.iterdir())}
+    report["outputs"] = output_hashes(out_dir)
     report["inputs_ucas_bytes"] = sum(u.with_suffix(".ucas").stat().st_size for u in utocs)
     (root / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
                                       encoding="utf-8")
-    # The loose files this set replaces: an install with OOO_P must not also hold
-    # these, or every asset loads from two containers.
-    (root / "replaced_files.txt").write_text(
-        "".join(f"{u.stem}{ext}\n" for u in utocs for ext in PAK_EXTS), encoding="utf-8")
     for n, v in report["outputs"].items():
-        print(f"  {n:12s} {v['bytes']:>15,d} B  sha256 {v['sha256'][:16]}")
+        print(f"  {n:22s} {v['bytes']:>15,d} B  sha256 {v['sha256'][:16]}")
     print(f"  inputs .ucas total {report['inputs_ucas_bytes']:,} B")
-    print(f"{'ALL GATES PASS' if ok else 'GATES FAILED'}  report: {root / 'report.json'}")
+    print(f"{name}: {'ALL GATES PASS' if ok else 'GATES FAILED'}")
     return 0 if ok else 1
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--group", choices=list(GROUPS), help="build one set (default: all three, in parallel)")
+    ap.add_argument("--gates-only", action="store_true", help="skip the build, re-run the gates")
+    ap.add_argument("--quick", action="store_true", help="skip the full unpack-and-compare gate (not releasable)")
+    ap.add_argument("--keep-intermediate", action="store_true", help="keep raw/ and merged/")
+    ap.add_argument("--stage", action="store_true", help="only make the player install tree")
+    a = ap.parse_args()
+    WORK.mkdir(parents=True, exist_ok=True)
+
+    if a.group:
+        return build_group(a.group, a)
+    if not a.stage:
+        # One process per set: the sets share no file, and each waits on its own retoc.
+        flags = [f for f, on in (("--gates-only", a.gates_only), ("--quick", a.quick),
+                                 ("--keep-intermediate", a.keep_intermediate)) if on]
+        for u in inputs():
+            group_of(u.stem)
+        runs = {n: subprocess.Popen([sys.executable, __file__, "--group", n] + flags, text=True,
+                                    encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                for n in GROUPS}
+        with ThreadPoolExecutor(len(runs)) as ex:
+            outs = dict(zip(runs, ex.map(lambda p: p.communicate()[0], runs.values())))
+        for n in runs:
+            print(outs[n])
+        if any(p.returncode for p in runs.values()):
+            return 1
+        cross: dict = {}
+        ok = cross_gate(cross)
+        (WORK / "cross_gate.json").write_text(json.dumps(cross, indent=2) + "\n", encoding="utf-8")
+        if not ok:
+            return 1
+    if a.quick:
+        print("--quick: gate (d) skipped, install tree not made")
+        return 0
+    n = stage_install(WORK / "install")
+    print(f"install tree: {n} files in {WORK / 'install'}")
+    return 0
 
 
 if __name__ == "__main__":

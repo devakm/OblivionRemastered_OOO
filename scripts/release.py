@@ -9,9 +9,11 @@ For one tag this script does, in order:
      (sync-content → apply-swap, with reviews between each phase). There
      is no shortcut flag — release is blocked until the workflow has
      been completed and diff-check returns 0.
-  1. Validate the working tree (no unrelated WIP).
+  1. Validate the working tree (no unrelated WIP), and that the three merged
+     pak sets of `build_pakset.py` are current with release/ (else ABORT).
   2. Hash everything in release/ (text + binaries; skipping co-files and
-     records bundles) → write manifests/<tag>.json.
+     records bundles) → write manifests/<tag>.json, and record which
+     containers each pak set holds → manifests/paksets/<tag>.json.
   3. Parse every ESP/ESM in release/ → write the matching .records/
      directory bundle.
   4. Compute SHA-256 + size for every gitignored binary and append/update
@@ -20,7 +22,9 @@ For one tag this script does, in order:
      docs/per-release/<tag>.md.
   6. git add release/ manifests/ docs/per-release/ → commit (subject =
      tag) → git tag <tag>.
-  7. Build dist/<tag>.7z from release/ EXCLUDING *.md and *.records/.
+  7. Build dist/<tag>.7z from the player install tree (work/pakset/install/):
+     release/ without *.md and *.records/, with the three pak sets in place
+     of the loose ~mods containers.
 
 If --for-real is passed, additionally:
   8. git push origin main
@@ -38,6 +42,8 @@ Usage:
     py -3 scripts/release.py alpha91 --force          # overwrite existing tag
     py -3 scripts/release.py alpha91 --skip-syncmap   # skip SyncMap regen
     py -3 scripts/release.py alpha91 --skip-records   # skip ESP inventories
+    py -3 scripts/release.py beta1 --test-archive     # only build dist/beta1-test.7z:
+                                                      #   no commit, no tag, no notes
 """
 
 from __future__ import annotations
@@ -54,6 +60,9 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import build_pakset  # noqa: E402
+
 RELEASE_DIR = REPO_ROOT / "release"
 MANIFEST_DIR = REPO_ROOT / "manifests"
 PER_RELEASE_DOC_DIR = REPO_ROOT / "docs" / "per-release"
@@ -252,6 +261,47 @@ def step_hash_manifest(tag: str, dry: bool) -> dict[str, dict]:
         out_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                             encoding="utf-8")
     return manifest
+
+
+def step_check_paksets() -> None:
+    """Part of step 1 — the merged pak sets must match release/ (read-only)."""
+    print("[release] step 1: check the merged pak sets", flush=True)
+    bad = build_pakset.problems()
+    if bad:
+        raise SystemExit("[release] STOP: pak sets are not current. Run "
+                         "`py -3 scripts/build_pakset.py`, then this again:\n  " + "\n  ".join(bad))
+
+
+def step_record_paksets(tag: str, dry: bool) -> dict[str, dict]:
+    """Part of step 2 — which loose containers each shipped pak set holds.
+    manifests/<tag>.json keeps the loose files, so releases still diff per item."""
+    sets = {}
+    for name in build_pakset.GROUPS:
+        r = json.loads((build_pakset.WORK / name / "report.json").read_text(encoding="utf-8"))
+        sets[name] = {"inputs": r["inputs"], "outputs": r["outputs"]}
+    out = MANIFEST_DIR / "paksets" / f"{tag}.json"
+    print(f"  pak sets → {out}", flush=True)
+    if not dry:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(sets, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return sets
+
+
+def render_paksets_section(sets: dict[str, dict]) -> str:
+    """The pak files a player installs, and the older loose ones to delete."""
+    lines = ["## Pak files\n",
+             "The archive installs these pak sets in `Content\\Paks\\~mods\\`, each as "
+             "`.pak`, `.ucas` and `.utoc`. The file lists below name the loose containers inside them.\n",
+             "| Pak set | Holds | Size |", "|---|---|---|"]
+    for name, s in sorted(sets.items()):
+        mib = sum(o["bytes"] for o in s["outputs"].values()) / 2 ** 20
+        lines.append(f"| `{name}` | {len(s['inputs'])} containers | {mib:,.0f} MiB |")
+    old = build_pakset.old_pak_files()
+    lines += ["", "**Upgrading from an alpha: delete the loose OOO paks first.** Some of them have the same "
+              "load priority as `OOO_Maps_P`, so an old map fix could win over the new one.\n",
+              f"<details><summary>The {len(old)} loose files to delete, if present</summary>\n",
+              "```text", *old, "```", "", "</details>", ""]
+    return "\n".join(lines)
 
 
 def step_build_records(skip: bool, dry: bool) -> list[Path]:
@@ -496,7 +546,8 @@ def render_summary_section(added, removed, changed, sm, ml, map_changes,
 
 def step_diff_doc(tag: str, prev_tag: str | None, manifest: dict[str, dict],
                   esp_paths: list[Path], dry: bool,
-                  patch_files: list[str] | None = None) -> Path:
+                  patch_files: list[str] | None = None,
+                  paksets: dict[str, dict] | None = None) -> Path:
     """Step 5 — write docs/per-release/<tag>.md combining a summary, file-level
     diff, SyncMap/MagicLoader content diffs, MapClone map-cell changes, and
     per-ESP content diffs (from .records/ bundles)."""
@@ -511,13 +562,15 @@ def step_diff_doc(tag: str, prev_tag: str | None, manifest: dict[str, dict],
     if patch_files is not None:
         sections.append(
             f"> **Patch release.** `{tag}.7z` contains only the paks and files that changed "
-            f"since `{prev_tag}` ({len(patch_files)} files, as complete pak triplets). Install `{prev_tag}` first, then extract "
+            f"since `{prev_tag}` ({len(build_pakset.to_sets(patch_files))} files, as whole pak sets). Install `{prev_tag}` first, then extract "
             f"`{tag}.7z` over it and accept the overwrites.\n")
     highlights = HIGHLIGHTS_DIR / f"{tag}.md"
     if highlights.is_file():
         print(f"  + highlights from {highlights.relative_to(REPO_ROOT)}", flush=True)
         sections.append("## Highlights\n")
         sections.append(highlights.read_text(encoding="utf-8").strip() + "\n")
+    if paksets:
+        sections.append(render_paksets_section(paksets))
 
     # File-level diff vs prior manifest, if available
     added: list[str] = []
@@ -658,10 +711,14 @@ def step_commit_and_tag(tag: str, dry: bool) -> None:
 
 
 def step_package(tag: str, dry: bool, only: list[str] | None = None) -> Path:
-    """Step 7 — build dist/<tag>.7z from release/, excluding co-files + .records/.
-    With `only` (a --patch delta), the archive holds just those files, at
-    their install paths."""
+    """Step 7 — build dist/<tag>.7z from the player install tree: release/ without
+    co-files and .records/, with the merged pak sets in place of the loose
+    containers. With `only` (a --patch delta), the archive holds just those
+    files, at their install paths; a changed container brings its whole set."""
     print(f"[release] step 7: build dist/{tag}.7z", flush=True)
+    install = build_pakset.WORK / "install"
+    if not dry:
+        print(f"  install tree: {build_pakset.stage_install(install)} files", flush=True)
     sevenz = shutil.which("7z") or shutil.which("7z.exe")
     if not sevenz:
         raise SystemExit("7z not on PATH")
@@ -671,21 +728,17 @@ def step_package(tag: str, dry: bool, only: list[str] | None = None) -> Path:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     cmd = [
         sevenz, "a", "-t7z", "-mx=9", "-m0=lzma2", "-ms=on", "-mmt=on",
-        # Exclude all co-files anywhere in the tree:
-        "-xr!*.md",
-        # Exclude all .records directories:
-        "-xr!*.records",
-        "-xr!.gitkeep",
         str(out),
-        f"{RELEASE_DIR.as_posix()}/*",
+        f"{install.as_posix()}/*",
     ]
     cwd = REPO_ROOT
     if only is not None:
-        # Patch: archive exactly the delta files, relative to release/ so the
-        # archive root is the same as a full release (OblivionRemastered/...).
+        # Patch: archive exactly the delta files, relative to the install tree so
+        # the archive root is the same as a full release (OblivionRemastered/...).
+        only = build_pakset.to_sets(only)
         listfile = DIST_DIR / f"{tag}.filelist.txt"
         cmd = cmd[:-1] + [f"@{listfile}"]
-        cwd = RELEASE_DIR
+        cwd = install
         print(f"  patch archive: {len(only)} files", flush=True)
         for rel in only:
             print(f"    {rel}", flush=True)
@@ -763,6 +816,9 @@ def main() -> int:
                          "changed since the previous tag (whole pak triplets), "
                          "for extracting over that release. The commit, tag and "
                          "manifest still cover the full tree.")
+    ap.add_argument("--test-archive", action="store_true",
+                    help="only build dist/<tag>-test.7z for an install test; "
+                         "writes no manifest, notes, commit or tag")
     args = ap.parse_args()
 
     if not RELEASE_DIR.is_dir():
@@ -775,9 +831,17 @@ def main() -> int:
     if not args.skip_syncmap:
         step_check_syncmaps(args.dry_run)
 
+    step_check_paksets()
+
+    if args.test_archive:
+        step_package(f"{args.tag}-test", args.dry_run)
+        print("=== release.py: test archive only; no commit, tag or notes ===", flush=True)
+        return 0
+
     step_validate_tree(args.tag, args.force, args.dry_run)
 
     manifest = step_hash_manifest(args.tag, args.dry_run)
+    paksets = step_record_paksets(args.tag, args.dry_run)
 
     esp_paths = step_build_records(args.skip_records, args.dry_run)
 
@@ -788,7 +852,7 @@ def main() -> int:
                         only=set(delta) if delta is not None else None)
 
     notes_path = step_diff_doc(args.tag, prev_tag, manifest, esp_paths, args.dry_run,
-                               patch_files=delta)
+                               patch_files=delta, paksets=paksets)
 
     step_commit_and_tag(args.tag, args.dry_run)
 

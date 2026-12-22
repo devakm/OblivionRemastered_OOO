@@ -35,8 +35,10 @@ safe to repeat, and the working tree keeps what you staged between sessions.
 | 5. Removals | delete `orphan` paks the gather reports (it never deletes) | once |
 | 6. SyncMap | 3-gate workflow: `diff-show` → `sync-content` → `apply-swap` | after the **last** gather `--apply` |
 | 7. Highlights | write `docs/release-highlights/alphaNN.md` (hand-written headline notes; optional) | yes |
-| 8. Build | `release.py alphaNN --dry-run`, then `release.py alphaNN`, then inspect | see below |
-| 9. Publish | push + `gh release create`, then hand-update the devnull pages + commit | once |
+| 8. Pak sets | `py -3 scripts/build_pakset.py` (about a minute): merges the staged containers into `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P`, all gates | after the **last** gather `--apply` |
+| 9. Install test | `release.py beta1 --test-archive` builds `dist/beta1-test.7z` (no commit, tag or notes). Install it the way a player does and test in game | yes |
+| 10. Build | `release.py alphaNN --dry-run`, then `release.py alphaNN`, then inspect | see below |
+| 11. Publish | push + `gh release create`, then hand-update the devnull pages + commit | once |
 
 Rules that keep staging safe:
 
@@ -81,13 +83,13 @@ When you run `py -3 scripts/release.py alphaNN --latest --for-real`, in order:
 | # | Step | Output |
 |---|------|--------|
 | 0 | **Check SyncMap drift** via `sync_syncmap.py diff-check`. Reads OOO_SyncGen source, compares to `release/`'s two SyncMap files. If drift detected it **aborts** (exit 2) and prints the 3-gate fix workflow to run — there is no auto-fix flag. Fix it by running the workflow yourself (`sync-content` → `apply-swap`, with a review between each) until `diff-check` returns 0, then re-run `release.py`. | Drift report on stderr; no files changed by this step. |
-| 1 | Validate working tree — no uncommitted changes outside `release/`, `manifests/`, `docs/per-release/`. Aborts if the tag already exists (unless `--force`). | (no output if clean) |
-| 2 | Hash every file in `release/` (text + gitignored binaries; skips `*.md` co-files and `*.records/` directories). | `manifests/alphaNN.json` |
+| 1 | Validate working tree — no uncommitted changes outside `release/`, `manifests/`, `docs/per-release/`. Aborts if the tag already exists (unless `--force`), or if a merged pak set is missing, failed a gate, or is older than a container in `release/` (run `build_pakset.py`). | (no output if clean) |
+| 2 | Hash every file in `release/` (text + gitignored binaries; skips `*.md` co-files and `*.records/` directories), and record which containers each pak set holds. | `manifests/alphaNN.json`, `manifests/paksets/alphaNN.json` |
 | 3 | Parse every ESP/ESM in `release/` via Wrye Bash. | `<esp>.records/_meta.json` + `<esp>.records/<TYPE>.json` for each record type. |
 | 4 | For every binary in `release/`, append (or replace) its row in the sibling `<binary>.md` co-file with this tag's SHA + size + GitHub URLs. The `★` marker on each row is recomputed pairwise so it stays correct. | `<binary>.md` updated. |
 | 5 | Diff vs the previous tag's manifest + `.records/` bundles. File-level changes (added / removed / changed paths) plus per-ESP content diff (added / removed / changed records, with leveled-list entry detail and cell ref-count deltas). | `docs/per-release/alphaNN.md` |
 | 6 | `git add -A release/ manifests/ docs/per-release/`, commit (subject = `alphaNN`), tag. | new commit on `main`, tag `alphaNN`. |
-| 7 | Build `dist/alphaNN.7z` from `release/` EXCLUDING `*.md` co-files and `*.records/` directories. | `dist/alphaNN.7z` |
+| 7 | Build `dist/alphaNN.7z` from the player install tree `work/pakset/install/`: `release/` without `*.md` co-files and `*.records/`, with the three pak sets in place of the loose containers, plus `old_pak_files.txt`. | `dist/alphaNN.7z` |
 | 8 | (`--for-real` only) `git push origin main`, `git push origin alphaNN`, `gh release create alphaNN dist/alphaNN.7z --title alphaNN --notes-file docs/per-release/alphaNN.md --latest`. | New GitHub Release attached to `alphaNN`. |
 
 ## The three run modes — and where the `.7z` becomes inspectable
@@ -97,6 +99,7 @@ When you run `py -3 scripts/release.py alphaNN --latest --for-real`, in order:
 | Invocation | Local commit + tag | Builds `dist/<tag>.7z` | Pushes to GitHub |
 |---|---|---|---|
 | `release.py <tag> --dry-run` | ✗ prints only | ✗ prints only | ✗ |
+| `release.py <tag> --test-archive` | ✗ | `dist/<tag>-test.7z` only | ✗ |
 | `release.py <tag>` *(no flags)* | ✅ **real** | ✅ **real** | ✗ (step 8 skipped) |
 | `release.py <tag> --latest --for-real` | ✅ real | ✅ real | ✅ push + `gh release create` |
 
@@ -121,6 +124,7 @@ This commits + tags `alphaNN` and writes `dist/alphaNN.7z`. Nothing is pushed.
 ```powershell
 7z l dist/alphaNN.7z                 # list contents — confirm expected paks/ESPs are IN
 7z l dist/alphaNN.7z | findstr /I ".md .records"   # should print NOTHING (metadata must be excluded)
+7z l dist/alphaNN.7z | findstr /I "~mods"          # the three OOO_*_P sets, 9 files, nothing else
 ```
 
 Also eyeball `docs/per-release/alphaNN.md` (the generated notes) and spot-check a couple of new `<binary>.md` co-files. Optionally extract a copy and drop it into a test install to smoke-test in-game.
@@ -209,7 +213,7 @@ What `--patch` changes:
 | Manifest, `.records/`, commit, tag | full tree | full tree (unchanged) |
 | Co-file rows (step 4) | every binary | only binaries in the patch |
 | Notes (step 5) | file/record diff | same, plus a *Patch release* notice naming the base release |
-| Archive (step 7) | all of `release/` | only files added or changed since the previous tag; a changed `.ucas`/`.utoc`/`.pak` brings its whole triplet |
+| Archive (step 7) | the whole install tree | only files added or changed since the previous tag; a changed container brings its whole pak set (a map fix ships `OOO_Maps_P`, about 760 MB before compression) |
 
 `--patch` aborts if anything was removed since the previous tag (extracting a patch
 cannot delete files) or if nothing changed. Publish with `--prerelease` unless the

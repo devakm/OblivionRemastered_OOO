@@ -29,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import hashlib
 import io
 import re
@@ -40,6 +41,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RELEASE_DIR = REPO_ROOT / "release"
+PAKSETS_DIR = REPO_ROOT / "manifests" / "paksets"
 CACHE_DIR = REPO_ROOT / "work" / "_release_cache"
 HISTORICAL_DIR = REPO_ROOT / "work" / "historical"
 
@@ -165,6 +167,17 @@ def _verify_sha(path: Path, expected_short: str) -> bool:
     return actual.startswith(expected_short)
 
 
+def merged_into(rel: str, tag: str) -> str | None:
+    """The pak set that holds this loose container in `tag`'s archive (beta1 onward),
+    or None when the archive holds the file itself."""
+    record = PAKSETS_DIR / f"{tag}.json"
+    if "/~mods/" not in rel or not record.is_file():
+        return None
+    stem = Path(rel).stem
+    sets = json.loads(record.read_text(encoding="utf-8"))
+    return next((name for name, s in sets.items() if stem in s["inputs"]), None)
+
+
 def fetch_one(binary_path: Path, tag: str, *, dest: Path | None,
               into_place: bool, list_only: bool, dry: bool) -> Path | None:
     """Fetch a single binary for `tag`. Returns destination path on success
@@ -180,6 +193,12 @@ def fetch_one(binary_path: Path, tag: str, *, dest: Path | None,
     if row is None:
         print(f"  no row for tag {tag} in {cofile.name}, skipping",
               file=sys.stderr, flush=True)
+        return None
+
+    merged = merged_into(rel, tag)
+    if merged:
+        print(f"  {tag} ships this container inside {merged}; the archive has no loose "
+              f"copy. Fetch {merged} from the archive instead.", file=sys.stderr, flush=True)
         return None
 
     if list_only:
