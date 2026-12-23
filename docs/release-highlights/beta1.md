@@ -70,7 +70,8 @@ groups are new in beta1:
   in the classic style, in three grey variants, and their classic placements and
   names are back.
 
-Blood Golems are now named **Blood Golem**; they showed as Flesh Golem.
+Blood Golems are now named **Blood Golem**; they showed as Flesh Golem. Giant Wolves show
+their name; in alpha93 it was only the letter "o".
 
 ### New armor and weapon sets
 
@@ -155,7 +156,6 @@ both on by default:
 - **Two new debug logs for testers:** `equipwatch.json` records what nearby NPCs
   equip and wear, for bare or wrongly dressed NPCs, and `streamwatch.json` records
   the game's map-streaming list, to trace a crash in map streaming.
-
 - **Begone (optional test mod)** no longer logs every spell cast. It logs casts only when a
   `settings.json` turns that on.
 
