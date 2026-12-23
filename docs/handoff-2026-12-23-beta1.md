@@ -1,5 +1,7 @@
 # Handoff: beta1 release staging, 2026-12-23
 
+> **Replaced by [handoff-2026-12-23-beta1-s2.md](handoff-2026-12-23-beta1-s2.md).** Read this one only for history.
+
 Start here. Read `docs/release-process.md` (the runbook) next. Beta1 is not released: no tag, no archive.
 OOO = this repo. The user deploys and tests in game; you never write to the game install.
 
