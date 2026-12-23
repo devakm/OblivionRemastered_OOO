@@ -203,7 +203,9 @@ fits the OOO camps to the Remastered ground:
 - **Seran Camp:** soil and no grass under the OOO tents and bedrolls, the plants
   that grew inside a tent are gone, and a floating rock sits on the ground. The
   slave guards' bedroll, sack and stool move off the steep hillside to the other
-  side of the slave pen, and NPCs no longer walk into the cliff beside the pen.
+  side of the slave pen, and NPCs no longer walk into the cliff beside the pen. The
+  Argonian prisoners now stay inside the pen. Before, they could stand outside the fence
+  when you arrived.
 
 ### Dungeons
 
