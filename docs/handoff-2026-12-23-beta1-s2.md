@@ -6,20 +6,19 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 - **Beta1 is not released:** no tag, no archive, not even a test archive.
 - OOO = this repo (`X:\dev\OblivionRemastered_OOO`). OOORF = the mod. The user deploys and tests in game; you never write
   to the game install.
-- **Two things hold the release:** the user's review of the SyncMap (section 4) and the incoming Seran and Deep Cover
-  work from MapClone (section 3).
+- **One thing holds the release:** the incoming Seran and Deep Cover work from MapClone (section 3).
 
 ## 1. Where everything stands
 
 | Part | State |
 |---|---|
 | Installed files gathered into `release/` | Done up to 2026-12-23 01:40. **One newer file set since then:** `SeranCampExterior_P` (section 3) |
-| SyncMap, two variants | **Gate 1 waits for the user** (section 4) |
+| SyncMap, two variants | **Done** 2026-12-23, no drift (section 4) |
 | Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-23 01:44, all file checks pass. **Never tested in game.** Out of date as soon as a map file is gathered |
 | Logging defaults and instructions | Done (section 5) |
 | Release highlights `docs/release-highlights/beta1.md` | Level with the website |
 | Website (devnull `beta1-pages`) | Complete except the placeholders and the incoming work (section 6) |
-| Test download | Not built. `release.py` stops until the SyncMap is done |
+| Test download | Not built. Nothing blocks it now; it waits for the last gather |
 
 ## 2. Branches: merged into local `main`, nothing pushed
 
@@ -89,18 +88,19 @@ The website first, then the same words in the highlights.
 
 ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapClone `docs/open-test-asks.md`, check 13.
 
-## 4. SyncMap: gate 1 waits for the user
+## 4. SyncMap: done
 
-- Review file: `work/beta1_syncmap_gate1_20261223.txt`. All rows that change:
-  - standard file: `00DEA6` (joined tent roof) turned on;
-  - Deluxe file: `00126A`, `014789`, `01478B`, `01478C` (Seducer) turned off.
-- After the sync the two files are identical. The source has no Deluxe model row left (alpha93 had 72 swaps). The website and the
-  docs already say "no swap needed", which is true only after the sync.
-- On the user's yes: `sync-content`, show the result (gate 2), `apply-swap`, show the result (gate 3). At each gate show the diff and
-  stop. Do not run a step before the user says so.
-- The user was asked twice and answered other things. Do not press; bring it up when it is the next step.
-- Run it after the last gather. The gather copies the Deluxe file from the install, which has the Seducer rows on. If the planner
-  stages that file again, run the gates again. `py -3 work/beta1_tools/sync_sim.py` shows the changes and writes nothing.
+- **What it was:** the two SyncMap files in `release/` were behind the approved source. The user had approved both changes before:
+  - `00DEA6`, the joined snow-tent roof: on in both files (user, 2026-12-19: "Approve both"; ItemClone `c97780b`);
+  - `00126A`, `014789`, `01478B`, `01478C`, the Seducer: off in both files (user, 2026-11-29: "comment out the syncmap lines since we
+    are not including the resources"). The install keeps them on for tests.
+- **Run on 2026-12-23:** `sync-content`, `apply-swap` (nothing to flip), `diff-check`: no drift. The two files are byte-identical. The
+  source has no Deluxe model row left (alpha93 had 72 swaps), so "no swap needed" on the website is now true.
+- **After each later gather** run `diff-check`. No drift: go on. Drift: look which rows differ.
+  - Rows that the user approved before (check ItemClone `sets/_syncmap/decisions.jsonl` and `scripts/syncmap_release_excludes.txt`): run
+    `sync-content`, `apply-swap` and `diff-check` in one turn, and report it. Do not ask.
+  - A row that the user has not seen: show it and ask.
+- The planner lists the Deluxe file as `stale-mtime`, because the install has the Seducer rows on. That is right; leave it.
 
 ## 5. Logging: done, keep it so
 
@@ -139,7 +139,7 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 
 1. Gather the Seran pen fix: `gather_live.py --tag beta1`, read it, then `--apply`. Check the Begone hash (section 5).
 2. Watch for 3b. When the user confirms it: gather, check the plugin, change the texts (3c).
-3. SyncMap gates (section 4), after the last gather.
+3. After the last gather: `py -3 scripts/sync_syncmap.py diff-check`. On "no drift" go on (section 4).
 4. `py -3 scripts/build_pakset.py` (about a minute, all sets).
 5. `release.py beta1 --test-archive` writes `dist/beta1-test.7z`. The user installs it as a player does: old paks deleted, no JSON file
    in `Mods\RAX\`. Check the RAX start lines that the README lists. This is the first in-game test of the pak sets
@@ -168,7 +168,7 @@ advice (delete the old paks, start a new game) is approved; website and release 
 
 ## 10. Good to know
 
-- The planner's normal output now: 3 `stale-mtime` (Begone config, Begone script, `OOO_REFRFix` deltas), 8 `no-source` (the logging
+- The planner's normal output now: 4 `stale-mtime` (Deluxe SyncMap, Begone config, Begone script, `OOO_REFRFix` deltas), 8 `no-source` (the logging
   sets and the text file), and a warning about six creatures of the SpawnClone tracker.
 - Two tests in `tests/test_collect_repos.py` fail. They read neighbouring repos and have nothing to do with the release.
 - `release.py` leaves every `.md` file out of the archive. A text for players must be `.txt`.
@@ -197,7 +197,7 @@ Rules:
 - Stage only what is installed and confirmed in game. Do not edit MapClone files or start a second session on its work.
 - When a change is confirmed, bring the website and the release highlights up to date with the same words. Send website
   edits to the session "devnull: beta1 OBR pages, add content since 12-05" and check its commit.
-- SyncMap: three gates. Show me the diff at each gate and wait for my answer.
+- SyncMap: done. After the last gather run diff-check. Ask me only about rows I have not approved before.
 - Nothing is pushed or published without my word.
 
 Start with the project-knowledge skill (Orient) and list the rules in force. Then report: what is staged, what is incoming,
