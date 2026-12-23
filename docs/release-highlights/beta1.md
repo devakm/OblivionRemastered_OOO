@@ -40,6 +40,9 @@ continuous refinement (there were 93 alpha versions) it took to get here.
   records the outdoor world the first time the character leaves the starter dungeon.
   A save that did that with an OOO alpha installed keeps the old positions of moved
   camp and entrance objects. A save that never had an OOO alpha shows them all.
+- **Deluxe Edition: no SyncMap swap any more.** The file in
+  `OptionalPatches\SyncMap - DeluxeEdition\` is now the same as the standard one, because
+  the sets that used Deluxe Edition models have their own.
 
 ### New creature art
 
@@ -70,8 +73,8 @@ groups are new in beta1:
   in the classic style, in three grey variants, and their classic placements and
   names are back.
 
-Blood Golems are now named **Blood Golem**; they showed as Flesh Golem. Giant Wolves show
-their name; in alpha93 it was only the letter "o".
+Blood Golems are now named **Blood Golem**; they showed as Flesh Golem. Some Giant
+Wolves showed only the letter "o" as their name; they now show Giant Wolf.
 
 ### New armor and weapon sets
 

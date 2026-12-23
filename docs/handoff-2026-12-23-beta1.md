@@ -20,8 +20,8 @@ OOO = this repo. The user deploys and tests in game; you never write to the game
 - **Notes (step 7): done.** The highlights are level with the website, corrected in both: the seven goblin shields have no
   icons of their own (all use the leather shield icon), Ancient Mithril has dragon eyes on the battle axe too, no Deluxe
   SyncMap swap, and the Giant Wolf name (it was "o").
-- **Website:** checked page by page against the staged files. Corrections are on devnull `beta1-pages`, not merged, not
-  pushed. The `TODO-BETA1` placeholders wait for `release.py`. After the release also add the Spawn Danger data.
+- **Website:** checked page by page against the staged files. Corrections are on devnull `beta1-pages` (`0f5ba4f`,
+  `bd32924`), not merged, not pushed. Its text "no SyncMap swap" is true only after the SyncMap sync. The `TODO-BETA1` placeholders wait for `release.py`. After the release also add the Spawn Danger data.
 - **Still the user's:** SERAN-PEN-T2, ROCKDOUBLE-T1, SyncMap gate 1, then the test download.
 
 ## 1. Merges: all local, nothing pushed
