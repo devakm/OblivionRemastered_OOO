@@ -4,6 +4,31 @@ small group of players so far. Our hope is that a beta test period with a larger
 audience will help to reveal any minor issues we missed during the 1.5 years of
 continuous refinement (there were 93 alpha versions) it took to get here.
 
+### The main changes
+
+- **New creature looks** for thirteen groups that borrowed a vanilla creature, from Snow
+  Leopards, Gargoyles and Hell Hounds to ten kinds of golem, the Shivering Isles wisps and
+  the Dead Citizens of Passwall.
+- **Eight armor and weapon sets** with their own look: Heaven's Fury, Ancient Mithril,
+  Shadowscale, Worn Iron, Durable Iron, Worn Dwemer, the Goblin Tribal Shields and Valen.
+- **A new hidden quest** that leads to the Shadowscale armor and weapons.
+- **Better detail on existing sets:** weapons keep their full detail up close, and armor on
+  the ground shows its own model in 35 sets.
+- **Quest objects and all 35 wall notices** stay in place and look right.
+- **A changed landscape at ten camps.** The ground is raised or leveled where a camp needs
+  it, soil or snow replaces the grass under the tents, campfires burn, and the tents in the
+  Jerall Mountains are covered in snow. The ground is also raised at the entrances of
+  Cehani and Rosulas.
+- **New NPC navigation** for the map cells that OOO changes, across Tamriel and in the
+  dungeons and caves, checked in game. NPCs walk around OOO's tents, furniture and clutter,
+  and follow a corrected road network.
+- **All 17 dungeons and caves rebuilt,** with many small bugs fixed: doubled objects,
+  exits, fires, bedrolls and leftover traps.
+- **A base-game bug with doors fixed:** in the base game, NPCs cannot use an interior door
+  that a mod adds. In OOO's dungeons they now open the doors and gates.
+- **A base-game bug with clothing and armor fixed:** the game can leave NPCs without the
+  clothing or armor they put on. RAX corrects it.
+
 ### Upgrading from an alpha
 
 - **Delete the old OOO paks first.** Beta1 installs three pak sets, `OOO_Maps_P`,
@@ -47,9 +72,6 @@ groups are new in beta1:
 
 Blood Golems are now named **Blood Golem**; they showed as Flesh Golem.
 
-**Known quirk:** a Blood Golem that has been hit can keep a fire-and-shock vapour
-around it for up to a minute, including after it dies.
-
 ### New armor and weapon sets
 
 - **Heaven's Fury** armor (6 pieces) now has its own models and materials, with or
@@ -58,11 +80,11 @@ around it for up to a minute, including after it dies.
   gets its own model: a polished silver blade with a ruby in place of the
   Thornblade's green gem. The **Heaven's Fury Claymore** uses the Ancient Mithril
   Claymore.
-- **Ancient Mithril** weapons get their own look for the first time: 9 weapons in
-  the same style as the Heaven's Fury armor, with glowing gems, dragon eyes on
-  the mace, war axe and warhammer, and their own inventory icons. In alpha93 these
-  weapons used the Deluxe Edition Order weapons with Deluxe, and iron and steel
-  weapons without it.
+- **Ancient Mithril** weapons get their own look for the first time: 9 weapons in the
+  same style as the Heaven's Fury armor, with glowing gems, dragon eyes on the mace, war
+  axe, warhammer and battle axe, and their own inventory icons. In alpha93 these weapons
+  used the Deluxe Edition Order weapons with Deluxe, and iron and steel weapons without
+  it.
 - **Worn Iron**, **Durable Iron** and **Worn Dwemer** armor (6 pieces each) get their
   own look. They used the plain Iron and Dwarven armor before. Vanilla Iron and
   Dwarven armor are unchanged.
@@ -70,8 +92,8 @@ around it for up to a minute, including after it dies.
   weapons with blood-red glowing gems: 6 armor pieces and 9 weapons, with or without
   the Deluxe Edition patch. In alpha93 it used the Deluxe Edition Cataclysm models
   with Deluxe, and other armor and weapons without it.
-- **Goblin Tribal Shields**: the seven OOO goblin shields get their own look and
-  inventory icons. They used the leather shield before.
+- **Goblin Tribal Shields**: the seven OOO goblin shields get their own look. They
+  used the leather shield before.
 - **Valen** and **Heavy Valen** armor (12 pieces) get their own look: Elven armor
   with dark green cloth and green-tinted metal, and their own inventory icons.
 
@@ -84,7 +106,16 @@ around it for up to a minute, including after it dies.
   Mithril, Shadowscale and Heaven's Fury Longsword weapons ship with full detail.)
 - Elven Night, Sky and Eldar armor lose their grime specks, and their helmets now
   fit Khajiit.
-- Ancestral gauntlets: the silver trim is cleaned up.
+- Ancestral: the gauntlets' silver trim is cleaned up, and the back of the shield gets its
+  own etched rim band, hardware and strap knotwork.
+- The Light of Dawn's colours are corrected, and the Ayleid pommel stones and longsword
+  etching are redone.
+
+### A hidden Shadowscale quest
+
+An "Old Letter to Teinaava and Scar-Tail" lies on the table in Ocheeva's quarters in the
+Cheydinhal Sanctuary. With it, finding the Shadowscale armor and weapons becomes a hidden
+quest that the journal does not track.
 
 ### Quest objects
 
@@ -93,11 +124,15 @@ around it for up to a minute, including after it dies.
   Petilius's wife, is weathered stone like its gravestone, and a dead bush no
   longer grows out of the middle of it.
 - **Wall notices:** OOO's 35 wall notices in the cities and roadside inns sit flat
-  on their walls. All 35 were checked in game.
+  on their walls, with an Imperial Notice header in place of the Black Horse Courier
+  masthead. All 35 were checked in game.
 
-### RAX: NPCs wear the right armor
+### Base-game bug fixed: NPCs wear the right armor (RAX)
 
-- **Torso fix (new, on by default):** an NPC asleep in a one-piece outfit and woken
+The base game has a bug in how NPCs put on clothing and armor. RAX corrects it in two ways,
+both on by default:
+
+- **NPCs without their cuirass (torso fix):** an NPC asleep in a one-piece outfit and woken
   by combat, for example OOO's Bosmer rangers, put on greaves, gauntlets and boots
   but no cuirass, and fought bare-chested until their sleep package ended, although
   their inventory showed the cuirass equipped. The game started loading the
@@ -105,29 +140,37 @@ around it for up to a minute, including after it dies.
   the cancelled equip. To turn it off, create `equipwatch.json` in
   `OblivionRemastered\Binaries\Win64\ue4ss\Mods\RAX\` containing
   `{ "torso_fix": false }`.
-- **Slot fix (new, on by default):** an NPC could show one item while the game had
-  put on another, for example a shirt drawn where the NPC wears a cuirass. RAX sends
-  the newest equip request again, so the NPC shows what it wears. The fix covers one
-  body slot at a time. An outfit that covers several, such as a robe, could still
-  replace a cuirass, so OOO's Sylvan enemies no longer carry such outfits. To turn
-  the fix off, use `{ "slot_fix": false }` in the same file.
+- **A shirt over a cuirass (slot fix):** by the same kind of bug, an NPC could show one
+  item while the game had put on another, for example a shirt drawn where the NPC wears
+  a cuirass. RAX sends the newest equip request again, so the NPC shows what it wears.
+  The fix covers one body slot at a time. An outfit that covers several, such as a robe,
+  could still replace a cuirass, so OOO's Sylvan enemies no longer carry such outfits.
+  To turn the fix off, use `{ "slot_fix": false }` in the same file.
 - **Test settings in the options folder:** beta1 ships RAX's test settings files in
   `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`; copy a
   file into the `Mods\RAX\` folder to turn its log on. As in alpha93, the default
   install has no RAX config file, so every fix is on and every debug log is off.
-  The README documents each file and every key.
+  The README documents each file and every key. **The game may crash more often while a
+  log is on,** so turn one on only for a test, and off again directly after it.
 - **Two new debug logs for testers:** `equipwatch.json` records what nearby NPCs
   equip and wear, for bare or wrongly dressed NPCs, and `streamwatch.json` records
   the game's map-streaming list, to trace a crash in map streaming.
+
+- **Begone (optional test mod)** no longer logs every spell cast. It logs casts only when a
+  `settings.json` turns that on.
 
 RAX still needs **"UE4SS new" (v3.0.1-1164)**.
 
 ### Camps
 
-The Remastered ground no longer follows the ground OOO shaped for its camps, so
+The Remastered ground does not follow the ground OOO shaped for its camps, so
 camps could float, sink into slopes, or have grass growing through them. Beta1
 fits the OOO camps to the Remastered ground:
 
+- **The landscape is changed at ten camps:** Smoke Hole, Strid River, West Kvatch, Arctic
+  Wolves' Clan, Ice Dragon Clan, two more Skyrim bandit camps, Nayon, Marsh-Punk and
+  Seran. The ground is raised or leveled at the Ice Dragon Clan camp and the two bandit
+  camps.
 - **Strid River** Sylvan Ranger camp moves onto the Remastered ground, with tents
   and bedrolls following the slope, and clear of a border wall that crossed it. The
   **West Kvatch** camp, moved onto the Remastered ground in alpha93, is moved again.
@@ -135,8 +178,8 @@ fits the OOO camps to the Remastered ground:
   Arctic Wolves' Clan camps, and at the Skyrim bandit camp east of Hidden Camp. An
   OOO campfire showed only logs before.
 - **Ground under the tents:** soil and no grass under the tents and bedrolls at Smoke
-  Hole, Strid River, West Kvatch, Nayon and Marsh-Punk camps, and around the fires at
-  the first three.
+  Hole, Strid River, West Kvatch, Nayon, Marsh-Punk and Seran camps, and around the fires
+  at the first three. At Marsh-Punk the grass that grew through two sacks is gone.
 - **Snow camps:** snow covers the tents at the four Skyrim bandit camps, and the snow
   on the ground comes up to them.
 - **Arctic Wolves' Clan Camp:** Vyka's clan lives in the camp. In alpha93 it gathered
@@ -162,7 +205,9 @@ fits the OOO camps to the Remastered ground:
 
 All 17 OOO dungeons are rebuilt:
 
-- **NPCs open the inner doors and gates.** They stopped at them before.
+- **Base-game bug fixed: NPCs and mod-added interior doors.** The base game puts a copy of
+  an interior door that a mod adds in the same place, which the player can use and NPCs
+  cannot. In OOO's dungeons NPCs stopped at these doors and gates; now they open them.
 - **No more doubled objects:** many lights, bridges and walls stood twice in the same
   place.
 - **Rosulas:** leaving the ruin puts you on the walkway in front of the door, not above
@@ -177,18 +222,24 @@ All 17 OOO dungeons are rebuilt:
   woodpile with one low flame that burns you, two bedrolls that were buried in the rock
   or too close to the fire stand on platforms, barrels and crates rest on the rock, and
   the Argonians sit down to eat at their bench.
+- **Blood Clot Cave:** the two bonfires in the last chamber, which burned far too tall, are
+  now low fires.
 - **Drowned Hopes Cave:** two leftover base-game traps, whose planks penned in the
   Argonians, are gone.
 - **Deep Cover Cave:** two bedrolls move out of the mud and the rock.
 - **Red Gill Cave:** the campfire burns you from both sides, not only from the east.
 
-<!-- TODO: dungeon navmesh (NPCs walk around OOO furniture inside dungeons). Add the
-line when MapClone confirms it in game; it is planned for beta1. -->
+### NPC navigation
 
-### NPC travel
-
-- **NPCs walk around OOO objects in Tamriel.** The navigation data under OOO's
-  camps, dungeon entrances and clutter is rebuilt, so NPCs path around tents and
+- **In the dungeons and caves.** The navigation data did not include the benches, stools,
+  crates, barrels and fires that OOO adds, so NPCs could get stuck on them. New data is
+  built for every part of a dungeon where they stood in the way: Blood Wound Deep (Blood
+  Clot Cave), Shattered Bone Halls (Broken Tooth Cave), Whispering Echoes Grotto (Gloom
+  Way Cave), Red Gill Cave, Narind Vadosel (Narind), and both parts of Deep Cover Cave,
+  Drowned Hopes Cave and Dostares.
+- **Across Tamriel.** The game's navigation data does not include the objects OOO adds. New
+  data is built for the map cells that OOO changes, at its camps, dungeon entrances and
+  clutter, so NPCs path around tents and
   other objects instead of walking into them or getting stuck. The Smoke Hole rangers
   walk through their camp instead of over their tents, and the clan at Arctic Wolves'
   Clan Camp patrols the camp and sleeps in its tents.
@@ -201,6 +252,7 @@ line when MapClone confirms it in game; it is planned for beta1. -->
 
 - **Crash at the end of a loading screen.** The game can crash there, most often the
   first few loads after new map files are installed. This crash is older than beta1.
-- **Blood Clot Cave:** the bonfires in the last chamber are far too tall.
 - **Strid River and West Kvatch camps:** one or two rangers float slightly above their
   bedrolls when they sleep.
+- **Blood Golem:** one that has been hit can keep a fire-and-shock vapour around it for up
+  to a minute, including after it dies.

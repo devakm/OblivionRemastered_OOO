@@ -1,6 +1,6 @@
 # Dependencies
 
-These are the runtime components a player needs to install themselves. **None of them are bundled in the OOORS Full release archive** — install them separately before deploying OOORS Full.
+These are the runtime components a player needs to install themselves. **None of them are bundled in the OOORF release archive** — install them separately before deploying OOORS Full.
 
 ## Required
 
@@ -19,7 +19,7 @@ The base game. Install via Steam, Game Pass, or your platform of choice.
 
 [Nexus page](https://www.nexusmods.com/oblivionremastered/mods/1966).
 
-OOORS Full ships its plugin in **two complementary forms**: a single `Oscuro's_Oblivion_Overhaul.esp` plus a per-record-type JSON config family containing localization strings and map-loading instructions under `…\ObvData\Data\MagicLoader\`. **MagicLoader** reads those JSONs at game start and merges them into the live record set. For non-English speakers, the localization strings can be replaced with your language of choice.
+OOORF ships its plugin in **two complementary forms**: a single `Oscuro's_Oblivion_Overhaul.esp` plus a per-record-type JSON config family containing localization strings and map-loading instructions under `…\ObvData\Data\MagicLoader\`. **MagicLoader** reads those JSONs at game start and merges them into the live record set. For non-English speakers, the localization strings can be replaced with your language of choice.
 
 - Required for custom dungeons to load correctly and for localization strings to work (books, creature names, item names, spell names, location names, quest dialogue, etc.).
 
@@ -27,7 +27,7 @@ OOORS Full ships its plugin in **two complementary forms**: a single `Oscuro's_O
 
 [Nexus page](https://www.nexusmods.com/oblivionremastered/mods/1272).
 
-OOORS Full's `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` is a list of `<TES4 FormID hex>=<UE5 SoftObjectPath>` lines. **TesSyncMapInjector** consumes this at load time and rebinds each FormID to its UE5 asset path — the bridge that lets ESP records point at UE5 meshes/blueprints.
+OOORF's `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` is a list of `<TES4 FormID hex>=<UE5 SoftObjectPath>` lines. **TesSyncMapInjector** consumes this at load time and rebinds each FormID to its UE5 asset path — the bridge that lets ESP records point at UE5 meshes/blueprints.
 
 - Required to avoid invisible or missing assets and to prevent crashes when NPCs and creatures spawn. Also required for any new items, like the bundled item sets.
 
@@ -35,7 +35,7 @@ OOORS Full's `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` is a list
 
 The Unreal Engine 4 / 5 Scripting System. A loader for native DLL and Lua mods inside Unreal games.
 
-**UE4SS — "UE4SS new", v3.0.1-1164 or later (required).**
+**UE4SS — "UE4SS new", v3.0.1-1164 (required).**
 Get it from <https://www.nexusmods.com/oblivionremastered/mods/32>, under
 **Update files**, the file named **"UE4SS new"** (uploaded 10 Oct 2026). It
 installs over an existing UE4SS: overwrite the files.
@@ -51,18 +51,18 @@ The OptionalPatches/ subfolder ships ESPs that add compatibility with these mods
 
 | Patch ESP | Provides compatibility with |
 |-----------|------------------------------|
-| `OOO_DeluxeEdition.esp` | Oblivion Remastered Deluxe Edition (extra cosmetic/content). Pair with `SyncMap - DeluxeEdition/` override. |
+| `OOO_DeluxeEdition.esp` | Oblivion Remastered Deluxe Edition (extra cosmetic/content). From beta1 there is no SyncMap to swap with it. |
 | `OOO_OOMC_Compatibility_Patch.esp` | OOMC ([Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992)). |
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477). |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457). |
 
 ## Bundled UE4SS mods (auto-installed)
 
-These ride along *inside* the OOORS Full archive — don't install separately, but they DO require UE4SS to be installed first.
+These ride along *inside* the OOORF archive — don't install separately, but they DO require UE4SS to be installed first.
 
 | Mod (under `…\Binaries\Win64\ue4ss\Mods\`) | Role |
 |--------------|------|
-| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band, creatures that share a UE5 model, and NPCs left without a cuirass after an outfit-to-armor swap (torso fix). Nothing to configure. Its debug settings (`spawnlog.json`, `streamwatch.json`, `equipwatch.json`) are not installed by default: they ship in `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`; copy a file into `Mods\RAX\` to turn it on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
+| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band, creatures that share a UE5 model, placed objects that have their own cooked actor (pairfix), NPCs left without a cuirass after an outfit-to-armor swap (torso fix), and NPCs that show a different item than the one they wear (slot fix). Nothing to configure. Its debug settings (`spawnlog.json`, `streamwatch.json`, `equipwatch.json`) are not installed by default: they ship in `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`; copy a file into `Mods\RAX\` to turn it on. The game may crash more often while a log is on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ## Optional test UE4SS mods (manual deploy)
 
@@ -70,7 +70,7 @@ These run on UE4SS too, but are **not required for normal play**; they support t
 
 | Mod | Role |
 |-----|------|
-| `Begone/` | **Test recording and debugging.** Originally Begone hid UE5 ghost objects at runtime per `Config/OscurosOblivionOverhaul.json`; alpha90 baked that suppression into the map paks. From alpha92 Begone is log-only: it suppresses nothing. Its remaining use is capturing per-cell object inventories during alpha-test walkthroughs and checking suppression coverage when new map paks are built. |
+| `Begone/` | **Test recording and debugging.** Originally Begone hid UE5 ghost objects at runtime per `Config/OscurosOblivionOverhaul.json`; alpha90 baked that suppression into the map paks. From alpha92 Begone is log-only: it suppresses nothing. From beta1 it logs a spell cast only when a `settings.json` turns that on. The game may crash more often while logging is on. Its remaining use is capturing per-cell object inventories during alpha-test walkthroughs and checking suppression coverage when new map paks are built. |
 | `OOO_REFRFix/` | **Save-file migration helper.** Patches OOO reference placements that need runtime correction; see `Scripts/spawn_deltas.lua`. Only needed if you have existing saves carrying OOO references from older alpha releases. |
 
 ## Game install layout reference
@@ -85,7 +85,7 @@ These run on UE4SS too, but are **not required for normal play**; they support t
 │       ├── Dev\ObvData\Data\
 │       │   ├── MagicLoader\         ← MagicLoader looks here
 │       │   ├── SyncMap\             ← TesSyncMapInjector looks here
-│       │   ├── OptionalPatches\     ← OOORS-shipped patch ESPs (move into Data\ to enable)
+│       │   ├── OptionalPatches\     ← OOORF-shipped patch ESPs (move into Data\ to enable)
 │       │   ├── *.esp                ← TES4 plugins
 │       │   └── *.esm                ← TES4 master files
 │       └── Paks\

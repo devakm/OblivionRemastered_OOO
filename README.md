@@ -19,7 +19,7 @@ These are the runtime components a player installs separately. **None of them ar
 | **Oblivion Remastered** | The base game (Unreal Engine 5.3), via Steam, Game Pass or your platform of choice. |
 | **[MagicLoader](https://www.nexusmods.com/oblivionremastered/mods/1966)** | OOORF ships its plugin in two complementary forms: `Oscuro's_Oblivion_Overhaul.esp` plus a per-record-type JSON family under `…\ObvData\Data\MagicLoader\` that carries localization strings and map-loading instructions. MagicLoader reads those JSONs at game start and merges them into the live record set. Required for the custom dungeons to load and for localized strings (books, creature, item, spell and location names, quest dialogue). Non-English speakers can swap the strings for their own language. |
 | **[TesSyncMapInjector](https://www.nexusmods.com/oblivionremastered/mods/1272)** (UE4SS Lua mod) | Reads `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` (`<TES4 FormID>=<UE5 SoftObjectPath>` lines) at load time and binds each FormID to its UE5 asset. Required to avoid invisible or missing assets and crashes when NPCs and creatures spawn, and for every new item set. |
-| **UE4SS — "UE4SS new", v3.0.1-1164 or later** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for one exact UE4SS version (the alpha92 DLL is not safe on the old UE4SS, and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with "UE4SS new". |
+| **UE4SS — "UE4SS new", v3.0.1-1164** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for one exact UE4SS version (the alpha92 DLL is not safe on the old UE4SS, and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with "UE4SS new". |
 
 ### Bundled UE4SS mod: RAX
 
@@ -89,6 +89,8 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 
 #### Debug options (manual deploy)
 
+> **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
+
 The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on, except the RNG trace, which makes very large logs). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
 
 | File | What it records | Output (under `Mods\RAX\`) |
@@ -148,7 +150,7 @@ ESPs under `…\Data\OptionalPatches\`; move one up into `…\Data\` to enable i
 
 | Patch ESP | Compatibility with |
 | ----------- | -------------------- |
-| `OOO_DeluxeEdition.esp` | Oblivion Remastered Deluxe Edition. Pair with the `SyncMap - DeluxeEdition/` override. |
+| `OOO_DeluxeEdition.esp` | Oblivion Remastered Deluxe Edition. From beta1 there is no SyncMap to swap: the file in `SyncMap - DeluxeEdition/` is the same as the installed one. |
 | `OOO_OOMC_Compatibility_Patch.esp` | [Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992) |
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477) |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457) |
@@ -164,15 +166,17 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 
 #### Begone
 
+> **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
+
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
-- **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. The release ships no `settings.json`, so every key below has its default: every probe off and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
-- **Quiet:** even with the defaults Begone writes its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `PROBE` line on each interior change, and on each player spell cast an `ACTION` line and a water probe. For a quiet Begone, put `{ "cast_hook": false }` in `settings.json` (NavTrace then cannot start).
+- **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. The release ships no `settings.json`, so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
+- **Defaults:** Begone writes its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`) and a `PROBE` line on each interior change. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, put `{ "cast_hook": true }` in `settings.json`.
 - **Suppression:** Begone hides the actors that any `*.json` in `Mods\Begone\Config\` or `Content\Dev\ObvData\Data\Begone\` lists. The shipped `Config\OscurosOblivionOverhaul.json` lists none, and the log shows `BOOT configs=1 levels=0 entries=0`. A higher `entries` count means an older list (for example from alpha91) is still there: delete it.
 
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `verbose` | `false` | Log a `MATCH` line for each matched actor and a `SUPR` line for each suppression. |
-| `cast_hook` | `true` | Hook the player spell cast: each cast writes an `ACTION` line and a water probe. Set `false` when another mod hooks the cast (`OOO_REFRFix` with `DIAG_SPELL_CAST_HOOK`). NavTrace needs it. |
+| `cast_hook` | `false` | `true` hooks the player spell cast: each cast writes an `ACTION` line and a water probe. Leave it `false` when another mod hooks the cast (`OOO_REFRFix` with `DIAG_SPELL_CAST_HOOK`). NavTrace needs it. |
 | `dump_nearby_actors` | `false` | On each cast, log the actors within `nearby_radius` of you. |
 | `nearby_radius` | `900` | Radius of that dump, Unreal units (minimum 1). |
 | `dump_actor_components` | `false` | In that dump, also log the world position of each static mesh component. |

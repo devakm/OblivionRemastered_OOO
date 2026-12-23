@@ -281,6 +281,10 @@ It never commits or pushes devnull.
 | `changelog.html` | New `alphaNN` entry at the top (take the headlines from `docs/release-highlights/alphaNN.md` and the summary in `docs/per-release/alphaNN.md`). |
 | `install.html` / `dependencies.html` / `overview.html` | Carry over any change made to `docs/installation.md`, `docs/dependencies.md`, `docs/overview.md` this release (`git diff <prevtag>..alphaNN -- docs/*.md`). |
 | `devlog.html` | The `id="alphaNN"` section (hand-written; usually drafted in `devnull/notes/`). |
+| `spawn-danger/` | The release's map data: build RAX's heatmap with the release installed, then run devnull's `scripts/add_spawn_danger_release.py` (steps in `docs/OOO/OBR/CONTRIBUTING.md`). Until then the page shows the previous release as latest. |
+| `docs/index.html` (site home) | The announcement line: tag and date. |
+
+Then `git grep -n TODO- -- docs` in devnull must print nothing for this release.
 
 Then review and publish devnull:
 
