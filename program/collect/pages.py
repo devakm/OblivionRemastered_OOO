@@ -49,6 +49,12 @@ PAGES = [
      "Cave map renders and overlays, per zone"),
     ("MC", "tracker", "Phase 9 zone tracker (markdown)", MC / "docs/phase9-unify-tracker.md",
      "Map zones validated in-game, row by row"),
+    ("MC", "review", "Smoke Hole camp navmesh dashboard", MC / "plots/camp_stops_dashboard.html",
+     "Exterior navmesh at the Smoke Hole camp: walkable nav, carves, your NPC stop marks, engine exit paths, "
+     "NavTrace trails; rebuild with work/navmesh_conn/build_camp_dashboard.py"),
+    ("MC", "review", "OOO NPC travel routes dashboard", MC / "plots/ooo_travel_routes_dashboard.html",
+     "Static maps of every OOO-added NPC travel route in Tamriel, the engine result per route, and the vanilla "
+     "routes that road changes harm; rebuild with investigations/smokehole-nav/27-route-dashboard/build_dashboard.py"),
     ("SC", "tracker", "Creature Tracker", SC / "creature-tracker.html",
      "Every SpawnClone creature: stage, your last ruling, dist/ build, SyncMap rows, merged, released"),
     ("SC", "review", "Review dash", SC / "dash/index.html",

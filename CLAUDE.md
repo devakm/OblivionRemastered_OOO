@@ -39,7 +39,8 @@ For every binary file in `release/`, two sibling artifacts live next to it:
 | Path | Role |
 |------|------|
 | `release/` | Working tree of the latest release. Mirrors the install layout: `release/OblivionRemastered/Content/...`, `release/Content/...` (early alphas), etc. Text files + co-files are committed; binaries are gitignored but physically present at staging time. |
-| `manifests/<tag>.json` | SHA-256 + size for every file (text + binary) per release. Used for fast file-level diffs and as the integrity record. |
+| `manifests/<tag>.json` | SHA-256 + size for every file (text + binary) per release, loose containers included. Used for fast file-level diffs and as the integrity record. |
+| `manifests/paksets/<tag>.json` | beta1 onward: which loose containers each shipped pak set holds, with the set's SHA-256 + size. |
 | `dist/` | **Gitignored.** Per-tag `.7z` archives produced by `release.py`. Uploaded to GitHub Releases. |
 | `docs/v2-design.md` | The architecture rationale (read this first). |
 | `docs/toolchain.md` | Public toolchain reference (scripts, layout, commit rules, deps, inputs). The README points here. |
@@ -58,11 +59,12 @@ For every binary file in `release/`, two sibling artifacts live next to it:
 
 | Script | Role |
 |--------|------|
-| `scripts/release.py` | **The release command.** End-to-end: check SyncMap drift → hash → parse ESPs → update co-files → diff doc → commit + tag → build .7z → optionally push + `gh release create`. `--patch`: delta-only `.7z` for `alphaNN.M` patch releases. |
-| `scripts/gather_live.py` | **Staging planner.** Dry-run by default: plans which live-install files to add/update in `release/` (ship-list from the ItemClone, MapClone and SpawnClone trackers). `--apply` copies; `--only GLOB` stages a subset. Repeatable — see *Staging a release over several sessions* in `docs/release-process.md`. |
+| `scripts/release.py` | **The release command.** End-to-end: check SyncMap drift → hash → parse ESPs → update co-files → diff doc → commit + tag → build .7z → optionally push + `gh release create`. Aborts when the pak sets are out of date with `release/`. `--test-archive`: only builds `dist/<tag>-test.7z` for an install test (no commit, tag or notes). `--patch`: delta-only `.7z` for `alphaNN.M` patch releases; a changed container ships its whole pak set. |
+| `scripts/gather_live.py` | **Staging planner.** Dry-run by default: plans which live-install files to add/update in `release/` (ship-list from the ItemClone, MapClone and SpawnClone trackers and configs: item sets, dungeon maps, exterior fixes, camp ground paint `<camp>Landscape_P`, the NPC navmesh `OOOExteriorNavmesh_P`, the extra map paks with status `ready` in MapClone `ooo_release_extra_paks.json`, creatures — the creature list falls back to SpawnClone main's registry when its JSON was generated on a branch behind main). `--apply` copies; `--only GLOB` stages a subset. Repeatable — see *Staging a release over several sessions* in `docs/release-process.md`. |
 | `scripts/backfill_v2.py` | One-shot historical rebuild from source folders. Already run for the 89 alpha lineage; rerun only if you need to redo history. |
 | `scripts/fetch_binary.py` | Download a historical binary from a GitHub Release using its `.md` co-file as the URL index. Caches `.7z` at `work/_release_cache/<tag>.7z`. |
-| `scripts/sync_syncmap.py` | Generate the two SyncMap variants (default + Deluxe) from the OOO_SyncGen source-of-truth INI via the 3-gate workflow (`diff-show` → `sync-content` → `apply-swap`). `release.py` only runs its read-only `diff-check` and aborts on drift. |
+| `scripts/build_pakset.py` | **The three OOO pak sets (in-game test pending, beta1).** Merges the `release/…/~mods` containers into `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` under `work/pakset/<set>/out/`: raw chunks copied byte for byte, one merged container header (v3) per set written new. Gates per set: chunk IDs, `retoc list --hash`, `--store`, full unpack byte compare, `retoc verify`; across sets: no chunk twice, none missing. Then makes the player tree `work/pakset/install/` that `release.py` archives, and `old_pak_files.txt` (loose files an upgrade must delete). A container name no `GROUPS` rule matches stops the build. The retoc `to-legacy`→`to-zen` round trip is rejected (dropped all bulk data, rewrote imports). Candidates C-OOO-001, C-OOO-002. |
+| `scripts/sync_syncmap.py` | Generate the two SyncMap variants (default + Deluxe) from the OOO_SyncGen source-of-truth INI via the 3-gate workflow (`diff-show` → `sync-content` → `apply-swap`). Rows listed in `scripts/syncmap_release_excludes.txt` (content in test whose resources the release leaves out) ship commented out in both variants; the source and live install keep them. `release.py` only runs its read-only `diff-check` and aborts on drift. |
 | `scripts/sync_pages.py` | Diff-only by default: shows what it would render for the OBR pages in `X:\dev\devnull\docs\OOO\OBR\`. `--apply` skips pages marked `DO-NOT-REGENERATE` — currently all of them, so the site is **updated by hand** (checklist in `docs/release-process.md`). Never commits or pushes. |
 | `scripts/publish_github.py` | Standalone `gh release create / upload` driver for ad-hoc publishing of a single tag. Defaults to dry-run; needs `--for-real`. |
 | `scripts/build_records.py` | Standalone ESP inventory writer. Used by `release.py`/`backfill_v2.py` internally; can also be invoked directly for testing. |
@@ -84,6 +86,7 @@ For every binary file in `release/`, two sibling artifacts live next to it:
 | `*.dds`, `*.tga`, `*.png`, `*.jpg`, `*.jpeg`, `*.webp` | no | Image binaries |
 | `*.uasset`, `*.uexp`, `*.umap`, `*.bsa` | no | UE asset blobs |
 | `manifests/<tag>.json` | yes | Full file-level integrity record |
+| `manifests/paksets/<tag>.json` | yes | Which loose containers each pak set holds (beta1 onward) |
 | `docs/per-release/<tag>.md` | yes | Per-release notes (auto-generated) |
 
 ## Source of truth
@@ -107,6 +110,9 @@ The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **
 | **One commit per release** | `git log` is the canonical release history. Subject = release name. |
 | **Tag every release** | Lightweight tag matching the release name. Tags are how `gh release` finds the artifact. |
 | **Debug settings ship only in the options folder** | RAX debug configs (`Mods/RAX/spawnlog.json`, `streamwatch.json`, `equipwatch.json`) live only under `release/OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/RAX/`, never in the default tree; `gather_live.py` refreshes them there from the live install. The README's RAX section documents easy setup and every key. User 2026-11-19: "I want to keep my RAX debug settings running but I don't want them to be in the default install. We have an options folder for things like this." |
+| **RAX leveled-spell log lines stay on** | The `[RAX][LVSP]` lines (`PreDefer`, `Apply`, `Spell: from=…`) are on in the default install with no switch, by design; a logging audit does not propose gating them. User 2026-12-19: "The lines are already minimal useful information if something goes wrong with that fix process. It shows that RAX is working and it is not much bloat compared to the amount of things fixed" |
+| **RAX slot fix stays on** | RAX's single-slot equip fix (`slot_fix`) is required and on by default in the shipped build; do not propose turning it off or removing it. User 2026-12-22: "it does fix single-slot issues like NPCs wearing shirts when they have a cuirass; the only case it does not solve is when there is a slot mismatch like a robe and a cuirass; we solved that problem with a list change, but the single-slot fix is still required." |
+| **Three pak sets, one per group** | The download installs `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`build_pakset.py`), never the loose containers. `release/` keeps the loose ones. User 2026-12-22: "we may want to consider if there are advantages to making one per group, like maps, items, creatures; this will make it easier to test and patch. we definitely do not want 154." |
 
 ## Implementation rules
 
@@ -129,6 +135,7 @@ The release source folders are at `X:\games\Oscuro\Oscuro's_..._alphaNN\` — **
 | `lz4` | Wrye Bash transitive (BSA handling) | `py -3 -m pip install lz4` |
 | `pyyaml` | Wrye Bash transitive (LOOT parser) | `py -3 -m pip install pyyaml` |
 | `7-Zip` | Packaging | `winget install 7zip.7zip` (or have it on PATH) |
+| `retoc` | IoStore containers (`build_pakset.py`) | `X:\mod-tools\retoc\retoc.exe` |
 | `gh` CLI | GitHub Releases | `winget install GitHub.cli` |
 | Wrye Bash checkout | TES4 parsing | `git clone https://github.com/wrye-bash/wrye-bash X:\dev\wrye-bash` (dev branch); set `WRYE_BASH_MOPY` env var if elsewhere |
 

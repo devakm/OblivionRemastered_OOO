@@ -13,9 +13,15 @@
 > copies. Delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them; to
 > use them, copy the alpha92 versions in from `alpha92_test_optional\`.
 
+> **Upgrading from an alpha to beta1:** delete the old OOO paks from
+> `…\Content\Paks\~mods\` before you install. Beta1 has three pak sets
+> (`OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P`) instead of up to a hundred loose
+> ones, and an old map pak left in place can win over the new one. See
+> *Upgrading from an alpha* below.
+
 ## Get the archive
 
-Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases). Each release archive's contents mirror the structure of the game install — the top-level folders inside the `.7z` are `OblivionRemastered\` and `OOOInstallerFloydian1.jpg` (the latter is just the installer banner image; not needed in-game).
+Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases). Each release archive's contents mirror the structure of the game install — the `.7z` holds the folder `OblivionRemastered\` and two files that the game does not need: `OOOInstallerFloydian1.jpg` (the installer banner image) and `old_pak_files.txt` (the alpha paks to delete, see *Upgrading from an alpha*).
 
 ## Install — Mod Organizer 2 (recommended)
 
@@ -66,6 +72,27 @@ MagicLoader is a separate program that runs before the game. It writes its own l
 
 In-game smoke test: spawn into the world (any new game or existing save). Encountering OOO-only creatures, items, or the Obsidian armor / weapons confirms records loaded; teleporting to one of the new `L_*_Map` cells confirms the engine paks loaded.
 
+## Upgrading from an alpha
+
+**Mod Organizer 2:** install the beta1 archive as a new mod and disable or remove the
+old OOO mod. Do not merge them.
+
+**Manual:** `old_pak_files.txt` in the archive lists every loose pak file an OOO alpha
+installed. Delete the ones you have from `…\Content\Paks\~mods\`, then install
+beta1. To do it in one step, open PowerShell in the `~mods` folder, with
+`old_pak_files.txt` copied into it. This shows what it would delete:
+
+```powershell
+Get-Content .\old_pak_files.txt | Where-Object { Test-Path -LiteralPath $_ } | Remove-Item -WhatIf
+```
+
+Run it again without `-WhatIf` to delete the files.
+
+**Saves:** an existing save still works, but start a new game to see every fix. A save
+records the outdoor world the first time the character leaves the starter dungeon. A
+save that did that with an OOO alpha installed keeps the old positions of moved camp and
+entrance objects. A save that never had an OOO alpha shows them all.
+
 ## Updating to a newer release
 
 1. Download the new `.7z` from GitHub Releases.
@@ -76,4 +103,4 @@ In-game smoke test: spawn into the world (any new game or existing save). Encoun
 ## Uninstalling
 
 - **MO2**: deactivate the mod entry, optionally delete it.
-- **Manual**: delete the `Oscuro's_Oblivion_Overhaul.esp` from `…\Data\`, the matching `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json`, the `SyncMap/Oscuro's_Oblivion_Overhaul.ini`, and any `L_*_Map.{pak,ucas,utoc}` plus the Obsidian paks from `…\Paks\~mods\`.
+- **Manual**: delete the `Oscuro's_Oblivion_Overhaul.esp` from `…\Data\`, the matching `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json`, the `SyncMap/Oscuro's_Oblivion_Overhaul.ini`, the RAX mod folder `…\Binaries\Win64\ue4ss\Mods\RAX\`, and the nine files `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`.pak`, `.ucas`, `.utoc`) from `…\Paks\~mods\`. For an alpha, delete the files that `old_pak_files.txt` lists instead.

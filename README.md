@@ -35,20 +35,24 @@ These are the runtime components a player installs separately. **None of them ar
    [RAX] build <git sha>
    [RAX][levlist] classic level band on
    [RAX][formsplit] one form object per creature on
+   [RAX][pairfix] on (default, no Mods/RAX/formsplit.json): binds a NotFoundInDatatable REFR to the cooked actor with its Guid; ...
+   [RAX][equipfix] slot fix on
    [RAX][equipfix] torso fix on (...): radius 12000, every 1000 ms, ...
    ```
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
 
-The default install has no RAX config file. Without one, all five fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+The default install has no RAX config file. Without one, all seven fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
 
 | Fix | The problem | What RAX does | Turn it off |
 |-----|-------------|---------------|-------------|
-| Custom maps | OOO's new dungeons are custom UE5 maps (`L_*_Map`) that the game's asset registry does not list, so they do not load. | At game start it reads the map list in OOO's MagicLoader file `Oscuro's_Oblivion_Overhaul_CELLMAP.json` and adds each map (`[RAX][AR] Maps: add ...` lines in `UE4SS.log`). | not possible |
+| Custom maps | OOO's new dungeons are custom UE5 maps (`L_*_Map`) that the game's asset registry does not list, so they do not load. | At game start it reads the map lists in the MagicLoader JSON files (OOO's is `Oscuro's_Oblivion_Overhaul_CELLMAP.json`) and adds each custom interior map (`[RAX][AR] Maps: add ...` lines in `UE4SS.log`). | not possible |
 | Leveled spells | NPCs and creatures can carry a leveled spell list (a spell picked by level) in their spell list. | When the game builds such an actor's spell list, RAX sends each leveled spell list on to be resolved into a real spell for that actor, and drops spell IDs that do not exist. (Antrix's fix.) | not possible |
 | Leveled lists | The remaster counts a leveled list's 8-level band down from your level. Classic Oblivion counts it down from the highest entry you qualify for. When your level falls between a list's entries, the remaster leaves out the lower entries (see the skeleton example below). | For "calculate from all levels" lists it gives the game's own picker the level of the highest entry you qualify for. The game still rolls. | not possible |
-| One form per creature | Creatures that share a 3D model show as the same creature. OOO's imps and gargoyles share one: a group of gargoyles shows as five Ancient Gargoyles, with that creature's name, stats and loot. Before the fix 20–28% of creatures showed as the wrong one. | Gives each creature or NPC its own copy of the shared form object. After the fix, 0 of 181 showed as the wrong one. | `formsplit.json` in `Mods\RAX\` containing `{ "enabled": false }` |
+| One form per creature | Creatures that share a 3D model show as the same creature. OOO's imps and gargoyles share one: a group of gargoyles shows as five Ancient Gargoyles, with that creature's name, stats and loot. Before the fix 20–28% of creatures showed as the wrong one. | Gives each creature or NPC its own copy of the shared form object. After the fix, 0 of 181 showed as the wrong one. | `formsplit.json` in `Mods\RAX\` containing `{ "enabled": false }` (pairfix stays on) |
+| Placed-actor pairing (pairfix) | The game pairs each placed reference with the UE5 actor cooked into the map, through a table that lists only base-game references. A mod reference with its own cooked actor (OOO's snow tents at the Arctic camps) finds no row, so the game spawns a second, run-time copy at the same spot: two tents in one place. | When the game is about to spawn that copy, RAX finds the cooked actor with the same ID and binds the reference to it, so nothing extra spawns. It never binds an `Oblivion.esm` reference. Results go to `UE4SS.log` as `[RAX][pairfix]` lines. | `formsplit.json` in `Mods\RAX\` containing `{ "pairfix": false }`. `{ "pairfix_rebind": false }` turns off only its rebind step. |
 | Torso fix | An NPC asleep in a one-piece outfit and woken by combat (for example OOO's Bosmer rangers) puts on greaves, gauntlets and boots but no cuirass. The chest stays bare until the sleep package ends, although the inventory shows the cuirass equipped. The game starts loading the cuirass, then cancels that load when it takes the outfit off. | Re-sends the cuirass equip that the game cancelled, through the game's own equip function. Upper body only. Results go to `UE4SS.log` as `[RAX][equipfix]` lines. | `equipwatch.json` in `Mods\RAX\` containing `{ "torso_fix": false }` |
+| Slot fix | An NPC shows one item in a body slot while the game last asked for another, for example a shirt drawn where the NPC wears a cuirass. | When a slot (helmet, head, upper body, lower body, hands, feet) shows a different item than the newest one the game requested for it, RAX sends that request again through the game's own equip function. It needs *One form per creature* on. It does not cover an outfit that fills several slots at once (a robe over a cuirass); OOO avoids that case in its item lists. | `equipwatch.json` in `Mods\RAX\` containing `{ "slot_fix": false }` |
 
 **Leveled lists example.** RAX restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. Note that the two rules only differ when your level falls between a list's entries. For example, `LL1SkeletonMelee100Pack`, the melee skeleton pack list. Its entries go up the skeleton ranks, and there's a gap between level 16 and level 26:
 
@@ -69,15 +73,29 @@ At player level 22:
 
 This holds from level 21 to 25. At 25 the remaster's range (17–25) is empty, so the game falls back to the highest entry you've reached, which is still the Champion. Between levels 17 and 20 the remaster's choice shrinks from three entries to two. With levlist on, the mix stays the same until level 26, where the next entries begin.
 
+#### What RAX writes to `UE4SS.log` by default
+
+With no config file RAX writes no files of its own. It writes these lines to `UE4SS.log`:
+
+| When | Lines |
+|------|-------|
+| Game start, once | `[RAX] build`, an on or off line per fix, about 16 `Hooked` lines, and one `[RAX][AR] Maps: add` line per custom interior map (about 200 for OOO). |
+| Each custom interior load | About 7 `[RAX][AR]` lines (query, guard, load, result). |
+| An actor with an OOO leveled spell or spell | `[RAX][LVSP]` lines (`PreDefer`, `Apply`, `Spell: from=...`) for each such spell: a few hundred lines after a save loads in a busy area. They stay on by design: they show the leveled-spell fix at work, and they are what to check if a creature or NPC has a missing or wrong spell. |
+| pairfix | One line per save load, one line per bind (at most 200 of each kind), and a `last minute:` summary every 60 seconds while the game pairs actors. |
+| formsplit | Up to 50 `own copy` lines. |
+| Torso fix | 3 `[RAX][equipfix]` lines for each NPC it acts on, again when that NPC comes back within 120 m or a map loads. |
+| Slot fix | A `re-sent` line and a `fixed` or `no effect` line for each slot it corrects, and a `first seen` line for an NPC whose newest equip requests name a different item than the one shown. |
+
 #### Debug options (manual deploy)
 
-The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
+The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on, except the RNG trace, which makes very large logs). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
 
 | File | What it records | Output (under `Mods\RAX\`) |
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
 | `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
-| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 40 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix settings (`torso_fix*`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 60 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix and slot fix settings (`torso_fix*`, `slot_fix`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
 
 **`spawnlog.json` keys**
 
@@ -87,9 +105,9 @@ The debug settings are **not** in the default install. They ship in the options 
 | `interval_ms` | `1000` | How often to look for new spawns, in milliseconds (minimum 200). |
 | `include_npcs` | `true` | Also log NPCs (bandits, marauders, rangers), not only creatures. |
 | `track_radius` | `10000` | Also write `track_*.csv`: your position and every creature or NPC within this many Unreal units (10000 = 100 m), with position, dead/alive state and shown name. `0` turns the track off. |
-| `rng_trace` | `true` | Also record every leveled-list roll and the game's `rand`/`srand` use (`rnglog_*.csv`). Hooks game functions by address; large logs. Set `false` unless you test spawn randomness. |
-| `watch_form` | (not set) | Editor ID of a UE5 form (for example `"CreatureImp"`). Puts a hardware breakpoint on its FormID and logs the game code that writes and reads it (`formwatch_*.csv`). Leave empty unless you test the same-model spawn collapse. |
-| `output_dir` | `"spawnlogs"` | Folder under `Mods\RAX\` for the logs. |
+| `rng_trace` | `false` | Also record every leveled-list roll and the game's `rand`/`srand` use (`rnglog_*.csv`). Hooks game functions by address; large logs. Set `true` only when you test spawn randomness. |
+| `watch_form` | `""` | Editor ID of a UE5 form (for example `"CreatureImp"`). Puts a hardware breakpoint on its FormID and logs the game code that writes and reads it (`formwatch_*.csv`). Leave empty unless you test the same-model spawn collapse. |
+| `output_dir` | `"spawnlogs"` | Folder under `Mods\RAX\` for the logs. RAX uses only the last folder name of the value. |
 
 **`streamwatch.json` keys**
 
@@ -97,9 +115,9 @@ The debug settings are **not** in the default install. They ship in the options 
 |-----|--------------|---------|
 | `enabled` | `true` | Turns the probe on. |
 | `delete_listener` | `true` | Also watch for the area object being freed and capture a short call stack. |
-| `spawn_history_s` | `30` | Seconds of spawn history in a snapshot (only if `spawnlog` is also on). |
-| `sweep_radius` | `10000` | Radius in Unreal units for the actor sweep at snapshot time (10000 = 100 m). |
-| `keep_files` | `5` | Newest session files kept in `streamlogs\`. |
+| `spawn_history_s` | `30` | Seconds of spawn history in a snapshot (only if `spawnlog` is also on; 0 to 300). |
+| `sweep_radius` | `10000` | Radius in Unreal units for the actor sweep at snapshot time (10000 = 100 m; 0 to 50000). |
+| `keep_files` | `5` | Newest session files kept in `streamlogs\` (1 to 50). |
 
 **`equipwatch.json` keys**
 
@@ -107,21 +125,22 @@ The debug settings are **not** in the default install. They ship in the options 
 |-----|--------------|---------|
 | `enabled` | `true` | Turns the equipment probe on. Independent of `torso_fix`. |
 | `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
-| `radius` | `4000` | NPCs farther than this many Unreal units (4000 = 40 m) are not recorded. |
+| `radius` | `6000` | NPCs farther than this many Unreal units (6000 = 60 m; 4000 when the key is missing) are not recorded (0 to 100000). |
 | `watch` | `[]` | Base FormIDs (NPC or creature, from any plugin) in load-order form, for example `"11007F85"`. When `watch` and `watch_refs` are both empty, every NPC within `radius` is watched; a list watches only those NPCs. |
 | `watch_refs` | `[]` | Reference FormIDs (click the NPC in the console), watched in addition to `watch`. |
 | `all_npcs` | `false` | `true` watches every NPC within `radius` as well as the ones listed. |
 | `hooks` | `true` | Log the native equip and remove calls (`call` lines). |
 | `keep_files` | `5` | Newest session files kept in `equiplogs\`. |
-| `max_mb` | `50` | Per-file size cap in MB for change and call lines; snapshots are always written. |
+| `max_mb` | `50` | Per-file size cap in MB for change and call lines (1 to 1024); snapshots are always written. |
 | `torso_fix` | `true` | The torso fix (on by default, also with no `equipwatch.json`). `false` turns it off. Independent of `enabled`. |
 | `torso_fix_interval_ms` | `1000` | Torso fix scan period in milliseconds (100 to 10000). |
 | `torso_fix_radius` | `12000` | Torso fix range in Unreal units (12000 = 120 m). |
 | `torso_fix_check_ms` | `2000` | Milliseconds to wait after re-sending the cuirass before checking the upper-body slot again (250 to 30000). |
 | `torso_fix_on_arrival` | `true` | Also act on an NPC first seen with leg armor and nothing on the upper body. |
 | `torso_fix_max_attempts` | `2` | Re-sends tried before giving up on that NPC until its upper body holds something again (1 to 5). |
+| `slot_fix` | `true` | The slot fix (on by default, also with no `equipwatch.json`). `false` turns it off. Independent of `enabled` and `torso_fix`; it uses the `torso_fix_*` interval, radius, check time and attempts. |
 
-A key that is not in the file takes the value in the *Test setting* column, except `enabled` and `rng_trace`, which are off when missing. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
+A key that is not in the file takes the value in the *Test setting* column, except `enabled`, which is off when missing, and `radius` in `equipwatch.json`. A value out of its range is clamped to it. The files may hold `//` comments. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
 
 ### Optional compatibility patches
 
@@ -140,8 +159,35 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 
 | Mod | Role |
 |-----|------|
-| `Begone/` | Test recording and debugging. Log-only from alpha92 (it suppresses nothing; ghost suppression is baked into the map paks). |
+| `Begone/` | Test recording and debugging. With the shipped files it suppresses nothing (ghost suppression is baked into the map paks). See *Begone* below. |
 | `OOO_REFRFix/` | Save-file migration helper for saves carrying OOO references from older alpha releases. |
+
+#### Begone
+
+- **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
+- **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. The release ships no `settings.json`, so every key below has its default: every probe off and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
+- **Quiet:** even with the defaults Begone writes its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `PROBE` line on each interior change, and on each player spell cast an `ACTION` line and a water probe. For a quiet Begone, put `{ "cast_hook": false }` in `settings.json` (NavTrace then cannot start).
+- **Suppression:** Begone hides the actors that any `*.json` in `Mods\Begone\Config\` or `Content\Dev\ObvData\Data\Begone\` lists. The shipped `Config\OscurosOblivionOverhaul.json` lists none, and the log shows `BOOT configs=1 levels=0 entries=0`. A higher `entries` count means an older list (for example from alpha91) is still there: delete it.
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `verbose` | `false` | Log a `MATCH` line for each matched actor and a `SUPR` line for each suppression. |
+| `cast_hook` | `true` | Hook the player spell cast: each cast writes an `ACTION` line and a water probe. Set `false` when another mod hooks the cast (`OOO_REFRFix` with `DIAG_SPELL_CAST_HOOK`). NavTrace needs it. |
+| `dump_nearby_actors` | `false` | On each cast, log the actors within `nearby_radius` of you. |
+| `nearby_radius` | `900` | Radius of that dump, Unreal units (minimum 1). |
+| `dump_actor_components` | `false` | In that dump, also log the world position of each static mesh component. |
+| `dump_camp_actors` | `false` | On each cast, log each actor within `camp_radius` and the position of each of its components. |
+| `camp_radius` | `250` | Radius of the camp dump, Unreal units (minimum 1). |
+| `navtrace` | `false` | NavTrace, a diagnostic of NPC movement at one camp (`NAV` lines). A spell cast starts it, **F7** stops it. It needs `navtrace_camp`, `navtrace_fire` and `navtrace_marker` (or `navtrace_sites`); without them it stays off. |
+| `navtrace_camp` / `navtrace_fire` / `navtrace_marker` | none | The site: census centre `{"x":, "y":}`, fire point and camp marker `{"x":, "y":, "z":}`, Unreal world units. |
+| `navtrace_targets` / `navtrace_fprint` | `[]` | Route-query targets and fingerprint points: `[{"id":, "x":, "y":, "z":}]`. |
+| `navtrace_sites` | `[]` | More sites, `[{"name":, "camp":, "fire":, "marker":, "targets":, "census_radius":}]`; a cast picks the site nearest you. |
+| `navtrace_census_radius` / `navtrace_census_every` | `2000` / `20` | Census ring radius (Unreal units) and how often it runs (every N ticks). |
+| `navtrace_grid_radius` / `navtrace_period_ms` | `1500` / `500` | Navmesh grid radius around the fire, and the tick period in milliseconds (minimum 100). |
+| `navtrace_cast_dumps` | `false` | With NavTrace on, a cast skips the actor and camp dumps unless this is `true` (the dumps froze the game once with NavTrace on). |
+| `navtrace_live_queries` | `true` | Live navmesh queries (`QPATH`, `RAY`, `GRID`, `ROUTE`, `FPRINT`); `false` records positions and AI state only. |
+| `navtrace_acc_radius` | `false` | **Keep it `false`:** `true` crashed the game. |
+| `navtrace_hits` / `navtrace_hits_len` | `false` / `600` | Physics traces where an NPC stalls and at each cast (`NAV HIT`, `NAV FLOOR` lines); ray length in Unreal units. Needs NavTrace on. |
 
 ## Credits
 
