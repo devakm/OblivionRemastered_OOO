@@ -1,6 +1,6 @@
 # Installation
 
-> **First time?** Install the [dependencies](dependencies.md) (Oblivion Remastered, UE4SS, MagicLoader, TesSyncMapInjector) before installing OOORS Full.
+> **First time?** Install the [dependencies](dependencies.md) (Oblivion Remastered, UE4SS, MagicLoader, TesSyncMapInjector) before installing OOORF.
 
 > **Upgrading from alpha91 or earlier:** install "UE4SS new" (see
 > [dependencies](dependencies.md)) **before** you install alpha92. Install the
@@ -26,7 +26,7 @@ Download the latest `.7z` from the [GitHub Releases page](https://github.com/dev
 ## Install — Mod Organizer 2 (recommended)
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
-2. Select the OOORS Full `.7z` you downloaded.
+2. Select the OOORF `.7z` you downloaded.
 3. MO2 will detect the `OblivionRemastered\` root and offer to install it as a "Game data" mod. Accept.
 4. Activate the mod (check it in the left pane).
 5. In the right-pane plugin list, ensure `Oscuro's_Oblivion_Overhaul.esp` is checked. Optionally check any of the OptionalPatches that match your other mods.
@@ -36,13 +36,15 @@ Download the latest `.7z` from the [GitHub Releases page](https://github.com/dev
 
 `OblivionRemastered\alpha92_test_optional\` holds UE4SS mods that are not installed by default (`Begone`, `OOO_REFRFix`). Their install tree is intact: to enable one, copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `…\Binaries\Win64\ue4ss\Mods\`.
 
-It also holds the RAX debug settings (`Mods\RAX\spawnlog.json`, `streamwatch.json`, `equipwatch.json`). RAX needs none of them: copy a file into the installed `…\Mods\RAX\` only to turn that debug option on. What each one records: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
+> **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
+
+It also holds two ready-made sets of log settings for RAX and Begone, `logging\light\` and `logging\heavy\`. Neither mod needs them: copy one file from a set into the installed `…\Mods\RAX\` or `…\Mods\Begone\` only to turn that log on. Use `light\` for a normal play session, and `heavy\` only when a developer asks. What each file records, and the rules for a safe test: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
 
 ### Optional patches
 
 To enable any OptionalPatch, **drag the relevant `.esp` from `…\Data\OptionalPatches\` up into `…\Data\`** so the engine sees it. Repeat for each you want.
 
-If you're on the Deluxe Edition, also replace the regular `…\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` with the one from `…\Data\OptionalPatches\SyncMap - DeluxeEdition\`.
+On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 there is no SyncMap file to swap: the one in `…\Data\OptionalPatches\SyncMap - DeluxeEdition\` is the same as the installed one.
 
 ## Install — manual
 
@@ -58,9 +60,12 @@ After the first launch, `<game>\OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.lo
 
 ```
 UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
-[RAX] build 7e53ab7
+[RAX] build 0661ba4
 [RAX][levlist] classic level band on
 [RAX][formsplit] one form object per creature on
+[RAX][pairfix] on (...)
+[RAX][equipfix] slot fix on
+[RAX][equipfix] torso fix on (...)
 [RAX][AR] Maps: add "/game/maps/interiors/..." from "Oscuro's_Oblivion_Overhaul_CELLMAP.json" (MagicLoader)
 [Lua] [BB's TesSyncMapInjector v0.1.8] --[[ Got Oblivion's Unreal Sync Map! ]]--
 [Lua] [BB's TesSyncMapInjector v0.1.8] Applying Oscuro's_Oblivion_Overhaul.ini...
@@ -94,6 +99,8 @@ save that did that with an OOO alpha installed keeps the old positions of moved 
 entrance objects. A save that never had an OOO alpha shows them all.
 
 ## Updating to a newer release
+
+From an alpha, follow *Upgrading from an alpha* above instead.
 
 1. Download the new `.7z` from GitHub Releases.
 2. **Recommended:** review the diff doc on the release page (auto-generated from the manifest) to see which files changed — useful for spotting breaking changes ahead of time.

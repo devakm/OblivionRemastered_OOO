@@ -28,7 +28,9 @@ Pipeline for each set (under ``work/pakset/<name>/``):
 
   1. unpack   ``retoc unpack-raw`` each of its containers into ``raw/<stem>/``
   2. merge    hard-link every non-header chunk into ``merged/chunks/``, union the
-              chunk-path manifests, write the merged ContainerHeader chunk
+              chunk-path manifests, write the merged ContainerHeader chunk. A chunk
+              in two containers is kept once when its bytes and its store entry are
+              identical; any difference stops the build
   3. pack     ``retoc pack-raw merged/ out/<name>.utoc``; copy the .pak stub
   4. gates    (a) chunk IDs and types: every input chunk present, no extras
               (also catches a truncated pack, ItemClone key-learning #54);
@@ -243,9 +245,9 @@ def merge(utocs: list[Path], raw: Path, merged: Path, name: str, report: dict) -
     (merged / "chunks").mkdir(parents=True)
     paths: dict[str, str] = {}
     version = mount = None
-    all_pids: list[bytes] = []
-    all_entries: list = []
+    store: dict[bytes, tuple] = {}                          # package id -> store entry
     owner: dict[str, str] = {}
+    shared: list[str] = []
     for u in utocs:
         src = raw / u.stem
         man = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
@@ -257,13 +259,18 @@ def merge(utocs: list[Path], raw: Path, merged: Path, name: str, report: dict) -
             if paths.get(cid, p) != p:
                 sys.exit(f"chunk path conflict {cid}: {paths[cid]} vs {p}")
             paths[cid] = p
-        headers = []
+        headers, own = [], set()
         for f in sorted((src / "chunks").iterdir()):
             if f.name.endswith("06"):
                 headers.append(f)
                 continue
+            own.add(f.name)
             if f.name in owner:
-                sys.exit(f"chunk {f.name} in both {owner[f.name]} and {u.stem}")
+                # An asset that several paks carry (BP_OOOGrassExclusion) is kept once.
+                if not filecmp.cmp(f, merged / "chunks" / f.name, shallow=False):
+                    sys.exit(f"chunk {f.name} in both {owner[f.name]} and {u.stem}, with different content")
+                shared.append(f"{f.name} ({owner[f.name]}, {u.stem})")
+                continue
             owner[f.name] = u.stem
             os.link(f, merged / "chunks" / f.name)
         if len(headers) != 1:
@@ -271,13 +278,13 @@ def merge(utocs: list[Path], raw: Path, merged: Path, name: str, report: dict) -
         hcid, pids, entries = parse_header(headers[0].read_bytes(), u.stem)
         if hcid.hex() != headers[0].name[:16]:
             sys.exit(f"{u.stem}: header container id {hcid.hex()} != chunk id {headers[0].name}")
-        exports = {f[:16] for f, o in owner.items() if o == u.stem and f.endswith("01")}
+        exports = {f[:16] for f in own if f.endswith("01")}
         if {p.hex() for p in pids} != exports:
             sys.exit(f"{u.stem}: header package list does not match its export chunks")
-        all_pids += pids
-        all_entries += entries
-    if len(set(all_pids)) != len(all_pids):
-        sys.exit("duplicate package id across containers")
+        for pid, entry in zip(pids, entries):
+            if store.setdefault(pid, entry) != entry:
+                sys.exit(f"{u.stem}: package {pid.hex()} has another store entry than in an earlier container")
+    all_pids, all_entries = list(store), list(store.values())
     cid = container_id(name)
     header = build_header(cid, all_pids, all_entries)
     # self-check: the merged header parses back to exactly what went in
@@ -288,9 +295,11 @@ def merge(utocs: list[Path], raw: Path, merged: Path, name: str, report: dict) -
         {"chunk_paths": paths, "version": version, "mount_point": mount}, indent=2) + "\n",
         encoding="utf-8")
     report["merge"] = {"chunks": len(owner), "packages": len(all_pids),
-                       "header_bytes": len(header), "container_id": cid.hex()}
+                       "header_bytes": len(header), "container_id": cid.hex(), "shared": shared}
     print(f"  {len(owner)} chunks, {len(all_pids)} packages, header {len(header):,} B, "
           f"container id {cid.hex()}")
+    for s in shared:
+        print(f"  identical in two containers, kept once: {s}")
     return cid
 
 

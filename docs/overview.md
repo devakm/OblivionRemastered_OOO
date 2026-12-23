@@ -1,6 +1,6 @@
-# Overview — what OOORS Full bundles
+# Overview — what OOORF bundles
 
-**Oscuro's Oblivion Overhaul Remastered FULL** ("OOORS Full") is the Oblivion Remastered (UE5) re-release of the long-running **Oscuro's Oblivion Overhaul** (OOO) gameplay mod, with Shivering Isles content extended to match. This repo tracks every alpha build.
+**Oscuro's Oblivion Overhaul Remastered FULL** ("OOORF") is the Oblivion Remastered (UE5) re-release of the long-running **Oscuro's Oblivion Overhaul** (OOO) gameplay mod, with Shivering Isles content extended to match. This repo tracks every alpha and beta build.
 
 ## How releases are stored
 
@@ -17,7 +17,7 @@ This means `git checkout <tag>` reproduces the **text content** of any historica
 
 ## What ships in a release
 
-A release is a directory tree the user merges into their `Oblivion Remastered\` install. The latest build (`alpha90`) includes:
+A release is a directory tree the user merges into their `Oblivion Remastered\` install. From `beta1` it includes:
 
 ### Game-data overlay (`OblivionRemastered/Content/Dev/ObvData/Data/`)
 
@@ -28,26 +28,27 @@ A release is a directory tree the user merges into their `Oblivion Remastered\` 
 | `OptionalPatches/OOO_OOMC_Compatibility_Patch.esp` | Compatibility for **OOMC** ([Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992)). |
 | `OptionalPatches/OOO_UORP.esp` | Compatibility for the Unofficial Oblivion Remaster Patch. |
 | `OptionalPatches/OOO_UnlimitedRingsReduxPatch.esp` | Compatibility for the Unlimited Rings Redux mod. |
-| `OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini` | Alternate SyncMap override for Deluxe-edition users. |
+| `OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini` | SyncMap copy for Deluxe-edition users. The alphas pointed some sets at Deluxe Edition models here; from beta1 those sets have their own models and the file is the same as the standard one. |
 | `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json` | Per-record-type JSON exports (ACTI, ALCH, AMMO, ARMO, BOOK, CELL, CELLMAP, CLAS, CLOT, CONT, CREA, DIAL, DOOR, ENCH, FACT, INGR, KEY, MISC, NPC_, QUST, SCPT, SGST, SLGM, SPELL, WEAP). Consumed by **MagicLoader** at game launch. |
 | `SyncMap/Oscuro's_Oblivion_Overhaul.ini` | TES4 FormID → UE5 SoftObjectPath mappings consumed by **TesSyncMapInjector** at load time. |
 
 ### Engine overlay (`OblivionRemastered/Content/Paks/~mods/`)
 
-21 new outdoor / cave maps as IoStore triplets (`.pak` + `.ucas` + `.utoc`):
+Three IoStore pak sets, each a `.pak`, `.ucas` and `.utoc` (nine files):
 
-`L_Arondar_Map`, `L_Baras_Map`, `L_BloodClotCave_Map`, `L_BrokenToothCaveXX_Map`, `L_Cehan_Map`, `L_DeepCoverCav_Map`, `L_Dostares_Map`, `L_DrownedHopesCa_Map`, `L_GloomWayCaveXX_Map`, `L_GraveGroundCaveXX_Map`, `L_LipsTarn03_Map`, `L_NarindXXX_Map`, `L_OOOR1waterCave_Map`, `L_OOOR2waterCave02_Map`, `L_OOORCastleInterior_Map`, `L_OscuroWaterCellCHMGWell0_Map`, `L_RedGillCave_Map`, `L_RosulasXX_Map`, `L_ThunderingSte_Map`, `L_VarastalXX_Map`, `L_Yele_Map`.
+| Set | Holds |
+|-----|-------|
+| `OOO_Maps_P` | 21 interior maps (OOO's 17 dungeons and caves, and four other interiors), the camps and exterior fixes, the camp ground, and the NPC navigation data |
+| `OOO_Items_P` | Every item set (armor, weapons and shields), the quest objects and the wall notices |
+| `OOO_Creatures_P` | The creatures with their own look, and the wisp colours |
 
-Plus the **Obsidian set** (Glass-armor recolor from the sister `OblivionRemastered_ItemClone` project):
-
-- `ObsidianItems.{pak,ucas,utoc}` — cloned Glass weapons + armor renamed to Obsidian.
-- `ObsidianMaterials.{pak,ucas,utoc}` — bronze/black retexture overlays for the Obsidian set.
+`old_pak_files.txt` in the archive lists the loose paks of the alphas, which an upgrade deletes. The loose containers that each set merges are recorded in `manifests/paksets/<tag>.json`.
 
 ### UE4SS mods (`OblivionRemastered/Binaries/Win64/ue4ss/Mods/`)
 
 | Mod | What it does |
 |-----|--------------|
-| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, and the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap). Built for "UE4SS new" v3.0.1-1164 only. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
+| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, placed-actor pairing (no second copy of an object that has its own cooked actor), the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap), and the slot fix (an NPC shows the item it wears). Built for "UE4SS new" v3.0.1-1164 only. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ### Optional test mods (`OblivionRemastered/alpha92_test_optional/`)
 
@@ -55,9 +56,11 @@ From alpha92, these are **not installed by default**. They ship under `alpha92_t
 
 | Mod | What it does |
 |-----|--------------|
-| `Begone/` | Removes specific actor/object references at runtime; configured by `Config/OscurosOblivionOverhaul.json`. |
+| `Begone/` | Test recording and debugging. It hides nothing now (the map paks carry that), and it logs a spell cast only when a `settings.json` turns that on. |
 | `OOO_REFRFix/` | Fixes spawn / placement deltas for OOO references (`Scripts/spawn_deltas.lua`). |
-| `RAX/` (config files only) | RAX debug settings as used in testing: `spawnlog.json` (spawn log), `streamwatch.json` (streaming-level crash probe), `equipwatch.json` (equipment probe and the torso fix settings). Copy a file into the installed `Mods/RAX/` to turn it on. |
+| `logging/light/`, `logging/heavy/` (settings files only, outside `Binaries/`) | Two ready-made sets of log settings for RAX (`spawnlog.json`, `streamwatch.json`, and in `heavy/` also `equipwatch.json`) and Begone (`settings.json`). Copy one file into the installed `Mods/RAX/` or `Mods/Begone/` to turn that log on: `light/` for a normal play session, `heavy/` only when a developer asks. |
+
+The game may crash more often while a log is on: `READ-FIRST-logging-warning.txt` in the folder says how to use them safely.
 
 ## How a release evolves
 

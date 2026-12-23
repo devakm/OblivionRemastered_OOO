@@ -58,6 +58,53 @@ def test_container_ids_differ_between_groups():
     assert len({bp.container_id(n) for n in bp.GROUPS}) == len(bp.GROUPS)
 
 
+def _raw(root, stem, packages):
+    """One `retoc unpack-raw` folder. packages: {package id byte: (export bytes, [imported id bytes])}."""
+    chunks = root / stem / "chunks"
+    chunks.mkdir(parents=True)
+    pids = [bytes([i]) * 8 for i in packages]
+    entries = [([bytes([j]) * 8 for j in imports], []) for _, imports in packages.values()]
+    for pid, (data, _) in zip(pids, packages.values()):
+        (chunks / f"{pid.hex()}00000001").write_bytes(data)
+    cid = bp.container_id(stem)
+    (chunks / f"{cid.hex()}00000006").write_bytes(bp.build_header(cid, pids, entries))
+    (root / stem / "manifest.json").write_text(json.dumps({
+        "version": 8, "mount_point": "../../../",
+        "chunk_paths": {f"{p.hex()}00000001": f"P{p.hex()}.uasset" for p in pids}}), encoding="utf-8")
+    return Path(f"{stem}.utoc")
+
+
+def test_identical_asset_in_two_containers_is_merged_once(tmp_path):
+    raw = tmp_path / "raw"
+    utocs = [_raw(raw, "CampA_P", {1: (b"map a", [9]), 9: (b"shared blueprint", [])}),
+             _raw(raw, "CampB_P", {9: (b"shared blueprint", []), 2: (b"map b", [9])})]
+    report = {}
+    cid = bp.merge(utocs, raw, tmp_path / "merged", "OOO_Maps_P", report)
+    chunks = tmp_path / "merged" / "chunks"
+    assert {f.name for f in chunks.iterdir() if f.name.endswith("01")} == {
+        bytes([i]).hex() * 8 + "00000001" for i in (1, 2, 9)}
+    _, pids, entries = bp.parse_header((chunks / f"{cid.hex()}00000006").read_bytes(), "merged")
+    assert dict(zip(pids, entries)) == {
+        b"\x01" * 8: ([b"\x09" * 8], []), b"\x09" * 8: ([], []), b"\x02" * 8: ([b"\x09" * 8], [])}
+    assert len(pids) == 3
+    assert report["merge"]["shared"] == ["090909090909090900000001 (CampA_P, CampB_P)"]
+
+
+def test_same_chunk_with_other_content_stops_the_merge(tmp_path):
+    raw = tmp_path / "raw"
+    utocs = [_raw(raw, "CampA_P", {9: (b"cell, version 1", [])}),
+             _raw(raw, "CampB_P", {9: (b"cell, version 2", [])})]
+    with pytest.raises(SystemExit, match="CampA_P and CampB_P"):
+        bp.merge(utocs, raw, tmp_path / "merged", "OOO_Maps_P", {})
+
+
+def test_same_package_with_other_store_entry_stops_the_merge(tmp_path):
+    raw = tmp_path / "raw"
+    utocs = [_raw(raw, "CampA_P", {9: (b"same", [1])}), _raw(raw, "CampB_P", {9: (b"same", [2])})]
+    with pytest.raises(SystemExit, match="store entry"):
+        bp.merge(utocs, raw, tmp_path / "merged", "OOO_Maps_P", {})
+
+
 def _tree(tmp_path, monkeypatch):
     """A small release tree with one loose container per group and built sets."""
     release, work = tmp_path / "release", tmp_path / "pakset"

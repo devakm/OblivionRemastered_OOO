@@ -1,7 +1,31 @@
 # Handoff: beta1 release staging, 2026-12-23
 
+> **Replaced by [handoff-2026-12-23-beta1-s2.md](handoff-2026-12-23-beta1-s2.md).** Read this one only for history.
+
 Start here. Read `docs/release-process.md` (the runbook) next. Beta1 is not released: no tag, no archive.
 OOO = this repo. The user deploys and tests in game; you never write to the game install.
+
+## 0. Update, 2026-12-23, second session (it replaces sections 2 and 3 where they differ)
+
+- **Gathered:** the 19 newer files. The planner lists nothing newer in the install.
+- **Logging (step 2): done.** Begone script v1.6.0 is staged from MapClone (`61fc29ae7c996112`; the installed copy is
+  still v1.5.0, so the planner shows it as `stale-mtime`, which is right). MapClone's `light` and `heavy`
+  sets replace the three RAX files in the options folder (user, 2026-12-23), under `alpha92_test_optional/logging/`,
+  with `READ-FIRST-logging-warning.txt` (all untracked until `release.py` commits them). The warning is in the README,
+  `docs/installation.md`, `docs/dependencies.md`, `docs/overview.md`, the highlights and the website.
+- **Pak sets (step 5): built again** after the gather, all gates pass (`work/pakset_build_20261223.txt`). The merge first
+  stopped on `BP_OOOGrassExclusion`, which the Marsh-Punk and Melus grave paks both carry, byte-identical. It now keeps
+  such an asset once (`481891d`). Never tested in game. Build again if `SeranCampExterior_P` changes.
+- **SyncMap (step 4): waits for the user at gate 1.** `work/beta1_syncmap_gate1_20261223.txt` shows each row that the sync
+  changes: `00DEA6` on in the standard file, the four Seducer rows off in the Deluxe file. After it the two files are
+  identical: the source has no Deluxe model row left (alpha93 had 72 swaps). `release.py` stops until this is done, also
+  for `--test-archive`.
+- **Notes (step 7): done.** The highlights are level with the website, corrected in both: the seven goblin shields have no
+  icons of their own (all use the leather shield icon), Ancient Mithril has dragon eyes on the battle axe too, no Deluxe
+  SyncMap swap, and the Giant Wolf name (it was "o").
+- **Website:** checked page by page against the staged files. Corrections are on devnull `beta1-pages` (`0f5ba4f`,
+  `bd32924`, `16db6a7`), not merged, not pushed. Its text "no SyncMap swap" is true only after the SyncMap sync. The `TODO-BETA1` placeholders wait for `release.py`. After the release also add the Spawn Danger data.
+- **Still the user's:** SERAN-PEN-T2, ROCKDOUBLE-T1, SyncMap gate 1, then the test download.
 
 ## 1. Merges: all local, nothing pushed
 
