@@ -93,6 +93,26 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 
 The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on, except the RNG trace, which makes very large logs). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
 
+**Which log for which question**
+
+| Question | Light log: fine for a normal play session | Heavy log: only when a developer asks |
+|----------|-------------------------------------------|---------------------------------------|
+| The game crashes when you walk between areas or load a save | `streamwatch.json` | not needed |
+| Which creature or NPC spawned here | `spawnlog.json` with `"track_radius": 0` | `spawnlog.json` as shipped (also the positions within 100 m); `"rng_trace": true` adds every leveled-list roll |
+| Where was I, and how deep is the water | Begone with `{ "cast_hook": true }` | Begone with the `dump_*` keys |
+| An NPC does not find its way | not possible | Begone NavTrace, with the site values the developer gives you |
+| An NPC wears the wrong armor or none | not possible | `equipwatch.json` |
+
+**Rules for a safe test**
+
+1. Close the game before you add or remove a settings file. RAX and Begone read them once, at game start.
+2. Use one file at a time. If the game crashes, you then know which log was on.
+3. Keep a heavy test to 10 to 15 minutes, at one place, and do not save over a normal save.
+4. Do not use `player.moveto` while NPCs chase you. Load a save first.
+5. NavTrace starts with a spell cast. Stop it with F7 before you leave the area.
+6. Copy the logs before you start the game again, also after a crash: Begone empties its log at each start. Send the log, the crash folder and the name of the file that was on.
+7. Delete the files you copied when the test is over.
+
 | File | What it records | Output (under `Mods\RAX\`) |
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
@@ -170,7 +190,7 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
 - **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. The release ships no `settings.json`, so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
-- **Defaults:** Begone writes its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`) and a `PROBE` line on each interior change. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, put `{ "cast_hook": true }` in `settings.json`.
+- **Defaults:** Installed without a `settings.json`, Begone still writes a small basic log: its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `RESTART` line when you change area, and a `PROBE` line when the loaded interior changes or you go in or out of the water in a water cave. No setting turns that off; delete `Mods\Begone\` after the test. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, put `{ "cast_hook": true }` in `settings.json`.
 - **Suppression:** Begone hides the actors that any `*.json` in `Mods\Begone\Config\` or `Content\Dev\ObvData\Data\Begone\` lists. The shipped `Config\OscurosOblivionOverhaul.json` lists none, and the log shows `BOOT configs=1 levels=0 entries=0`. A higher `entries` count means an older list (for example from alpha91) is still there: delete it.
 
 | Key | Default | Meaning |
