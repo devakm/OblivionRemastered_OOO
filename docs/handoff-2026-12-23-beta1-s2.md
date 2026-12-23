@@ -21,19 +21,19 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 | Website (devnull `beta1-pages`) | Complete except the placeholders and the incoming work (section 6) |
 | Test download | Not built. `release.py` stops until the SyncMap is done |
 
-## 2. Branches: nothing pushed
+## 2. Branches: merged into local `main`, nothing pushed
 
-| Repo | Branch with the newest work | Ahead of local `main` | Local `main` not pushed |
+| Repo | Branch with the newest work | Not in local `main` | Local `main` not pushed |
 |---|---|---|---|
-| OOO | `staging/beta1` | 8 commits (with this file) | 28 commits |
-| devnull | `beta1-pages`, `16db6a7` | 3 commits | 66 commits |
+| OOO | `staging/beta1` | nothing: merged with this file | 38 commits |
+| devnull | `beta1-pages`, `16db6a7` | nothing: merged | 70 commits |
 | MapClone | `claude/beta1-orchestration` | 8 commits, work goes on there | 213 commits |
 | ItemClone, RAX | nothing open for beta1 | 0 | 3 and 2 commits |
 | knowledge | nothing open | 0 | 0 (pushed) |
 
-- **The merge of OOO `staging/beta1` and devnull `beta1-pages` into local `main` was asked at the end of this session.** Read
-  the user's answer, or check with `git log main`. The user's standing wish for beta1 (2026-12-23): "make sure everything is
-  merged but not pushed".
+- **OOO `staging/beta1` and devnull `beta1-pages` are merged into local `main`** (user, 2026-12-23: "Resolve the diffs and merge
+  both"). There were no conflicts. The checkouts still sit on their branches: continue there, then merge again when the user
+  approves. The user's wish for beta1 (2026-12-23): "make sure everything is merged but not pushed".
 - **A push of devnull `main` publishes the website.** Not before the release exists and the placeholders are filled.
 - Leave alone: SpawnClone `claude/seducer-armor-thumb` (the Seducer is not in beta1), RAX `streamwatch-loadhook`, OOO
   `variants/alpha32nex`.
@@ -144,7 +144,7 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 5. `release.py beta1 --test-archive` writes `dist/beta1-test.7z`. The user installs it as a player does: old paks deleted, no JSON file
    in `Mods\RAX\`. Check the RAX start lines that the README lists. This is the first in-game test of the pak sets
    (candidates C-OOO-001 and C-OOO-002 in the knowledge register: record the result there).
-6. Switch this checkout to `main` after the merge, then `release.py beta1`. The staged edits carry over: no committed `release/` file
+6. Merge the newest branch work, switch this checkout to `main`, then `release.py beta1`. The staged edits carry over: no committed `release/` file
    differs between the branches.
 7. Inspect the archive and the notes. Then fill the website placeholders.
 8. Publish only on the user's word: push, GitHub release, website push, Spawn Danger data.
