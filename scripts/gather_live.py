@@ -178,11 +178,10 @@ REDIRECTS = {
 }
 
 # Optional, manually deployed mods ship under release/OblivionRemastered/
-# alphaNN_test_optional/ with their install tree intact beneath it. The same
-# folder holds settings that must not be in the default install: the RAX debug
-# configs (Mods/RAX/spawnlog.json, streamwatch.json, equipwatch.json) are tracked
-# only there, so each run refreshes them from the live Mods/RAX/ copies while the
-# default tree ships RAX with no config file (every probe off).
+# alphaNN_test_optional/ with their install tree intact beneath it. A file there is
+# refreshed from the live install; the default tree never gets a copy. The log
+# settings (logging/light, logging/heavy) come from MapClone ue4ss_mods/diagnostics
+# instead, so they show as no-source.
 TEST_OPTIONAL_PREFIX = re.compile(r"^alpha\d+_test_optional/")
 
 # Repo-metadata artifacts that have no live counterpart and must be skipped.

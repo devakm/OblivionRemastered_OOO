@@ -7,8 +7,9 @@ OOO = this repo. The user deploys and tests in game; you never write to the game
 
 - **Gathered:** the 19 newer files. The planner lists nothing newer in the install.
 - **Logging (step 2): done.** Begone script v1.6.0 is staged from MapClone (`61fc29ae7c996112`; the installed copy is
-  still v1.5.0, so the planner shows it as `stale-mtime`, which is right). The three RAX files stay in the options folder,
-  with `READ-FIRST-logging-warning.txt` beside them (untracked until `release.py` commits it). The warning is in the README,
+  still v1.5.0, so the planner shows it as `stale-mtime`, which is right). MapClone's `light` and `heavy`
+  sets replace the three RAX files in the options folder (user, 2026-12-23), under `alpha92_test_optional/logging/`,
+  with `READ-FIRST-logging-warning.txt` (all untracked until `release.py` commits them). The warning is in the README,
   `docs/installation.md`, `docs/dependencies.md`, `docs/overview.md`, the highlights and the website.
 - **Pak sets (step 5): built again** after the gather, all gates pass (`work/pakset_build_20261223.txt`). The merge first
   stopped on `BP_OOOGrassExclusion`, which the Marsh-Punk and Melus grave paks both carry, byte-identical. It now keeps

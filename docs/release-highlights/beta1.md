@@ -150,12 +150,13 @@ both on by default:
   The fix covers one body slot at a time. An outfit that covers several, such as a robe,
   could still replace a cuirass, so OOO's Sylvan enemies no longer carry such outfits.
   To turn the fix off, use `{ "slot_fix": false }` in the same file.
-- **Test settings in the options folder:** beta1 ships RAX's test settings files in
-  `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`; copy a
-  file into the `Mods\RAX\` folder to turn its log on. As in alpha93, the default
-  install has no RAX config file, so every fix is on and every debug log is off.
-  The README documents each file and every key. **The game may crash more often while a
-  log is on,** so turn one on only for a test, and off again directly after it.
+- **Log settings in the options folder:** beta1 ships two ready-made sets for RAX and
+  Begone, `light` and `heavy`, in `OblivionRemastered\alpha92_test_optional\logging\`.
+  Copy one file into the installed `Mods\RAX\` or `Mods\Begone\` folder to turn that log
+  on: `light` for a normal play session, `heavy` only when a developer asks. As in
+  alpha93, the default install has no RAX config file, so every fix is on and every debug
+  log is off. The README documents each file and every key. **The game may crash more often
+  while a log is on,** so turn one on only for a test, and off again directly after it.
 - **Two new debug logs for testers:** `equipwatch.json` records what nearby NPCs
   equip and wear, for bare or wrongly dressed NPCs, and `streamwatch.json` records
   the game's map-streaming list, to trace a crash in map streaming.

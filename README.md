@@ -91,16 +91,16 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
-The debug settings are **not** in the default install. They ship in the options folder, `OblivionRemastered\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\RAX\`, as the settings used in testing (every probe on, except the RNG trace, which makes very large logs). To turn one on, copy its `.json` file into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. Copy only the files you want; to turn one off, delete it or set `"enabled": false`. RAX reads the files at game start. The files are plain JSON (no comments); the tables below explain every key.
+The debug settings are **not** in the default install. They ship in the options folder as two ready-made sets, `OblivionRemastered\alpha92_test_optional\logging\light\` and `OblivionRemastered\alpha92_test_optional\logging\heavy\`, each laid out like the UE4SS `Mods` folder. To turn a log on, close the game, copy its `.json` file from `light\Mods\RAX\` or `heavy\Mods\RAX\` into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. The `Mods\Begone\settings.json` of a set goes into the installed `Mods\Begone\` the same way, and needs Begone installed. Copy only the file you want; to turn the log off, delete it. The tables below explain every key.
 
 **Which log for which question**
 
-| Question | Light log: fine for a normal play session | Heavy log: only when a developer asks |
+| Question | `light\`: fine for a normal play session | `heavy\`: only when a developer asks |
 |----------|-------------------------------------------|---------------------------------------|
 | The game crashes when you walk between areas or load a save | `streamwatch.json` | not needed |
-| Which creature or NPC spawned here | `spawnlog.json` with `"track_radius": 0` | `spawnlog.json` as shipped (also the positions within 100 m); `"rng_trace": true` adds every leveled-list roll |
-| Where was I, and how deep is the water | Begone with `{ "cast_hook": true }` | Begone with the `dump_*` keys |
-| An NPC does not find its way | not possible | Begone NavTrace, with the site values the developer gives you |
+| Which creature or NPC spawned here | `spawnlog.json`: one line for each spawn | `spawnlog.json`: also the positions within 100 m and every leveled-list roll (large logs) |
+| Where was I, and how deep is the water | Begone `settings.json`: one entry for each spell cast | the same file, also the objects near you if you set `navtrace` to `false` |
+| An NPC does not find its way | not possible | Begone `settings.json` (NavTrace). It holds one site, the Smoke Hole camp; ask the developer for the values of the place to test |
 | An NPC wears the wrong armor or none | not possible | `equipwatch.json` |
 
 **Rules for a safe test**
@@ -117,23 +117,23 @@ The debug settings are **not** in the default install. They ship in the options 
 |------|-----------------|----------------------------|
 | `spawnlog.json` | Every creature and NPC as it spawns: reference and base FormID, your level, location and cell. One file per game start, with a run number per loaded save. | `spawnlogs\spawnlog_<UTC start>.csv`, `track_<UTC start>.csv`, and the `rnglog_*.csv` / `formwatch_*.csv` files of the options below |
 | `streamwatch.json` | A snapshot of the world's streaming-level list (slot contents, nearby actors, recent spawns) when an entry is null or invalid. For the "null `StreamingLevels` entry" crash. Read-only. | `streamlogs\streamwatch_<UTC start>.jsonl` |
-| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 60 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix and slot fix settings (`torso_fix*`, `slot_fix`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
+| `equipwatch.json` | What NPCs near you equip per body slot (every NPC within 40 m unless you list some), what the game draws, their AI package, and every native equip call on them. For bare or wrongly dressed NPCs. Read-only. Also holds the torso fix and slot fix settings (`torso_fix*`, `slot_fix`). | `equiplogs\equipwatch_<UTC start>.jsonl`; torso fix results go to `UE4SS.log` as `[RAX][equipfix]` lines |
 
 **`spawnlog.json` keys**
 
-| Key | Test setting | Meaning |
-|-----|--------------|---------|
-| `enabled` | `true` | Turns the spawn logger on. |
-| `interval_ms` | `1000` | How often to look for new spawns, in milliseconds (minimum 200). |
-| `include_npcs` | `true` | Also log NPCs (bandits, marauders, rangers), not only creatures. |
-| `track_radius` | `10000` | Also write `track_*.csv`: your position and every creature or NPC within this many Unreal units (10000 = 100 m), with position, dead/alive state and shown name. `0` turns the track off. |
-| `rng_trace` | `false` | Also record every leveled-list roll and the game's `rand`/`srand` use (`rnglog_*.csv`). Hooks game functions by address; large logs. Set `true` only when you test spawn randomness. |
-| `watch_form` | `""` | Editor ID of a UE5 form (for example `"CreatureImp"`). Puts a hardware breakpoint on its FormID and logs the game code that writes and reads it (`formwatch_*.csv`). Leave empty unless you test the same-model spawn collapse. |
-| `output_dir` | `"spawnlogs"` | Folder under `Mods\RAX\` for the logs. RAX uses only the last folder name of the value. |
+| Key | Light | Heavy | Meaning |
+|-----|-------|-------|---------|
+| `enabled` | `true` | `true` | Turns the spawn logger on. |
+| `interval_ms` | `1000` | `1000` | How often to look for new spawns, in milliseconds (minimum 200). |
+| `include_npcs` | `true` | `true` | Also log NPCs (bandits, marauders, rangers), not only creatures. |
+| `track_radius` | `0` | `10000` | Also write `track_*.csv`: your position and every creature or NPC within this many Unreal units (10000 = 100 m), with position, dead/alive state and shown name. `0` turns the track off. |
+| `rng_trace` | `false` | `true` | Also record every leveled-list roll and the game's `rand`/`srand` use (`rnglog_*.csv`). Hooks game functions by address; large logs. |
+| `watch_form` | `""` | `""` | Editor ID of a UE5 form (for example `"CreatureImp"`). Puts a hardware breakpoint on its FormID and logs the game code that writes and reads it (`formwatch_*.csv`). Leave empty unless you test the same-model spawn collapse. |
+| `output_dir` | `"spawnlogs"` | `"spawnlogs"` | Folder under `Mods\RAX\` for the logs. RAX uses only the last folder name of the value. |
 
 **`streamwatch.json` keys**
 
-| Key | Test setting | Meaning |
+| Key | Both sets | Meaning |
 |-----|--------------|---------|
 | `enabled` | `true` | Turns the probe on. |
 | `delete_listener` | `true` | Also watch for the area object being freed and capture a short call stack. |
@@ -143,11 +143,11 @@ The debug settings are **not** in the default install. They ship in the options 
 
 **`equipwatch.json` keys**
 
-| Key | Test setting | Meaning |
+| Key | Heavy | Meaning |
 |-----|--------------|---------|
 | `enabled` | `true` | Turns the equipment probe on. Independent of `torso_fix`. |
 | `interval_ms` | `500` | Scan period in milliseconds (100 to 10000). |
-| `radius` | `6000` | NPCs farther than this many Unreal units (6000 = 60 m; 4000 when the key is missing) are not recorded (0 to 100000). |
+| `radius` | `4000` | NPCs farther than this many Unreal units (4000 = 40 m) are not recorded (0 to 100000). |
 | `watch` | `[]` | Base FormIDs (NPC or creature, from any plugin) in load-order form, for example `"11007F85"`. When `watch` and `watch_refs` are both empty, every NPC within `radius` is watched; a list watches only those NPCs. |
 | `watch_refs` | `[]` | Reference FormIDs (click the NPC in the console), watched in addition to `watch`. |
 | `all_npcs` | `false` | `true` watches every NPC within `radius` as well as the ones listed. |
@@ -162,7 +162,7 @@ The debug settings are **not** in the default install. They ship in the options 
 | `torso_fix_max_attempts` | `2` | Re-sends tried before giving up on that NPC until its upper body holds something again (1 to 5). |
 | `slot_fix` | `true` | The slot fix (on by default, also with no `equipwatch.json`). `false` turns it off. Independent of `enabled` and `torso_fix`; it uses the `torso_fix_*` interval, radius, check time and attempts. |
 
-A key that is not in the file takes the value in the *Test setting* column, except `enabled`, which is off when missing, and `radius` in `equipwatch.json`. A value out of its range is clamped to it. The files may hold `//` comments. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
+The set's `equipwatch.json` leaves out the `torso_fix_*` keys; the table gives their defaults. Any other key that a file leaves out keeps the value in its table, except `enabled` (off) and, in `spawnlog.json`, `rng_trace` (off) and `track_radius` (`10000`). A value out of its range is clamped to it. The files may hold `//` comments. The old key names `fix` and `fix_*` (before beta1) are ignored; RAX logs a line naming any it finds.
 
 ### Optional compatibility patches
 
@@ -189,8 +189,8 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
-- **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. The release ships no `settings.json`, so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
-- **Defaults:** Installed without a `settings.json`, Begone still writes a small basic log: its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `RESTART` line when you change area, and a `PROBE` line when the loaded interior changes or you go in or out of the water in a water cave. No setting turns that off; delete `Mods\Begone\` after the test. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, put `{ "cast_hook": true }` in `settings.json`.
+- **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. Begone ships without one (ready-made files are in the `light\` and `heavy\` sets, see *Debug options* above), so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
+- **Defaults:** Installed without a `settings.json`, Begone still writes a small basic log: its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `RESTART` line when you change area, and a `PROBE` line when the loaded interior changes or you go in or out of the water in a water cave. No setting turns that off; delete `Mods\Begone\` after the test. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, use the `light\` set's `settings.json` (`{ "cast_hook": true }`).
 - **Suppression:** Begone hides the actors that any `*.json` in `Mods\Begone\Config\` or `Content\Dev\ObvData\Data\Begone\` lists. The shipped `Config\OscurosOblivionOverhaul.json` lists none, and the log shows `BOOT configs=1 levels=0 entries=0`. A higher `entries` count means an older list (for example from alpha91) is still there: delete it.
 
 | Key | Default | Meaning |
