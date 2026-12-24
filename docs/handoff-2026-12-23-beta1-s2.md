@@ -163,8 +163,23 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 ## 9. Rulings that stand
 
 In `CLAUDE.md`, Constraints, with the user's words: three pak sets; the RAX slot fix stays on; the `[RAX][LVSP]` lines stay on; debug
-settings only in the options folder; heavy logging off by default with a warning. Also: the Seducer is not in beta1; the upgrade
+settings only in the options folder; heavy logging off by default with a warning. Also: the upgrade
 advice (delete the old paks, start a new game) is approved; website and release notes say the same and the website text wins.
+
+**Changed on 2026-12-24: the Seducer and her bikini add-on ARE in beta1.** This replaces every line above that says she is not.
+User, 2026-12-24 01:03, to the SpawnClone session s52 (read in its transcript): "The add-on works and shows the bikini, which is cool.
+We can pack this option with the distribution files for beta1 [...] Anyway, all I really want right now is for OOO to gather the
+current Seducer along with her bikini." Not in beta1: the tattered wings and the glowing tattoos.
+
+- **Files,** installed and equal to SpawnClone `dist/`: `SeducerCreature.ucas` `1c977f2ce16181b0`, `SeducerCreature_Bikini_P.ucas`
+  `3448a2a77158090d`. Not gathered yet: the planner takes creatures from the SpawnClone tracker, which session s85 is changing.
+- **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. s85 builds a patch with the spawn lists;
+  the user reviews and merges it. Gather her only together with that plugin.
+- **SyncMap:** when her files go in, take `00126A`, `014789`, `01478B` and `01478C` out of `scripts/syncmap_release_excludes.txt`, then
+  `sync-content`, `apply-swap`, `diff-check`. The rows were off only because her files were not included.
+- **The bikini is an option:** it replaces 4 chunks of her main pack (2 textures). It stays out of the pak sets and ships in an options folder.
+  `OOO_Creatures_P` and a file that ends in plain `_P` have the same priority, so the winner is not defined (OB-24). Ship the
+  add-on under a name with a patch number, for example `OOO_SeducerBikini_2_P`, and test it with the final pak set.
 
 ## 10. Good to know
 
