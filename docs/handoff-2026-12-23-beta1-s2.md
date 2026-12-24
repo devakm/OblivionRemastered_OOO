@@ -180,6 +180,14 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
 - **The bikini is an option:** it replaces 4 chunks of her main pack (2 textures). It stays out of the pak sets and ships in an options folder.
   `OOO_Creatures_P` and a file that ends in plain `_P` have the same priority, so the winner is not defined (OB-24). Ship the
   add-on under a name with a patch number, for example `OOO_SeducerBikini_2_P`, and test it with the final pak set.
+- **`OOO_NoSeducers.esp`, for players who do not want to meet her.** User, 2026-12-24 01:06, to s52 (read in its transcript): "After we add
+  the Seducer back into the spawn lists, we'll need to make an optional addon OOO_NoSeducers.esp for those who don't want to encounter her."
+  - Place: `Data/OptionalPatches/`, like the four other optional plugins. It is off until the player moves it up into `Data/`.
+  - Order: s85's spawn list patch, the user's merge, then the final file from the merged plugin. Do not gather an earlier version. s85 sends the hash and
+    the text for players.
+  - `gather_live.py` needs a REDIRECTS row for it (live `Data/` to `OptionalPatches/`). Texts to change: README, `docs/installation.md`,
+    `docs/overview.md`, highlights, and the same website pages.
+  - The four present optional plugins change no spawn list (measured), so they do not clash with it or with her lists.
 
 ## 10. Good to know
 
