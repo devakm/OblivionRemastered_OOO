@@ -1,6 +1,7 @@
 """build_pakset.py: pak groups, the merged header, and the player install tree."""
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -23,6 +24,7 @@ MODS = "OblivionRemastered/Content/Paks/~mods"
     ("WargCreature", "OOO_Creatures_P"),
     ("GolemCreatures", "OOO_Creatures_P"),
     ("OOOWispColours", "OOO_Creatures_P"),
+    ("SeducerCreature", "OOO_Creatures_P"),
     ("L_Cehan_Map", "OOO_Maps_P"),
     ("SeranCampExterior_P", "OOO_Maps_P"),
     ("SeranLandscape_P", "OOO_Maps_P"),
@@ -38,8 +40,20 @@ def test_unknown_container_stops_the_build():
         bp.group_of("MysteryPak")
 
 
+@pytest.mark.parametrize("stem", [n for name, dest in bp.gather_live.OPTIONAL_PAKS.items()
+                                  for n in (name, Path(dest).name)])
+def test_optional_pak_left_in_mods_stops_the_build(stem):
+    with pytest.raises(SystemExit, match=stem):
+        bp.group_of(stem)
+
+
 def test_every_group_name_outranks_the_base_game():
     assert all(name.endswith("_P") for name in bp.GROUPS)
+
+
+def test_optional_pak_names_outrank_the_sets():
+    """Two plain _P paks have no defined winner: an option needs a patch number (OB-24)."""
+    assert all(re.search(r"_[1-9]\d*_P$", dest) for dest in bp.gather_live.OPTIONAL_PAKS.values())
 
 
 def test_every_staged_container_has_a_group():
@@ -167,6 +181,49 @@ def test_new_input_and_failed_or_quick_gates_block_the_install(tmp_path, monkeyp
     assert any("OOO_Items_P" in p for p in bp.problems())
     rep.unlink()
     assert any("OOO_Items_P" in p and "not built" in p for p in bp.problems())
+
+
+OPTION = "OblivionRemastered/beta1_optional/SeducerBikini/Content/Paks/~mods/OOO_SeducerBikini_2_P"
+
+
+def test_optional_pak_ships_at_its_options_place_and_in_no_set(tmp_path, monkeypatch):
+    release, _ = _tree(tmp_path, monkeypatch)
+    before = [u.name for u in bp.inputs()]
+    for ext in bp.PAK_EXTS:
+        p = release / f"{OPTION}{ext}"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b"bikini" + ext.encode())
+    (release / f"{OPTION}.pak.md").write_text("co-file", encoding="utf-8")
+
+    assert [u.name for u in bp.inputs()] == before and bp.problems() == []
+    dest = tmp_path / "install"
+    bp.stage_install(dest)
+    got = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
+    assert {r for r in got if "_optional/" in r} == {f"{OPTION}{e}" for e in bp.PAK_EXTS}
+    assert (dest / f"{OPTION}.ucas").read_bytes() == b"bikini.ucas"
+    assert sorted(p.stem for p in (dest / MODS).glob("*.ucas")) == sorted(bp.GROUPS)
+
+
+def test_optional_pak_in_a_patch_stays_one_file():
+    assert bp.to_sets([f"{OPTION}.ucas"]) == [f"{OPTION}.ucas"]
+
+
+def test_old_pak_list_never_names_a_shipped_option(tmp_path, monkeypatch):
+    """The release after beta1 reads beta1's manifest: the option in it is not an old loose pak."""
+    _tree(tmp_path, monkeypatch)
+    monkeypatch.setattr(bp, "MANIFESTS", tmp_path / "manifests")
+    bp.MANIFESTS.mkdir()
+    (bp.MANIFESTS / "beta1.json").write_text(json.dumps(
+        {f"{OPTION}.ucas": {}, f"{MODS}/OldGlassItems.ucas": {}}), encoding="utf-8")
+    old = bp.old_pak_files()
+    assert "OldGlassItems.ucas" in old and "OOO_SeducerBikini_2_P.ucas" not in old
+
+
+def test_old_pak_list_names_the_test_name_of_an_option(tmp_path, monkeypatch):
+    """A tester's loose copy has the priority of the sets, so an upgrade deletes it."""
+    _tree(tmp_path, monkeypatch)
+    old = bp.old_pak_files()
+    assert {f"SeducerCreature_Bikini_P{e}" for e in bp.PAK_EXTS} <= set(old)
 
 
 def test_patch_files_name_the_whole_set_once():

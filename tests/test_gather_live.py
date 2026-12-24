@@ -1,7 +1,10 @@
 """gather_live.py ship-list sources and default tag."""
 import importlib.util
 import json
+import os
 from pathlib import Path
+
+import pytest
 
 _SPEC = importlib.util.spec_from_file_location(
     "gather_live", Path(__file__).resolve().parent.parent / "scripts" / "gather_live.py")
@@ -93,6 +96,137 @@ def test_stale_creature_tracker_falls_back_when_collect_fails(tmp_path, monkeypa
     stems = gather_live.parse_creature_pak_stems(_write(tmp_path, TRACKER))
     assert stems == {"SnowLeopardCreature", "GolemCreatures"}
     assert "no collector" in capsys.readouterr().err
+
+
+SHE = "SeducerCreature"
+BIKINI = "SeducerCreature_Bikini_P"
+BIKINI_OPT = "beta1_optional/SeducerBikini/Content/Paks/~mods/OOO_SeducerBikini_2_P"
+MODS = "Content/Paks/~mods"
+EXTS = (".pak", ".ucas", ".utoc")
+
+
+def _with_option(paks, readiness="ready_for_release"):
+    return {"schema": 1, "creatures": [
+        {"id": "x", "readiness": readiness, "facts": {"paks": paks, "esps": []}}]}
+
+
+def _shiplist(tmp_path, paks, **kw):
+    missing = tmp_path / "missing"
+    return gather_live.build_shiplist(missing, missing, missing,
+                                      _write(tmp_path, _with_option(paks, **kw)))
+
+
+def test_optional_pak_goes_to_its_options_folder_not_to_mods(tmp_path):
+    shiplist, prov = _shiplist(tmp_path, [{"name": SHE}, {"name": BIKINI, "optional": True}])
+    assert set(shiplist) == {f"{MODS}/{SHE}{e}" for e in EXTS} | {f"{BIKINI_OPT}{e}" for e in EXTS}
+    assert prov["creature"] == {SHE} and prov["optional"] == {BIKINI}
+
+
+def test_mapped_optional_pak_never_goes_to_mods_when_the_tracker_lost_the_flag(tmp_path):
+    shiplist, _ = _shiplist(tmp_path, [{"name": SHE}, {"name": BIKINI}])
+    assert not [r for r in shiplist if r.startswith(f"{MODS}/{BIKINI}")]
+    assert f"{BIKINI_OPT}.ucas" in shiplist
+
+
+def test_optional_pak_without_a_release_name_stops(tmp_path):
+    with pytest.raises(SystemExit, match="GolemHats_P.*OPTIONAL_PAKS"):
+        _shiplist(tmp_path, [{"name": "GolemHats_P", "optional": True}])
+
+
+def test_optional_pak_of_an_unready_creature_does_not_ship_or_stop(tmp_path):
+    shiplist, _ = _shiplist(tmp_path, [{"name": "GolemHats_P", "optional": True}], readiness="planning")
+    assert shiplist == {}
+
+
+def test_no_rule_matches_by_the_creature_name_alone(tmp_path):
+    """The NPC version of the Seducer is not built: only the exact mapped name is an option."""
+    shiplist, prov = _shiplist(tmp_path, [{"name": "SeducerNPCItems"}])
+    assert prov["optional"] == set()
+    assert set(shiplist) == {f"{MODS}/SeducerNPCItems{e}" for e in EXTS}
+
+
+@pytest.fixture
+def trees(tmp_path, monkeypatch):
+    """Empty release and game trees, and a writer for files in them."""
+    release, game = tmp_path / "release", tmp_path / "game"
+    release.mkdir()
+    game.mkdir()
+    monkeypatch.setattr(gather_live, "RELEASE_ROOT", release)
+
+    def put(root, rel, text, age=0):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+        os.utime(p, (1_800_000_000 - age, 1_800_000_000 - age))
+        return p
+    return release, game, put
+
+
+def test_optional_pak_is_copied_from_its_installed_name(tmp_path, trees):
+    release, game, put = trees
+    for e in EXTS:
+        put(game, f"{MODS}/{BIKINI}{e}", f"new{e}")
+    put(release, f"{BIKINI_OPT}.ucas", "old", age=60)
+    shiplist, _ = _shiplist(tmp_path, [{"name": BIKINI, "optional": True}])
+
+    _, counts = gather_live.gather(game, apply=True, shiplist=shiplist)
+
+    assert (counts["added"], counts["updated"]) == (2, 1)
+    got = {p.relative_to(release).as_posix(): p.read_text(encoding="utf-8")
+           for p in release.rglob("*") if p.is_file()}
+    assert got == {f"{BIKINI_OPT}{e}": f"new{e}" for e in EXTS}
+
+
+NOSED = "Content/Dev/ObvData/Data/OptionalPatches/OOO_NoSeducers.esp"
+NOSED_LIVE = "Content/Dev/ObvData/Data/OOO_NoSeducers.esp"
+
+
+def test_optional_plugin_that_does_not_exist_yet_is_silent(trees):
+    _, game, _ = trees
+    entries, counts = gather_live.gather(game, apply=False, shiplist={})
+    assert entries == [] and not any(counts.values())
+
+
+def test_new_optional_plugin_is_reported_but_not_copied(trees):
+    """An installed plugin can be a test version, so a plain --apply leaves it out."""
+    release, game, put = trees
+    put(game, NOSED_LIVE, "test version")
+    for only in (None, ["*.esp"]):
+        entries, counts = gather_live.gather(game, apply=True, shiplist={}, only=only)
+        assert [(e["rel"], e["state"]) for e in entries] == [(NOSED, "not-staged")]
+        assert counts["not-staged"] == 1 and counts["added"] == 0
+    assert not (release / NOSED).exists()
+
+
+def test_new_optional_plugin_is_staged_when_named(trees):
+    release, game, put = trees
+    put(game, NOSED_LIVE, "final")
+    _, counts = gather_live.gather(game, apply=True, shiplist={}, only=["ooo_noseducers.esp"])
+    assert counts["added"] == 1 and counts["not-staged"] == 0
+    assert (release / NOSED).read_text(encoding="utf-8") == "final"
+
+
+def test_staged_optional_plugin_is_refreshed_like_the_others(trees):
+    release, game, put = trees
+    put(release, NOSED, "final 1", age=60)
+    put(game, NOSED_LIVE, "final 2")
+    _, counts = gather_live.gather(game, apply=True, shiplist={})
+    assert counts["updated"] == 1 and (release / NOSED).read_text(encoding="utf-8") == "final 2"
+
+
+def test_report_names_the_options_only_when_there_are_any(trees, capsys):
+    _, game, put = trees
+    prov = {k: set() for k in ("item", "map", "exterior", "creature", "optional")}
+
+    def report(provenance):
+        entries, counts = gather_live.gather(game, apply=False, shiplist={})
+        gather_live.print_report(entries, counts, False, provenance, [])
+        return capsys.readouterr().out
+    out = report(prov)
+    assert "optional" not in out and "not-staged" not in out
+    put(game, NOSED_LIVE, "x")
+    out = report({**prov, "optional": {BIKINI}})
+    assert "1 optional paks" in out and "--only OOO_NoSeducers.esp" in out
 
 
 CAMPS = {"_comment": "x", "WestKvatch": {"paint": {}}, "Marlek": {"landscape_ops": []},

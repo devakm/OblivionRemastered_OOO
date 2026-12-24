@@ -34,7 +34,9 @@ This is the release staging planner (first built for alpha91). It does two jobs:
                                                             status "ready")
      creature paks   -- SpawnClone/work/pub/creature-tracker.json (facts.paks
                         of creatures whose readiness is ready_for_release or
-                        released). If that JSON lacks creatures that SpawnClone
+                        released; a pak marked "optional" goes to its options
+                        folder, OPTIONAL_PAKS below, never to ~mods). If that
+                        JSON lacks creatures that SpawnClone
                         main's docs/creatures.toml registers (it was generated
                         on a branch behind main), SpawnClone's own collector is
                         run on main's registry instead (read-only).
@@ -58,6 +60,9 @@ States in the plan:
     orphan             release ~mods/ pak NOT in ship-list and with no live source
                        (e.g. renamed-away BGlass*/RGlass*) -- deletion candidate
     missing-from-live  ship-list entry the tracker promises but live ~mods/ lacks
+    not-staged         optional plugin that is installed but not in release/ yet:
+                       copied only when --only names the file (it can be a test
+                       version)
     skipped-managed    the non-Deluxe SyncMap ini (owned by sync_syncmap.py)
 
 SyncMap redirect (the one exception to same-path sourcing):
@@ -171,11 +176,30 @@ REDIRECTS = {
     f"{_OPT}/OOO_UnlimitedRingsReduxPatch.esp":
         f"{_DATA}/OOO_UnlimitedRingsReduxPatch.esp",
     f"{_OPT}/OOO_UORP.esp": f"{_DATA}/OOO_UORP.esp",
+    f"{_OPT}/OOO_NoSeducers.esp": f"{_DATA}/OOO_NoSeducers.esp",
     # Begone config: live uses a version-stamped filename; repo keeps the plain
     # name. Track the current (v3) live file.
     f"{_BEGONE_CFG}/OscurosOblivionOverhaul.json":
         f"{_BEGONE_CFG}/OscurosOblivionOverhaul.v3.json",
 }
+
+# Optional creature paks (`"optional": true` in the creature tracker): tracker and
+# installed name -> release path without extension. Each ships in an options folder
+# with its install tree intact beneath it, never in ~mods, so it stays out of the
+# merged pak sets. The release name carries a patch number before _P: every set
+# name ends in plain _P, and two plain _P paks have no defined winner (OB-24).
+# Exact names only. An optional pak with no entry here stops the gather.
+OPTIONAL_PAKS = {
+    "SeducerCreature_Bikini_P":
+        "beta1_optional/SeducerBikini/Content/Paks/~mods/OOO_SeducerBikini_2_P",
+}
+REDIRECTS |= {f"{dest}{ext}": f"{MODS_DIR}/{name}{ext}"
+              for name, dest in OPTIONAL_PAKS.items() for ext in PAK_EXTS}
+
+# Optional plugins of the release. One that is installed but not in release/ yet
+# can be a test version, so it is only reported (state not-staged) until --only
+# names the file.
+OPTIONAL_PLUGINS = {r for r in REDIRECTS if r.startswith(f"{_OPT}/") and r.endswith(".esp")}
 
 # Optional, manually deployed mods ship under release/OblivionRemastered/
 # alphaNN_test_optional/ with their install tree intact beneath it. A file there is
@@ -360,6 +384,9 @@ def parse_creature_pak_stems(path: Path) -> set[str]:
     SpawnClone regenerates the JSON (tools/gen_creature_tracker.py); this
     script reads it, and re-runs SpawnClone's collector on main's registry
     only when the JSON lacks creatures main registers (_current_creature_data).
+
+    A pak marked `"optional": true` is in the result too; build_shiplist gives it
+    its options folder. Without an OPTIONAL_PAKS entry it stops the gather.
     """
     if not path.is_file():
         _warn(f"creature tracker not found, no creature paks in ship-list: {path}")
@@ -369,13 +396,17 @@ def parse_creature_pak_stems(path: Path) -> set[str]:
         raise SystemExit(f"creature tracker schema {data.get('schema')!r}, "
                          f"gather_live reads {CREATURE_TRACKER_SCHEMA}: {path}")
     data = _current_creature_data(path, data)
-    return {
-        pak["name"]
-        for c in data.get("creatures", [])
+    paks = [
+        pak for c in data.get("creatures", [])
         if c.get("readiness") in CREATURE_SHIP_READINESS
         for pak in c.get("facts", {}).get("paks", [])
         if pak.get("name")
-    }
+    ]
+    unmapped = sorted({p["name"] for p in paks if p.get("optional")} - set(OPTIONAL_PAKS))
+    if unmapped:
+        raise SystemExit(f"optional creature pak(s) with no release name: {', '.join(unmapped)}. "
+                         "Add an entry to OPTIONAL_PAKS in scripts/gather_live.py.")
+    return {p["name"] for p in paks}
 
 
 def parse_map_status_alarms(path: Path) -> list[dict]:
@@ -418,15 +449,17 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
                    camps_config: Path | None = None,
                    navmesh_script: Path | None = None,
                    extra_paks: Path | None = None) -> tuple[dict, dict]:
-    """Return (rel_path -> stem, provenance) for every ~mods pak that ships.
+    """Return (rel_path -> stem, provenance) for every pak that ships.
 
-    Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/. A source
-    passed as None is skipped.
+    Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/, or in its
+    options folder when OPTIONAL_PAKS names it. A source passed as None is skipped.
     """
     items = parse_item_pak_stems(item_tracker)
     maps = parse_map_clone_stems(clone_config)
     exts = parse_exterior_stems(exterior_config)
     creatures = parse_creature_pak_stems(creature_tracker)
+    optional = creatures & set(OPTIONAL_PAKS)
+    creatures -= optional
     landscapes = parse_camp_landscape_stems(camps_config) if camps_config else set()
     navmesh = parse_navmesh_stems(navmesh_script) if navmesh_script else set()
     extra = parse_extra_pak_stems(extra_paks) if extra_paks else set()
@@ -435,9 +468,12 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
     for stem in stems:
         for ext in PAK_EXTS:
             rel_to_stem[f"{MODS_DIR}/{stem}{ext}"] = stem
+    for stem in optional:
+        for ext in PAK_EXTS:
+            rel_to_stem[f"{OPTIONAL_PAKS[stem]}{ext}"] = stem
     provenance = {"item": items, "map": maps, "exterior": exts,
                   "creature": creatures, "landscape": landscapes,
-                  "navmesh": navmesh, "extra": extra}
+                  "navmesh": navmesh, "extra": extra, "optional": optional}
     return rel_to_stem, provenance
 
 
@@ -526,6 +562,7 @@ def gather(game_root: Path, apply: bool, shiplist: dict,
         "missing-from-live": 0,
         "skipped-managed": 0,
         "held-back": 0,
+        "not-staged": 0,
     }
     shiplist_stems = set(shiplist.values())
     release_rels: set[str] = set()
@@ -601,7 +638,19 @@ def gather(game_root: Path, apply: bool, shiplist: dict,
             counts["stale-mtime"] += 1
         entries.append(entry)
 
-    # Pass 2: ship-list paks not yet present in release/ (additions / alarms).
+    # A new optional plugin joins the additions only when --only names it exactly.
+    named = {g.lower() for g in only or ()}
+    for rel_str in sorted(OPTIONAL_PLUGINS - release_rels):
+        name = rel_str.rsplit("/", 1)[1]
+        if not source_for(PurePosixPath(rel_str), game_root).is_file():
+            continue
+        if named & {name.lower(), rel_str.lower()}:
+            shiplist = {**shiplist, rel_str: name}
+        else:
+            counts["not-staged"] += 1
+            entries.append({"rel": rel_str, "state": "not-staged"})
+
+    # Pass 2: ship-list files not yet present in release/ (additions / alarms).
     for rel_str in sorted(set(shiplist) - release_rels):
         rel = PurePosixPath(rel_str)
         src = source_for(rel, game_root)
@@ -646,11 +695,12 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           f"{len(provenance.get('landscape', ()))} camp landscape paks, "
           f"{len(provenance.get('navmesh', ()))} navmesh pak, "
           f"{len(provenance.get('extra', ()))} extra map paks, "
-          f"{len(provenance['creature'])} creature paks")
+          f"{len(provenance['creature'])} creature paks"
+          + (f", {len(provenance['optional'])} optional paks" if provenance.get("optional") else ""))
     print(f"{'STATE':<18} {'PATH'}")
     print("-" * 72)
-    order = {"added": 0, "updated": 1, "missing-from-live": 2, "orphan": 3,
-             "stale-mtime": 4, "no-source": 5, "skipped-managed": 6}
+    order = {"added": 0, "updated": 1, "not-staged": 2, "missing-from-live": 3,
+             "orphan": 4, "stale-mtime": 5, "no-source": 6, "skipped-managed": 7}
     for e in sorted(entries, key=lambda x: (order.get(x["state"], 9), x["rel"])):
         if e["state"] == "up-to-date":
             continue
@@ -662,6 +712,9 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
         elif e["state"] in ("updated", "stale-mtime"):
             line += (f"\n{'':<18} {human(e['old_size'])} -> {human(e['new_size'])}"
                      f"   ({e['old_mtime']} -> {e['new_mtime']})")
+        elif e["state"] == "not-staged":
+            line += (f"\n{'':<18} installed, not in release/. When this version is final: "
+                     f"--apply --only {e['rel'].rsplit('/', 1)[1]}")
         elif e["state"] == "orphan" and e.get("cofile"):
             line += f"\n{'':<18} + co-file {e['cofile']}"
         print(line)
@@ -677,7 +730,8 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           f"missing-from-live: {counts['missing-from-live']}   "
           f"no-source: {counts['no-source']}   "
           f"skipped-managed: {counts['skipped-managed']}"
-          + (f"   held-back: {counts['held-back']}" if counts["held-back"] else ""))
+          + (f"   held-back: {counts['held-back']}" if counts["held-back"] else "")
+          + (f"   not-staged: {counts['not-staged']}" if counts["not-staged"] else ""))
 
     if counts["missing-from-live"]:
         print("\nALARM: ship-list paks the tracker promises but live ~mods/ lacks "

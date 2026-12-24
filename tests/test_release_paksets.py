@@ -60,6 +60,28 @@ def test_patch_archive_lists_whole_sets(staged, seven):
     assert names[:3] == [f"{MODS}/OOO_Creatures_P{e}" for e in (".pak", ".ucas", ".utoc")]
 
 
+OPTION = "OblivionRemastered/beta1_optional/SeducerBikini/Content/Paks/~mods/OOO_SeducerBikini_2_P"
+
+
+def test_patch_archive_keeps_an_optional_pak_at_its_place(staged, seven):
+    release.step_package("beta1.1", dry=False, only=[f"{OPTION}.ucas"])
+    names = (staged / "dist/beta1.1.filelist.txt").read_text(encoding="utf-8").split()
+    assert f"{OPTION}.ucas" in names and not [n for n in names if n.startswith(MODS)]
+
+
+def test_notes_summary_does_not_count_an_optional_pak_as_a_map_asset():
+    added = [f"{OPTION}.ucas", f"{MODS}/SeranLandscape_P.ucas"]
+    text = release.render_summary_section(added, [], [], None, [], None)
+    assert "Map assets added (1):** SeranLandscape_P" in text and "Bikini" not in text
+
+
+def test_fetch_binary_finds_an_optional_pak_in_the_archive_itself(monkeypatch, tmp_path):
+    monkeypatch.setattr(fetch, "PAKSETS_DIR", tmp_path)
+    (tmp_path / "beta1.json").write_text(json.dumps(
+        {"OOO_Creatures_P": {"inputs": ["SeducerCreature"], "outputs": {}}}), encoding="utf-8")
+    assert fetch.merged_into(f"{OPTION}.ucas", "beta1") is None
+
+
 def test_stale_sets_stop_the_release(monkeypatch):
     monkeypatch.setattr(bp, "problems", lambda: ["OOO_Maps_P: not built"])
     with pytest.raises(SystemExit, match="OOO_Maps_P: not built"):

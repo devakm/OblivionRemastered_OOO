@@ -48,6 +48,10 @@ The three sets share one priority, which is safe because no chunk is in two sets
 An old loose ``_P`` pak left in ~mods has the SAME priority as OOO_Maps_P, so an
 upgrade must delete the loose paks (``old_pak_files.txt``).
 
+Optional paks (gather_live.OPTIONAL_PAKS) go into no set. They stay in their options
+folder in the install tree, under a name with a patch number (``_2_P``) that outranks
+the sets. One left in ~mods stops the build, because no group rule matches it.
+
 Header format handled: signature ``IoCn``, version 3 (NoExportInfo, UE 5.3),
 no optional segments, empty name map, no localized packages or redirects (an
 all-zero tail of 24 or 32 bytes). Any other input header stops the build.
@@ -439,11 +443,12 @@ def stage_install(dest: Path) -> int:
 
 def old_pak_files() -> list[str]:
     """Every loose ~mods file an OOO release or this staging tree has held: what an
-    upgrade to the three sets must delete."""
-    names = {f"{u.stem}{e}" for u in inputs() for e in PAK_EXTS}
+    upgrade to the three sets must delete. An optional pak is there under its test
+    name, which has the priority of the sets, and never under its release name."""
+    stems = {u.stem for u in inputs()} | set(gather_live.OPTIONAL_PAKS)
+    names = {f"{s}{e}" for s in stems for e in PAK_EXTS}
     for m in MANIFESTS.glob("*.json"):
-        names |= {k.rsplit("/", 1)[1] for k in json.loads(m.read_text(encoding="utf-8"))
-                  if "/~mods/" in k and k.endswith(PAK_EXTS)}
+        names |= {k.rsplit("/", 1)[1] for k in json.loads(m.read_text(encoding="utf-8")) if is_loose_pak(k)}
     return sorted(names - {f"{g}{e}" for g in GROUPS for e in PAK_EXTS}, key=str.lower)
 
 
