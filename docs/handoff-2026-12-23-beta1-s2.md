@@ -12,13 +12,13 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 
 | Part | State |
 |---|---|
-| Installed files gathered into `release/` | Done 2026-12-24 03:40, with the Seducer (section 9). A re-check finds nothing to add or update |
+| Installed files gathered into `release/` | Done 2026-12-24 03:40, with the Seducer. **Since 09:45 two files are out of date:** the main plugin and `OOO_NoSeducers.esp` (section 9) |
 | SyncMap, two variants | **Done** 2026-12-24, the four Seducer rows are on, no drift (section 4) |
 | Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-24 from the full gather: Maps 49 containers, Items 94, Creatures 14 with the Seducer. All file checks pass. **Never tested in game.** Out of date as soon as a pak file is gathered |
 | Logging defaults and instructions | Done (section 5) |
 | Release highlights `docs/release-highlights/beta1.md` | Level with the website |
 | Website (devnull `beta1-pages`) | Complete except the placeholders and the incoming work (section 6) |
-| Test download | Not built. Nothing blocks it now; it waits for the last gather |
+| Test download | Not built. It waits until the user is done with the spawn lists and both plugin files are staged again |
 
 ## 2. Branches: merged into local `main`, nothing pushed
 
@@ -188,7 +188,15 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
   `OptionalPatches/OOO_NoSeducers.esp` `7964ec477f650ce3`. Measured again on the staged files: 28 records changed, all of them creature lists that hold her;
   no list holds an NPC Seducer; the optional plugin covers all 28. Her pak is in `OOO_Creatures_P`. The plugin from before is kept as
   `work/OOO_plugin_before_seducer_e63d5420.esp`.
-- **Not seen in game yet:** build 12b and her normal spawns. The last game run ended at 02:23, before both were installed.
+- **OUT OF DATE since 2026-12-24 09:45: the staged main plugin and the staged `OOO_NoSeducers.esp`. Do not build a download from them.** User, 09:45, to
+  s85 (read in its transcript): "This got me to take a closer look at the daedra lists. I fixed some errors in your patch. Recalculate." The installed
+  plugin is now `9bc453293a9d307c`: 11 creature lists differ from `2527a71553a0abae`, nothing else (measured). 25 lists hold her, none holds an NPC
+  Seducer. The add-on made from it is SpawnClone `dist/OOO_NoSeducers.esp` `32f58fe555d95641`: equal to the installed lists without her, 25 of 25
+  (measured). The old add-on `7964ec477f650ce3` would undo the user's changes in 5 lists, so the two files are always staged together. The user's
+  "verified" was for the old one. The installed add-on is still the old one, so the planner does not report it.
+  The user is still testing and the plugin can change again: compare the hashes and run the list check again before staging.
+- **Not seen in game yet:** build 12b and her normal spawns. User, 2026-12-24 08:52, to s85: "Two runs in DarkFathom and no seducer on my fresh lvl-15."
+  That was before the list changes above.
 - **SyncMap:** `00126A`, `014789`, `01478B` and `01478C` are out of `scripts/syncmap_release_excludes.txt` and on in both files. No other row changed.
 - **How her pak got past the planner:** SpawnClone's tracker still has her as `in_progress`, so the first copy used `--creature-tracker` with a copy of
   the tracker that has only her readiness changed (`work/beta1_creature_tracker_with_seducer.json`). A plain run now follows her pak like the others.
