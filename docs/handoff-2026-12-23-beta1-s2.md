@@ -190,9 +190,9 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
   `work/OOO_plugin_before_seducer_e63d5420.esp`.
 - **OUT OF DATE since 2026-12-24 09:45: the staged main plugin and the staged `OOO_NoSeducers.esp`. Do not build a download from them.** User, 09:45, to
   s85 (read in its transcript): "This got me to take a closer look at the daedra lists. I fixed some errors in your patch. Recalculate." The installed
-  plugin is now `9bc453293a9d307c`: 11 creature lists differ from `2527a71553a0abae`, nothing else (measured). 25 lists hold her, none holds an NPC
-  Seducer. The add-on made from it is SpawnClone `dist/OOO_NoSeducers.esp` `32f58fe555d95641`: equal to the installed lists without her, 25 of 25
-  (measured). The old add-on `7964ec477f650ce3` would undo the user's changes in 5 lists, so the two files are always staged together. The user's
+  plugin is now `14ee776d99be4e66` (09:50): 11 creature lists differ from `2527a71553a0abae`, nothing else (measured). 25 lists hold her, none holds an NPC
+  Seducer. The add-on made from it is SpawnClone `dist/OOO_NoSeducers.esp` `6e5a0fa478749305`: equal to the installed lists without her, 25 of 25
+  (measured). The old add-on `7964ec477f650ce3` would undo the user's changes in 6 lists, so the two files are always staged together. The user's
   "verified" was for the old one. The installed add-on is still the old one, so the planner does not report it.
   The user is still testing and the plugin can change again: compare the hashes and run the list check again before staging.
 - **Not seen in game yet:** build 12b and her normal spawns. User, 2026-12-24 08:52, to s85: "Two runs in DarkFathom and no seducer on my fresh lvl-15."
