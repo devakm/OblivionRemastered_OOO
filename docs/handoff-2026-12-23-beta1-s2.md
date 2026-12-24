@@ -197,6 +197,15 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
     `docs/overview.md`, highlights, and the same website pages.
   - The four present optional plugins change no spawn list (measured), so they do not clash with it or with her lists.
 
+**Also decided on 2026-12-24 (user, in the orchestrator session):**
+
+- **OOO_REFRFix gets a log switch, off by default** ("yes"). Built: v2.55.0, MapClone `c7dc27dc`, `main.lua` `5d4360ca002a3fb0`, `tests.lua`
+  `4fba25563e235124`. Reviewed here: only logging and settings changed. Waits for the in-game test REFRLOG-T1. When it passes: gather it, copy the
+  `light` and `heavy` sets again from MapClone `ue4ss_mods/diagnostics/` (each has a new `OOO_REFRFix/settings.json`), and add the switch to the README, the docs, the
+  warning text file and the website.
+- **Light of Dawn v27 and the corrected Blue Glass:** the user installs them from ItemClone `dist/` and looks at them. Expected `.ucas`: `LightOfDawnMaterials`
+  `bead077fc8df7a3f`, `LightOfDawnAMaterials` `88646c47476c9f08`, `LightOfDawnBMaterials` `a9e47b6897f96d1b`, `BlueGlassMaterials` `553bdaea8227a020`.
+
 ## 10. Good to know
 
 - The planner's normal output now: 4 `stale-mtime` (Deluxe SyncMap, Begone config, Begone script, `OOO_REFRFix` deltas), 8 `no-source` (the logging
