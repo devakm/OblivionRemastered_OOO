@@ -178,8 +178,10 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
   `3c8be114b63b2f7b`, `.utoc` `cddbba09335774b8`. **It waits for the user's look in game,** with the add-on files removed. Gather it only after
   that. Check the hash before the copy: the planner takes what is installed.
 - **Nothing in the release may show or offer her without the bikini:** no file, no picture, no line of text.
-- **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. s85 builds a patch with the spawn lists;
-  the user reviews and merges it. Gather her only together with that plugin.
+- **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. The patch is built: SpawnClone
+  `dist/OOO_SeducerSpawnLists.esp` `b7401c624a1f4674`, 28 spawn lists. Checked here against the staged plugin: her list goes into 27 lists, the only
+  entries removed are two for the empty NPC list, and no NPC Seducer can be reached. **It waits for the user's review and merge.** Gather her only together
+  with the merged plugin. Record: SpawnClone `docs/recon/seducer-spawn-lists.md`. `OOO_NoSeducers.esp` `7964ec477f650ce3` is a first version: do not gather it.
 - **SyncMap:** when her files go in, take `00126A`, `014789`, `01478B` and `01478C` out of `scripts/syncmap_release_excludes.txt`, then
   `sync-content`, `apply-swap`, `diff-check`. The rows were off only because her files were not included.
 - **Only the creature, not the NPC version.** User, 2026-12-24 01:06, to s52: "We need to be careful to leave out the NPC version of the Seducer,
