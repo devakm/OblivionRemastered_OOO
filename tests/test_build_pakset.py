@@ -38,6 +38,14 @@ def test_unknown_container_stops_the_build():
         bp.group_of("MysteryPak")
 
 
+@pytest.mark.parametrize("old, new", [("BGlass", "BlueGlass"), ("RGlass", "Drakefired")])
+@pytest.mark.parametrize("kind", ["Items", "Materials"])
+def test_a_set_that_another_replaced_is_never_packed(old, new, kind):
+    with pytest.raises(SystemExit, match=f"{old}{kind}: replaced by {new}{kind}"):
+        bp.group_of(old + kind)
+    assert bp.group_of(new + kind) == "OOO_Items_P"
+
+
 def test_every_group_name_outranks_the_base_game():
     assert all(name.endswith("_P") for name in bp.GROUPS)
 

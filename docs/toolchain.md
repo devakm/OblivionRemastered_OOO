@@ -72,6 +72,7 @@ of the archive as well.
 | **RAX leveled-spell log lines stay on** | The `[RAX][LVSP]` lines are on in the default install and have no switch, by design: they show the leveled-spell fix at work and are the first thing to check if it goes wrong. A logging audit does not propose gating them. |
 | **RAX slot fix stays on** | RAX's single-slot equip fix (`slot_fix`) is required and on by default in the shipped build; do not propose turning it off or removing it. It corrects an NPC that shows a shirt over a worn cuirass. |
 | **Three pak sets, one per group** | The download installs `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`build_pakset.py`), never the loose containers. `release/` keeps the loose ones. |
+| **BlueGlass replaces BGlass** | Never pack both. ItemClone `dist/` still holds the old `BGlass*` paks, and `RGlass*`, which Drakefired replaced: do not stage them. `build_pakset.py` stops if one is in `release/`. |
 | **Edit in place** | The repo is the source of truth for text and metadata; no wipe-and-refill. |
 | **Stable formats** | Manifests: keys sorted, 2-space indent. Inventories: each `<TYPE>.json` sorted by FormID. Paths in JSON are relative POSIX. |
 | **Merges** | Always a merge commit (`merge.ff = false`); no squash or rebase merges. |

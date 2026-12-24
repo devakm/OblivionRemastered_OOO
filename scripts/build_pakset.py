@@ -107,6 +107,10 @@ GROUPS = {
     "OOO_Items_P": re.compile(r"(Items|Materials|Activators)$|^OOOWallNotices$"),
     "OOO_Creatures_P": re.compile(r"Creatures?$|^OOOWispColours$"),
 }
+# Item sets that ItemClone renamed (2026-06-12): old name -> the set that replaced it.
+# ItemClone dist/ still holds the old paks, and their names fit the items rule, so
+# one in release/ stops the build (user, 2026-12-24: "Don't pack both").
+REPLACED = {"BGlass": "BlueGlass", "RGlass": "Drakefired"}
 OLD_PAKS = "old_pak_files.txt"      # archive root: loose paks an upgrade deletes
 UNPACK_JOBS = 4                    # retoc processes at a time for one set
 LIST_RE = re.compile(r"^(\S+)\s+([0-9a-f]{24})\s+(\S+)\s*(.*)$")
@@ -199,6 +203,9 @@ def container_id(name: str) -> bytes:
 
 def group_of(stem: str) -> str:
     """The pak set that holds this loose container."""
+    for old, new in REPLACED.items():
+        if stem.startswith(old):
+            sys.exit(f"{stem}: replaced by {new}{stem.removeprefix(old)}; delete its files from release/")
     hits = [name for name, rule in GROUPS.items() if rule.search(stem)]
     if len(hits) != 1:
         sys.exit(f"{stem}: matches {hits or 'no'} pak group; add a rule to GROUPS")
