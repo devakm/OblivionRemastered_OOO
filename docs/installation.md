@@ -46,6 +46,8 @@ To enable any OptionalPatch, **drag the relevant `.esp` from `…\Data\OptionalP
 
 On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 there is no SyncMap file to swap: the one in `…\Data\OptionalPatches\SyncMap - DeluxeEdition\` is the same as the installed one.
 
+`OOO_NoSeducers.esp` keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
+
 ## Install — manual
 
 1. Open the `.7z` in 7-Zip.

@@ -176,6 +176,8 @@ ESPs under `…\Data\OptionalPatches\`; move one up into `…\Data\` to enable i
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477) |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457) |
 
+`OOO_NoSeducers.esp` in the same folder needs no other mod. It keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
+
 ### Optional test UE4SS mods (manual deploy)
 
 Not required for normal play; they support the alpha-testing workflow. From alpha92 they ship under `OblivionRemastered\alpha92_test_optional\` with their install tree intact. To use one, copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `OblivionRemastered\Binaries\Win64\ue4ss\Mods\`. Installing alpha92 over alpha91 does not remove the alpha91 copies; delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them.

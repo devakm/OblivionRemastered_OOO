@@ -56,6 +56,8 @@ The OptionalPatches/ subfolder ships ESPs that add compatibility with these mods
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477). |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457). |
 
+The subfolder also holds `OOO_NoSeducers.esp`, which needs no other mod. It keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her.
+
 ## Bundled UE4SS mods (auto-installed)
 
 These ride along *inside* the OOORF archive — don't install separately, but they DO require UE4SS to be installed first.

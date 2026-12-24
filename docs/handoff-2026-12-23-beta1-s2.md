@@ -180,8 +180,12 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
 - **Nothing in the release may show or offer her without the bikini:** no file, no picture, no line of text.
 - **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. The patch is built: SpawnClone
   `dist/OOO_SeducerSpawnLists.esp` `b7401c624a1f4674`, 28 spawn lists. Checked here against the staged plugin: her list goes into 27 lists, the only
-  entries removed are two for the empty NPC list, and no NPC Seducer can be reached. **It waits for the user's review and merge.** Gather her only together
-  with the merged plugin. Record: SpawnClone `docs/recon/seducer-spawn-lists.md`. `OOO_NoSeducers.esp` `7964ec477f650ce3` is a first version: do not gather it.
+  entries removed are two for the empty NPC list, and no NPC Seducer can be reached. **Merged by the user on 2026-12-24 (03:05):** the installed
+  plugin is `2527a71553a0abae`. Against the staged one only the 28 lists differ (measured). Five differ from the patch, by the user's merge: four `LL1Daedra` lists
+  have one level 14 entry where the patch has two, and `MS48RespawningCreatureLvl100` has her at level 7, not 8. `OOO_NoSeducers.esp` `7964ec477f650ce3` equals
+  the merged lists without her (28 of 28), so it is final. User: "noSeducers plugin is verified". Record: SpawnClone `docs/recon/seducer-spawn-lists.md`.
+- **State at 03:13:** build 12b, the merged plugin and `OOO_NoSeducers.esp` are installed, not staged. The game has not run since then (last end 02:23), so 12b and the
+  spawns are not seen in game yet.
 - **SyncMap:** when her files go in, take `00126A`, `014789`, `01478B` and `01478C` out of `scripts/syncmap_release_excludes.txt`, then
   `sync-content`, `apply-swap`, `diff-check`. The rows were off only because her files were not included.
 - **Only the creature, not the NPC version.** User, 2026-12-24 01:06, to s52: "We need to be careful to leave out the NPC version of the Seducer,

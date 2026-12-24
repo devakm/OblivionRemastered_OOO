@@ -8,7 +8,8 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 
 - **New creature looks** for thirteen groups that borrowed a vanilla creature, from Snow
   Leopards, Gargoyles and Hell Hounds to ten kinds of golem, the Shivering Isles wisps and
-  the Dead Citizens of Passwall.
+  the Dead Citizens of Passwall. The Seducer, a winged daedra from classic OOO that alpha93
+  did not have, is in the game too.
 - **Eight armor and weapon sets** with their own look: Heaven's Fury, Ancient Mithril,
   Shadowscale, Worn Iron, Durable Iron, Worn Dwemer, the Goblin Tribal Shields and Valen.
 - **A new hidden quest** that leads to the Shadowscale armor and weapons.
@@ -72,6 +73,11 @@ groups are new in beta1:
 - **Dead Citizens of Passwall**: all ten (human, Argonian and Orc) get zombie skin
   in the classic style, in three grey variants, and their classic placements and
   names are back.
+
+**The Seducer,** a winged daedra from classic OOO that alpha93 did not have, is in the
+game, with new art. She can appear in Kvatch, in the planes of Oblivion, near open
+Oblivion gates, and with conjurers in dungeons. If you do not want to meet her, enable
+the new optional plugin `OOO_NoSeducers.esp`.
 
 Blood Golems are now named **Blood Golem**; they showed as Flesh Golem. Some Giant
 Wolves showed only the letter "o" as their name; they now show Giant Wolf.

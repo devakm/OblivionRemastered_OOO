@@ -28,6 +28,7 @@ A release is a directory tree the user merges into their `Oblivion Remastered\` 
 | `OptionalPatches/OOO_OOMC_Compatibility_Patch.esp` | Compatibility for **OOMC** ([Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992)). |
 | `OptionalPatches/OOO_UORP.esp` | Compatibility for the Unofficial Oblivion Remaster Patch. |
 | `OptionalPatches/OOO_UnlimitedRingsReduxPatch.esp` | Compatibility for the Unlimited Rings Redux mod. |
+| `OptionalPatches/OOO_NoSeducers.esp` | Keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Load it below `Oscuro's_Oblivion_Overhaul.esp`. |
 | `OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini` | SyncMap copy for Deluxe-edition users. The alphas pointed some sets at Deluxe Edition models here; from beta1 those sets have their own models and the file is the same as the standard one. |
 | `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json` | Per-record-type JSON exports (ACTI, ALCH, AMMO, ARMO, BOOK, CELL, CELLMAP, CLAS, CLOT, CONT, CREA, DIAL, DOOR, ENCH, FACT, INGR, KEY, MISC, NPC_, QUST, SCPT, SGST, SLGM, SPELL, WEAP). Consumed by **MagicLoader** at game launch. |
 | `SyncMap/Oscuro's_Oblivion_Overhaul.ini` | TES4 FormID → UE5 SoftObjectPath mappings consumed by **TesSyncMapInjector** at load time. |
