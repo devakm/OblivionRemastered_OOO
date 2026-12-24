@@ -18,7 +18,7 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 | Logging defaults and instructions | Done (section 5) |
 | Release highlights `docs/release-highlights/beta1.md` | Level with the website |
 | Website (devnull `beta1-pages`) | Complete except the placeholders and the incoming work (section 6) |
-| Test download | Not built. Nothing blocks it; the user was asked for the go-ahead on 2026-12-24 at 10:25 |
+| Test download | **Built 2026-12-24 10:25** (user: "Build it"): `dist/beta1-test.7z`, 1,423,464,917 bytes, SHA-256 `d4c97751ef66c766...`, 64 files. Checked: every file equals `release/` or its checked pak set, `7z t` passes. None of the 33 other mods installed here shares an asset with the sets. Waits for the in-game test; the user's old paks and debug files go to `work/beta1-test-old-paks/` for it |
 
 ## 2. Branches: merged into local `main`, nothing pushed
 
