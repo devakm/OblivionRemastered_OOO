@@ -174,8 +174,9 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
 - **One pak, bikini built in.** User, 2026-12-24 01:07, to s52: "The bikini has to be on by default or we will get rated as an adult mod", then:
   "so it gets packed into the main creature archive". So `SeducerCreature` goes into `OOO_Creatures_P`. No add-on, no options folder.
 - **Never gather build 12** (`SeducerCreature.ucas` `1c977f2ce16181b0`, installed now): alone it shows her without the bikini. Never gather
-  `SeducerCreature_Bikini_P`. SpawnClone session s84 makes build 12b and sends the hash. Gather it only after the user saw it in game with
-  the add-on files removed. Check the hash before the copy: the planner takes what is installed.
+  `SeducerCreature_Bikini_P` (withdrawn). The build for beta1 is **12b**, in SpawnClone `dist/` since 2026-12-24: `SeducerCreature` `.ucas`
+  `3c8be114b63b2f7b`, `.utoc` `cddbba09335774b8`. **It waits for the user's look in game,** with the add-on files removed. Gather it only after
+  that. Check the hash before the copy: the planner takes what is installed.
 - **Nothing in the release may show or offer her without the bikini:** no file, no picture, no line of text.
 - **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. s85 builds a patch with the spawn lists;
   the user reviews and merges it. Gather her only together with that plugin.
