@@ -180,6 +180,11 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
 - **The bikini is an option:** it replaces 4 chunks of her main pack (2 textures). It stays out of the pak sets and ships in an options folder.
   `OOO_Creatures_P` and a file that ends in plain `_P` have the same priority, so the winner is not defined (OB-24). Ship the
   add-on under a name with a patch number, for example `OOO_SeducerBikini_2_P`, and test it with the final pak set.
+- **Only the creature, not the NPC version.** User, 2026-12-24 01:06, to s52: "We need to be careful to leave out the NPC version of the Seducer,
+  which we have not built yet." The plugin has 12 NPC records (`OOOSeducerFemale1` to `5D`, `06EA67` to `06EA72`). No list, placement, quest, script or
+  spell refers to them (measured). Their 12 SyncMap rows (bandit forms) and names are the same as in alpha93: leave them. Never match by the word "Seducer" alone.
+- **Tracker format** (agreed with s85): the bikini pak carries `"optional": true` in `facts.paks`. The planner change for it is with session
+  "Beta1: gather latest files and audit for gaps" (`local_74d1117c-a39f-49e5-8560-9f721331f103`).
 - **`OOO_NoSeducers.esp`, for players who do not want to meet her.** User, 2026-12-24 01:06, to s52 (read in its transcript): "After we add
   the Seducer back into the spawn lists, we'll need to make an optional addon OOO_NoSeducers.esp for those who don't want to encounter her."
   - Place: `Data/OptionalPatches/`, like the four other optional plugins. It is off until the player moves it up into `Data/`.
