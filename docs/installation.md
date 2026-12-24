@@ -38,7 +38,7 @@ Download the latest `.7z` from the [GitHub Releases page](https://github.com/dev
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
-It also holds two ready-made sets of log settings for RAX and Begone, `logging\light\` and `logging\heavy\`. Neither mod needs them: copy one file from a set into the installed `…\Mods\RAX\` or `…\Mods\Begone\` only to turn that log on. Use `light\` for a normal play session, and `heavy\` only when a developer asks. What each file records, and the rules for a safe test: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
+It also holds two ready-made sets of log settings for RAX, Begone and OOO_REFRFix, `logging\light\` and `logging\heavy\`. No mod needs them: copy one file from a set into the installed folder of that mod under `…\Mods\` only to turn that log on. Use `light\` for a normal play session, and `heavy\` only when a developer asks. What each file records, and the rules for a safe test: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
 
 ### Optional patches
 

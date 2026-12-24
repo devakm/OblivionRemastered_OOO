@@ -57,8 +57,8 @@ From alpha92, these are **not installed by default**. They ship under `alpha92_t
 | Mod | What it does |
 |-----|--------------|
 | `Begone/` | Test recording and debugging. It hides nothing now (the map paks carry that), and it logs a spell cast only when a `settings.json` turns that on. |
-| `OOO_REFRFix/` | Fixes spawn / placement deltas for OOO references (`Scripts/spawn_deltas.lua`). |
-| `logging/light/`, `logging/heavy/` (settings files only, outside `Binaries/`) | Two ready-made sets of log settings for RAX (`spawnlog.json`, `streamwatch.json`, and in `heavy/` also `equipwatch.json`) and Begone (`settings.json`). Copy one file into the installed `Mods/RAX/` or `Mods/Begone/` to turn that log on: `light/` for a normal play session, `heavy/` only when a developer asks. |
+| `OOO_REFRFix/` | Fixes spawn / placement deltas for OOO references (`Scripts/spawn_deltas.lua`). It writes a log only when a `settings.json` turns that on. |
+| `logging/light/`, `logging/heavy/` (settings files only, outside `Binaries/`) | Two ready-made sets of log settings for RAX (`spawnlog.json`, `streamwatch.json`, and in `heavy/` also `equipwatch.json`), Begone and OOO_REFRFix (`settings.json` each). Copy one file into the installed folder of that mod under `Mods/` to turn that log on: `light/` for a normal play session, `heavy/` only when a developer asks. |
 
 The game may crash more often while a log is on: `READ-FIRST-logging-warning.txt` in the folder says how to use them safely.
 

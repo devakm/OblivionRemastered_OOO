@@ -1,6 +1,6 @@
 # Dependencies
 
-These are the runtime components a player needs to install themselves. **None of them are bundled in the OOORF release archive** — install them separately before deploying OOORS Full.
+These are the runtime components a player needs to install themselves. **None of them are bundled in the OOORF release archive** — install them separately before deploying OOORF.
 
 ## Required
 
@@ -71,7 +71,7 @@ These run on UE4SS too, but are **not required for normal play**; they support t
 | Mod | Role |
 |-----|------|
 | `Begone/` | **Test recording and debugging.** Originally Begone hid UE5 ghost objects at runtime per `Config/OscurosOblivionOverhaul.json`; alpha90 baked that suppression into the map paks. From alpha92 Begone is log-only: it suppresses nothing. From beta1 it logs a spell cast only when a `settings.json` turns that on. The game may crash more often while logging is on. Its remaining use is capturing per-cell object inventories during alpha-test walkthroughs and checking suppression coverage when new map paks are built. |
-| `OOO_REFRFix/` | **Save-file migration helper.** Patches OOO reference placements that need runtime correction; see `Scripts/spawn_deltas.lua`. Only needed if you have existing saves carrying OOO references from older alpha releases. |
+| `OOO_REFRFix/` | **Save-file migration helper.** Patches OOO reference placements that need runtime correction; see `Scripts/spawn_deltas.lua`. Only needed if you have existing saves carrying OOO references from older alpha releases. From beta1 it writes a log only when a `settings.json` turns that on. The game may crash more often while logging is on. |
 
 ## Game install layout reference
 

@@ -91,7 +91,7 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
-The debug settings are **not** in the default install. They ship in the options folder as two ready-made sets, `OblivionRemastered\alpha92_test_optional\logging\light\` and `OblivionRemastered\alpha92_test_optional\logging\heavy\`, each laid out like the UE4SS `Mods` folder. To turn a log on, close the game, copy its `.json` file from `light\Mods\RAX\` or `heavy\Mods\RAX\` into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. The `Mods\Begone\settings.json` of a set goes into the installed `Mods\Begone\` the same way, and needs Begone installed. Copy only the file you want; to turn the log off, delete it. The tables below explain every key.
+The debug settings are **not** in the default install. They ship in the options folder as two ready-made sets, `OblivionRemastered\alpha92_test_optional\logging\light\` and `OblivionRemastered\alpha92_test_optional\logging\heavy\`, each laid out like the UE4SS `Mods` folder. To turn a log on, close the game, copy its `.json` file from `light\Mods\RAX\` or `heavy\Mods\RAX\` into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. The `Mods\Begone\settings.json` and the `Mods\OOO_REFRFix\settings.json` of a set go into the installed folder of that mod the same way, and need that mod installed. Copy only the file you want; to turn the log off, delete it. The tables below explain every key.
 
 **Which log for which question**
 
@@ -102,10 +102,11 @@ The debug settings are **not** in the default install. They ship in the options 
 | Where was I, and how deep is the water | Begone `settings.json`: one entry for each spell cast | the same file, also the objects near you if you set `navtrace` to `false` |
 | An NPC does not find its way | not possible | Begone `settings.json` (NavTrace). It holds one site, the Smoke Hole camp; ask the developer for the values of the place to test |
 | An NPC wears the wrong armor or none | not possible | `equipwatch.json` |
+| What did OOO_REFRFix move in an old save | OOO_REFRFix `settings.json`: the areas you enter and the actors it moves | the same file, also every actor at each spell cast |
 
 **Rules for a safe test**
 
-1. Close the game before you add or remove a settings file. RAX and Begone read them once, at game start.
+1. Close the game before you add or remove a settings file. The mods read them once, at game start.
 2. Use one file at a time. If the game crashes, you then know which log was on.
 3. Keep a heavy test to 10 to 15 minutes, at one place, and do not save over a normal save.
 4. Do not use `player.moveto` while NPCs chase you. Load a save first.
@@ -182,7 +183,7 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 | Mod | Role |
 |-----|------|
 | `Begone/` | Test recording and debugging. With the shipped files it suppresses nothing (ghost suppression is baked into the map paks). See *Begone* below. |
-| `OOO_REFRFix/` | Save-file migration helper for saves carrying OOO references from older alpha releases. |
+| `OOO_REFRFix/` | Save-file migration helper for saves carrying OOO references from older alpha releases. From v2.55.0 (beta1) it writes no log unless `Mods\OOO_REFRFix\settings.json` turns it on; the alphas logged every spell cast. **The game may crash more often while logging is on.** Keys, all `false` by default: `logging`, `cast_hook` (also list every actor at each spell cast), `keep_log` (do not empty the log at the game start). The log is `C:\Temp\OOO_REFRFix.log`; create the folder `C:\Temp` first. |
 
 #### Begone
 
@@ -196,7 +197,7 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `verbose` | `false` | Log a `MATCH` line for each matched actor and a `SUPR` line for each suppression. |
-| `cast_hook` | `false` | `true` hooks the player spell cast: each cast writes an `ACTION` line and a water probe. Leave it `false` when another mod hooks the cast (`OOO_REFRFix` with `DIAG_SPELL_CAST_HOOK`). NavTrace needs it. |
+| `cast_hook` | `false` | `true` hooks the player spell cast: each cast writes an `ACTION` line and a water probe. Leave it `false` when another mod hooks the cast (`OOO_REFRFix` with its own `cast_hook` on). NavTrace needs it. |
 | `dump_nearby_actors` | `false` | On each cast, log the actors within `nearby_radius` of you. |
 | `nearby_radius` | `900` | Radius of that dump, Unreal units (minimum 1). |
 | `dump_actor_components` | `false` | In that dump, also log the world position of each static mesh component. |
