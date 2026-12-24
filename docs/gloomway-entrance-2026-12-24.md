@@ -1,7 +1,10 @@
 # Gloom Way entrance: the player lands in the room below (2026-12-24)
 
 Written by the beta1 release session (OOO release tracker) for whoever fixes it. The fix belongs in MapClone.
-Nothing has been changed yet: no map, plugin, script or MapClone file.
+
+**State: fixed and confirmed in game on 2026-12-24.** MapClone built fix A of section 8 (test label GWCENT-T1-v1, navmesh in the entry tunnel, one level changed).
+User: "Gloom Way works now, stage it and rebuild OOO_Maps_P." The release session staged it at 15:35 and rebuilt `OOO_Maps_P`. How it was built and tested:
+MapClone `investigations/gloomway-entrance/README.md`. Sections 1 to 9 below describe the state before the fix.
 
 **How to read it.** *Measured* = read from a file or a log. *Inferred* = a conclusion. Positions are Unreal units (UE), 100 UE = 1 m.
 TES4 to UE5: factor 1.42875, Y negated. FormIDs are written with the plugin's own prefix `0A`; in the user's load order it is `11`.
@@ -189,14 +192,15 @@ All 71 door landings in the built zones were run through the same rule (extracts
 |---|---|
 | Connected navmesh at the feet, player stays | 68 |
 | **Moved to a wrong place** | 1: Gloom Way `0A01E12E` |
-| No navmesh at the feet, stays only because no landmark works | 1: **Varastal** `0A003D59`, landing (-732, 6757, 218). Its landmark door is still removed. **Restoring that door could cause the same fault** |
-| Navmesh only 7.3 m lower | 1: Blood Clot z2 to z1, `0A016ECD`, landing (6689, 3719, 1621). Predicted to drop straight down. Probably harmless, worth a look |
+| No navmesh at the feet, stays only because no landmark works | 1: **Varastal** `0A003D59`, landing (-732, 6757, 218). **Tested in game 2026-12-24, works.** User: "I also tested and verified Varastal since it has a similar added entry hall, but it works fine (there is no room below it)". MapClone's log check (VARDOOR-T1) has the player at the door after `player.moveto`. Its landmark door is still removed: before anyone restores it, bake navmesh at the landing |
+| Navmesh only 7.3 m lower | 1: Blood Clot z2 to z1, `0A016ECD`, landing (6689, 3719, 1621). Predicted to drop straight down. Probably harmless, worth a look. Not tested yet |
 
 ## 11. For beta1
 
-- It is a regression against alpha93, so the release session recommends a fix before the release. The decision is the user's.
-- After the user confirms the new `L_GloomWayCaveXX_Map` in game: the release session gathers it, rebuilds `OOO_Maps_P` with `scripts/build_pakset.py` and makes a new test
-  download. MapClone delivers to its `dist/` only.
+- It was a regression against alpha93 that no public release has, so the release notes do not mention it.
+- Done 2026-12-24: the new `L_GloomWayCaveXX_Map` (`.ucas` `517087a86192cde0`) is staged from MapClone's `dist/`, and `OOO_Maps_P` is rebuilt with it.
+- The test used the same files under the name `L_GloomWayCaveXX_Map_1_P`, which wins over `OOO_Maps_P`. Those three files must leave `~mods` when the new `OOO_Maps_P` is
+  installed, or they hide each later version of this cave. They are never staged.
 
 ## 12. Evidence
 
