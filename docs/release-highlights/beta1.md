@@ -18,7 +18,7 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 - **A changed landscape at ten camps.** The ground is raised or leveled where a camp needs
   it, soil or snow replaces the grass under the tents, campfires burn, and the tents in the
   Jerall Mountains are covered in snow. The ground is also raised at the entrances of
-  Cehani and Rosulas.
+  Cehani, Rosulas, Narind and Deep Cover Cave.
 - **New NPC navigation** for the map cells that OOO changes, across Tamriel and in the
   dungeons and caves, checked in game. NPCs walk around OOO's tents, furniture and clutter,
   and follow a corrected road network.
@@ -205,7 +205,8 @@ fits the OOO camps to the Remastered ground:
   slave guards' bedroll, sack and stool move off the steep hillside to the other
   side of the slave pen, and NPCs no longer walk into the cliff beside the pen. The
   Argonian prisoners now stay inside the pen. Before, they could stand outside the fence
-  when you arrived.
+  when you arrived. Once you free them, they now reach Deep Cover Cave and go inside.
+  Before, they got stuck on the rocks at the entrance.
 
 ### Dungeons
 
@@ -222,6 +223,11 @@ All 17 OOO dungeons are rebuilt:
 - **Cehani:** the ground meets the paving at the entrance, so the Bosmer rangers of the
   Smoke Hole camp no longer get stuck there, and they go inside to fight. The treasury
   chest sits on its shelf.
+- **Narind:** the ground under the entrance is raised, so the enemies there no longer end
+  up under the floor. A boulder no longer stands in the arch, and a rock no longer comes
+  up through the stairs.
+- **Yeleri:** two plants that were buried in a rock stand clear, and five floating rocks
+  sit in the ground.
 - **Arondar and Barastas:** the Sylvan enemies start inside the ruins. Many started far
   above them, outside the walls.
 - **Gloom Way Cave:** a missing campfire burns, an oversized bonfire is now a glowing
@@ -232,7 +238,8 @@ All 17 OOO dungeons are rebuilt:
   now low fires.
 - **Drowned Hopes Cave:** two leftover base-game traps, whose planks penned in the
   Argonians, are gone.
-- **Deep Cover Cave:** two bedrolls move out of the mud and the rock.
+- **Deep Cover Cave:** two bedrolls move out of the mud and the rock, and the ground at the
+  cave mouth is raised, so NPCs can reach the door.
 - **Red Gill Cave:** the campfire burns you from both sides, not only from the east.
 
 ### NPC navigation
