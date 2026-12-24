@@ -145,6 +145,10 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 5. `release.py beta1 --test-archive` writes `dist/beta1-test.7z`. The user installs it as a player does: old paks deleted, no JSON file
    in `Mods\RAX\`. Check the RAX start lines that the README lists. This is the first in-game test of the pak sets
    (candidates C-OOO-001 and C-OOO-002 in the knowledge register: record the result there).
+   **Light of Dawn: test only with the four Test versions**, `00DE98` to `00DE9B` (`player.additem 1100DE98 1` and so on in the user's load order). Scripts replace
+   every other version with the one for the current quest progress. User, 2026-12-24: "Light of Dawn automatically replaces itself with the correct progress version
+   so your test won't work. We need to use a test version that isn't tracked by scripts" and "The Test versions are how I tested it during development". Measured: the
+   four have no script and no record refers to them; they use the four models `LightOfDawn0Sword`, `ASword`, `BSword` and `Sword`.
 6. Merge the newest branch work, switch this checkout to `main`, then `release.py beta1`. The staged edits carry over: no committed `release/` file
    differs between the branches.
 7. Inspect the archive and the notes. Then fill the website placeholders.
