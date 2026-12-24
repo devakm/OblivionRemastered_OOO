@@ -12,9 +12,9 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 
 | Part | State |
 |---|---|
-| Installed files gathered into `release/` | Done up to 2026-12-23 01:40. **One newer file set since then:** `SeranCampExterior_P` (section 3) |
-| SyncMap, two variants | **Done** 2026-12-23, no drift (section 4) |
-| Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-23 01:44, all file checks pass. **Never tested in game.** Out of date as soon as a map file is gathered |
+| Installed files gathered into `release/` | Done 2026-12-24 03:40, with the Seducer (section 9). A re-check finds nothing to add or update |
+| SyncMap, two variants | **Done** 2026-12-24, the four Seducer rows are on, no drift (section 4) |
+| Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-24 from the full gather: Maps 49 containers, Items 94, Creatures 14 with the Seducer. All file checks pass. **Never tested in game.** Out of date as soon as a pak file is gathered |
 | Logging defaults and instructions | Done (section 5) |
 | Release highlights `docs/release-highlights/beta1.md` | Level with the website |
 | Website (devnull `beta1-pages`) | Complete except the placeholders and the incoming work (section 6) |
@@ -34,7 +34,7 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
   both"). There were no conflicts. The checkouts still sit on their branches: continue there, then merge again when the user
   approves. The user's wish for beta1 (2026-12-23): "make sure everything is merged but not pushed".
 - **A push of devnull `main` publishes the website.** Not before the release exists and the placeholders are filled.
-- Leave alone: SpawnClone `claude/seducer-armor-thumb` (the Seducer is not in beta1), RAX `streamwatch-loadhook`, OOO
+- Leave alone: RAX `streamwatch-loadhook`, OOO
   `variants/alpha32nex`.
 - `release/` edits are uncommitted on purpose. `release.py` commits them. No `git stash`, no `git commit -a`, no `git clean`.
   Untracked and wanted there: `alpha92_test_optional/logging/` and `alpha92_test_optional/READ-FIRST-logging-warning.txt`.
@@ -92,15 +92,16 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 
 - **What it was:** the two SyncMap files in `release/` were behind the approved source. The user had approved both changes before:
   - `00DEA6`, the joined snow-tent roof: on in both files (user, 2026-12-19: "Approve both"; ItemClone `c97780b`);
-  - `00126A`, `014789`, `01478B`, `01478C`, the Seducer: off in both files (user, 2026-11-29: "comment out the syncmap lines since we
-    are not including the resources"). The install keeps them on for tests.
+  - `00126A`, `014789`, `01478B`, `01478C`, the Seducer: off in both files until 2026-12-24, because her files were not included (user,
+    2026-11-29). Now her files are in and the rows are on in both files (section 9).
 - **Run on 2026-12-23:** `sync-content`, `apply-swap` (nothing to flip), `diff-check`: no drift. The two files are byte-identical. The
   source has no Deluxe model row left (alpha93 had 72 swaps), so "no swap needed" on the website is now true.
 - **After each later gather** run `diff-check`. No drift: go on. Drift: look which rows differ.
   - Rows that the user approved before (check ItemClone `sets/_syncmap/decisions.jsonl` and `scripts/syncmap_release_excludes.txt`): run
     `sync-content`, `apply-swap` and `diff-check` in one turn, and report it. Do not ask.
   - A row that the user has not seen: show it and ask.
-- The planner lists the Deluxe file as `stale-mtime`, because the install has the Seducer rows on. That is right; leave it.
+- The planner lists the Deluxe file as `stale-mtime`, because the installed file has the `00DEA6` row in another place. The rows
+  are the same; leave it.
 
 ## 5. Logging: done, keep it so
 
@@ -173,21 +174,24 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
 
 - **One pak, bikini built in.** User, 2026-12-24 01:07, to s52: "The bikini has to be on by default or we will get rated as an adult mod", then:
   "so it gets packed into the main creature archive". So `SeducerCreature` goes into `OOO_Creatures_P`. No add-on, no options folder.
-- **Never gather build 12** (`SeducerCreature.ucas` `1c977f2ce16181b0`, installed now): alone it shows her without the bikini. Never gather
-  `SeducerCreature_Bikini_P` (withdrawn). The build for beta1 is **12b**, in SpawnClone `dist/` since 2026-12-24: `SeducerCreature` `.ucas`
-  `3c8be114b63b2f7b`, `.utoc` `cddbba09335774b8`. **It waits for the user's look in game,** with the add-on files removed. Gather it only after
-  that. Check the hash before the copy: the planner takes what is installed.
+- **Never gather build 12** (`SeducerCreature.ucas` `1c977f2ce16181b0`): alone it shows her without the bikini. Never gather
+  `SeducerCreature_Bikini_P` (withdrawn). The build for beta1 is **12b**: `SeducerCreature` `.ucas` `3c8be114b63b2f7b`, `.utoc`
+  `cddbba09335774b8`. Check the hash before each copy: the planner takes what is installed.
 - **Nothing in the release may show or offer her without the bikini:** no file, no picture, no line of text.
-- **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. The patch is built: SpawnClone
+- **Her spawns.** The plugin staged before, `e63d5420e7e2931a`, did not refer to her four creatures. The patch: SpawnClone
   `dist/OOO_SeducerSpawnLists.esp` `b7401c624a1f4674`, 28 spawn lists. Checked here against the staged plugin: her list goes into 27 lists, the only
   entries removed are two for the empty NPC list, and no NPC Seducer can be reached. **Merged by the user on 2026-12-24 (03:05):** the installed
   plugin is `2527a71553a0abae`. Against the staged one only the 28 lists differ (measured). Five differ from the patch, by the user's merge: four `LL1Daedra` lists
   have one level 14 entry where the patch has two, and `MS48RespawningCreatureLvl100` has her at level 7, not 8. `OOO_NoSeducers.esp` `7964ec477f650ce3` equals
   the merged lists without her (28 of 28), so it is final. User: "noSeducers plugin is verified". Record: SpawnClone `docs/recon/seducer-spawn-lists.md`.
-- **State at 03:13:** build 12b, the merged plugin and `OOO_NoSeducers.esp` are installed, not staged. The game has not run since then (last end 02:23), so 12b and the
-  spawns are not seen in game yet.
-- **SyncMap:** when her files go in, take `00126A`, `014789`, `01478B` and `01478C` out of `scripts/syncmap_release_excludes.txt`, then
-  `sync-content`, `apply-swap`, `diff-check`. The rows were off only because her files were not included.
+- **Staged on 2026-12-24 at 03:40.** User: "Re-gather and include the Seducer". In `release/`: build 12b, the merged plugin `2527a71553a0abae`, and
+  `OptionalPatches/OOO_NoSeducers.esp` `7964ec477f650ce3`. Measured again on the staged files: 28 records changed, all of them creature lists that hold her;
+  no list holds an NPC Seducer; the optional plugin covers all 28. Her pak is in `OOO_Creatures_P`. The plugin from before is kept as
+  `work/OOO_plugin_before_seducer_e63d5420.esp`.
+- **Not seen in game yet:** build 12b and her normal spawns. The last game run ended at 02:23, before both were installed.
+- **SyncMap:** `00126A`, `014789`, `01478B` and `01478C` are out of `scripts/syncmap_release_excludes.txt` and on in both files. No other row changed.
+- **How her pak got past the planner:** SpawnClone's tracker still has her as `in_progress`, so the first copy used `--creature-tracker` with a copy of
+  the tracker that has only her readiness changed (`work/beta1_creature_tracker_with_seducer.json`). A plain run now follows her pak like the others.
 - **Only the creature, not the NPC version.** User, 2026-12-24 01:06, to s52: "We need to be careful to leave out the NPC version of the Seducer,
   which we have not built yet." The plugin has 12 NPC records (`OOOSeducerFemale1` to `5D`, `06EA67` to `06EA72`). No list, placement, quest, script or
   spell refers to them (measured). Their 12 SyncMap rows (bandit forms) and names are the same as in alpha93: leave them. Never match by the word "Seducer" alone.

@@ -6,11 +6,6 @@
 # diff-check (run by release.py) expects exactly that. One FormID per line;
 # `#` starts a comment. Remove a FormID when its content ships.
 
-# Seducer creature (SpawnClone): unfinished, in no spawn list. SeducerCreature
-# pak not released. User 2026-11-29: "except the unfinished Seducer, which isn't
-# in any spawn list yet (comment out the syncmap lines since we are not
-# including the resources)".
-00126A   # DaedraSeducer  -> CreatureSeducer
-014789   # DaedraSeducer1 -> CreatureSeducer
-01478B   # DaedraSeducer2 -> CreatureSeducer
-01478C   # DaedraSeducer3 -> CreatureSeducer
+# No row is excluded now. The four Seducer rows (00126A, 014789, 01478B, 01478C)
+# were here from 2026-11-29 until her files went into beta1 on 2026-12-24
+# (user: "Re-gather and include the Seducer").
