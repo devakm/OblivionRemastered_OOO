@@ -1,6 +1,7 @@
 """build_pakset.py: pak groups, the merged header, and the player install tree."""
 import importlib.util
 import json
+import struct
 import sys
 from pathlib import Path
 
@@ -64,6 +65,97 @@ def test_header_round_trip():
 
 def test_container_ids_differ_between_groups():
     assert len({bp.container_id(n) for n in bp.GROUPS}) == len(bp.GROUPS)
+
+
+@pytest.mark.parametrize("name, toc_id", [          # read from .utoc files that `retoc pack-raw` wrote
+    ("OOO_Maps_P", "23a0bbdb22260418"),
+    ("OOO_Items_P", "4c224ade356e1ca0"),
+    ("OOO_Creatures_P", "b9ac3a9d75bb3c5c"),
+    ("OOO_P", "8d6543a88bddbf93"),
+])
+def test_container_id_is_the_one_retoc_writes(name, toc_id):
+    assert bp.container_id(name).hex() == toc_id
+
+
+def test_container_id_of_every_loose_container():
+    utocs = sorted(bp.MODS.glob("*.utoc"))
+    if not utocs:
+        pytest.skip("the release binaries are not here")
+    wrong = [u.stem for u in utocs if bp.container_id(u.stem) != u.read_bytes()[56:64]]
+    assert not wrong
+
+
+@pytest.mark.parametrize("name", ["abc", "x" * 33])
+def test_container_id_stops_on_a_name_length_it_cannot_hash(name):
+    with pytest.raises(SystemExit, match="4 to 32"):
+        bp.container_id(name)
+
+
+ID, OTHER = b"\x11" * 8, b"\x22" * 8
+
+
+def _container(utoc, toc=ID, chunks=(ID,), body=ID, method=0):
+    """A small .utoc and .ucas pair: one package chunk, then one container header chunk per ID in chunks."""
+    datas = [(b"\x01" * 8 + b"\0\0\0\x01", b"package" * 10)]
+    datas += [(c + b"\0\0\0\x06", bp.build_header(body, [b"\x01" * 8], [([], [])])) for c in chunks]
+    offsets = blocks = ucas = b""
+    for i, (_, data) in enumerate(datas):               # each chunk starts a new 64 KiB block, as retoc packs
+        offsets += (i * 0x10000).to_bytes(5, "big") + len(data).to_bytes(5, "big")
+        blocks += len(ucas).to_bytes(5, "little") + len(data).to_bytes(3, "little") * 2 + bytes([method])
+        ucas += data + bytes(-len(data) % 16)
+    head = b"-==--==--==--==-" + struct.pack("<BBH9I", 5, 0, 0, 144, len(datas), len(datas), 12, 0, 32,
+                                              0x10000, 0, 1)
+    head += toc + bytes(16) + struct.pack("<BBHIQI", 8, 0, 0, 0, 2 ** 64 - 1, 0)
+    utoc.write_bytes(head.ljust(144, b"\0") + b"".join(c for c, _ in datas) + offsets + blocks)
+    utoc.with_suffix(".ucas").write_bytes(ucas)
+    return utoc
+
+
+def test_id_fault_accepts_equal_ids(tmp_path):
+    assert bp.id_fault(_container(tmp_path / "A_P.utoc")) is None
+
+
+@pytest.mark.parametrize("ids", [
+    {"toc": OTHER},                                     # the 2026-12-24 crash
+    {"chunks": (OTHER,)},
+    {"body": OTHER},
+    {"chunks": ()},
+    {"chunks": (ID, OTHER)},
+    {"method": 1},                                      # compressed: the body cannot be read, so not proven
+])
+def test_id_fault_rejects_a_header_the_engine_cannot_find(tmp_path, ids):
+    assert bp.id_fault(_container(tmp_path / "A_P.utoc", **ids))
+
+
+def test_id_fault_rejects_a_missing_or_truncated_file(tmp_path):
+    utoc = _container(tmp_path / "A_P.utoc")
+    whole = utoc.read_bytes()
+    for size in (0, 60, 150, len(whole) - 12):
+        utoc.write_bytes(whole[:size])
+        assert bp.id_fault(utoc)
+    utoc.write_bytes(whole)
+    utoc.with_suffix(".ucas").write_bytes(b"")
+    assert bp.id_fault(utoc)
+    utoc.unlink()
+    assert bp.id_fault(utoc)
+
+
+def test_id_fault_accepts_every_loose_container():
+    utocs = sorted(bp.MODS.glob("*.utoc"))
+    if not utocs:
+        pytest.skip("the release binaries are not here")
+    assert {u.stem: bp.id_fault(u) for u in utocs if bp.id_fault(u)} == {}
+
+
+@pytest.mark.parametrize("toc, passed", [(ID, True), (OTHER, False)])
+def test_gates_fail_on_an_id_mismatch_that_retoc_accepts(tmp_path, monkeypatch, toc, passed):
+    monkeypatch.setattr(bp, "list_chunks", lambda utoc, flag=None: {})
+    monkeypatch.setattr(bp, "retoc", lambda args, log=None: "verified")
+    report = {}
+    utoc = _container(tmp_path / "OOO_Maps_P.utoc", toc=toc)
+    assert bp.gates([], utoc, tmp_path, False, report) is passed
+    assert report["gate_ids"]["passed"] is passed
+    assert report["gate_verify"]["passed"]
 
 
 def _raw(root, stem, packages):
@@ -135,7 +227,8 @@ def _tree(tmp_path, monkeypatch):
         out.mkdir(parents=True)
         for ext in bp.PAK_EXTS:
             (out / f"{name}{ext}").write_bytes(name.encode())
-        utocs = [u for u in bp.inputs() if bp.group_of(u.stem) == name]
+        _container(out / f"{name}.utoc")
+        utocs =[u for u in bp.inputs() if bp.group_of(u.stem) == name]
         (work / name / "report.json").write_text(json.dumps({
             "passed": True, "deep": True, "input_sha256": bp.input_hashes(utocs),
             "outputs": bp.output_hashes(out)}), encoding="utf-8")
@@ -175,6 +268,20 @@ def test_new_input_and_failed_or_quick_gates_block_the_install(tmp_path, monkeyp
     assert any("OOO_Items_P" in p for p in bp.problems())
     rep.unlink()
     assert any("OOO_Items_P" in p and "not built" in p for p in bp.problems())
+
+
+def test_a_set_built_before_the_id_gate_cannot_ship(tmp_path, monkeypatch):
+    """Its report says that every gate passed, so problems() must look at the file."""
+    _, work = _tree(tmp_path, monkeypatch)
+    out = work / "OOO_Maps_P/out"
+    _container(out / "OOO_Maps_P.utoc", toc=OTHER)
+    rep = work / "OOO_Maps_P/report.json"
+    d = json.loads(rep.read_text(encoding="utf-8"))
+    rep.write_text(json.dumps({**d, "outputs": bp.output_hashes(out)}), encoding="utf-8")
+    (found,) = bp.problems()
+    assert found.startswith("OOO_Maps_P: ") and OTHER.hex() in found
+    with pytest.raises(SystemExit, match="OOO_Maps_P"):
+        bp.stage_install(tmp_path / "install")
 
 
 def test_patch_files_name_the_whole_set_once():
