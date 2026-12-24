@@ -14,11 +14,11 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 |---|---|
 | Installed files gathered into `release/` | Done 2026-12-24 03:40, with the Seducer; the final main plugin and `OOO_NoSeducers.esp` at 10:20 (section 9). A re-check finds nothing to add or update |
 | SyncMap, two variants | **Done** 2026-12-24, the four Seducer rows are on, no drift (section 4) |
-| Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-24 from the full gather: Maps 49 containers, Items 94, Creatures 14 with the Seducer. All file checks pass. **Never tested in game.** Out of date as soon as a pak file is gathered |
+| Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-24 from the full gather: Maps 49 containers, Items 94, Creatures 14 with the Seducer. All file checks pass. **FAILED the first in-game test, 2026-12-24 10:42: do not release them.** Out of date as soon as a pak file is gathered |
 | Logging defaults and instructions | Done (section 5) |
 | Release highlights `docs/release-highlights/beta1.md` | Level with the website |
 | Website (devnull `beta1-pages`) | Complete except the placeholders and the incoming work (section 6) |
-| Test download | **Built 2026-12-24 10:25** (user: "Build it"): `dist/beta1-test.7z`, 1,423,464,917 bytes, SHA-256 `d4c97751ef66c766...`, 64 files. Checked: every file equals `release/` or its checked pak set, `7z t` passes. None of the 33 other mods installed here shares an asset with the sets. Waits for the in-game test; the user's old paks and debug files go to `work/beta1-test-old-paks/` for it |
+| Test download | **Built 2026-12-24 10:25** (user: "Build it"): `dist/beta1-test.7z`, 1,423,464,917 bytes, SHA-256 `d4c97751ef66c766...`, 64 files. Checked: every file equals `release/` or its checked pak set, `7z t` passes. None of the 33 other mods installed here shares an asset with the sets. **In-game test failed** (user, 10:47: "looked fine when I first loaded but as soon as I went to Seran things went off the rails. At Seran camp whole world is covered in snow [...] and when I jumped out of the fence the game crashed"). The installed files were equal to the archive. Evidence: `work/beta1_test_2026-12-24/` (UE4SS.log, crash folder, screenshot). Cause: being looked for. For the test the user's old paks and debug files go to `work/beta1-test-old-paks/` for it |
 
 ## 2. Branches: merged into local `main`, nothing pushed
 
