@@ -52,15 +52,6 @@ Rules that keep staging safe:
   `~mods` folder with `release/` when a release adds new content. A creature
   tracker generated on a SpawnClone branch behind `main` misses main's newer
   creatures; the gather then warns and reads main's registry itself.
-- **Optional paks stay out of `~mods`.** A pak that the creature tracker marks
-  `"optional": true` is staged in its options folder, for example
-  `release/OblivionRemastered/beta1_optional/SeducerBikini/Content/Paks/~mods/`,
-  under the release name that `OPTIONAL_PAKS` in `gather_live.py` gives it. The
-  gather stops for an optional pak with no entry there. The release name needs a
-  patch number before `_P` (`OOO_SeducerBikini_2_P`), or it does not reliably win
-  over `OOO_Creatures_P`. The pak goes into no merged set, and changing it needs no
-  new `build_pakset.py` run. The player copies the option's `Content` folder into
-  `OblivionRemastered\`.
 - **A new optional plugin is staged by name.** An installed plugin such as
   `OOO_NoSeducers.esp` can be a test version. While it is not in `release/`, the
   gather only reports it (`not-staged`). When the version is final, run
@@ -103,7 +94,7 @@ When you run `py -3 scripts/release.py alphaNN --latest --for-real`, in order:
 | 4 | For every binary in `release/`, append (or replace) its row in the sibling `<binary>.md` co-file with this tag's SHA + size + GitHub URLs. The `★` marker on each row is recomputed pairwise so it stays correct. | `<binary>.md` updated. |
 | 5 | Diff vs the previous tag's manifest + `.records/` bundles. File-level changes (added / removed / changed paths) plus per-ESP content diff (added / removed / changed records, with leveled-list entry detail and cell ref-count deltas). | `docs/per-release/alphaNN.md` |
 | 6 | `git add -A release/ manifests/ docs/per-release/`, commit (subject = `alphaNN`), tag. | new commit on `main`, tag `alphaNN`. |
-| 7 | Build `dist/alphaNN.7z` from the player install tree `work/pakset/install/`: `release/` without `*.md` co-files and `*.records/`, with the three pak sets in place of the loose containers, plus `old_pak_files.txt`. Optional paks stay in their options folder. | `dist/alphaNN.7z` |
+| 7 | Build `dist/alphaNN.7z` from the player install tree `work/pakset/install/`: `release/` without `*.md` co-files and `*.records/`, with the three pak sets in place of the loose containers, plus `old_pak_files.txt`. | `dist/alphaNN.7z` |
 | 8 | (`--for-real` only) `git push origin main`, `git push origin alphaNN`, `gh release create alphaNN dist/alphaNN.7z --title alphaNN --notes-file docs/per-release/alphaNN.md --latest`. | New GitHub Release attached to `alphaNN`. |
 
 ## The three run modes — and where the `.7z` becomes inspectable

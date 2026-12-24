@@ -98,53 +98,6 @@ def test_stale_creature_tracker_falls_back_when_collect_fails(tmp_path, monkeypa
     assert "no collector" in capsys.readouterr().err
 
 
-SHE = "SeducerCreature"
-BIKINI = "SeducerCreature_Bikini_P"
-BIKINI_OPT = "beta1_optional/SeducerBikini/Content/Paks/~mods/OOO_SeducerBikini_2_P"
-MODS = "Content/Paks/~mods"
-EXTS = (".pak", ".ucas", ".utoc")
-
-
-def _with_option(paks, readiness="ready_for_release"):
-    return {"schema": 1, "creatures": [
-        {"id": "x", "readiness": readiness, "facts": {"paks": paks, "esps": []}}]}
-
-
-def _shiplist(tmp_path, paks, **kw):
-    missing = tmp_path / "missing"
-    return gather_live.build_shiplist(missing, missing, missing,
-                                      _write(tmp_path, _with_option(paks, **kw)))
-
-
-def test_optional_pak_goes_to_its_options_folder_not_to_mods(tmp_path):
-    shiplist, prov = _shiplist(tmp_path, [{"name": SHE}, {"name": BIKINI, "optional": True}])
-    assert set(shiplist) == {f"{MODS}/{SHE}{e}" for e in EXTS} | {f"{BIKINI_OPT}{e}" for e in EXTS}
-    assert prov["creature"] == {SHE} and prov["optional"] == {BIKINI}
-
-
-def test_mapped_optional_pak_never_goes_to_mods_when_the_tracker_lost_the_flag(tmp_path):
-    shiplist, _ = _shiplist(tmp_path, [{"name": SHE}, {"name": BIKINI}])
-    assert not [r for r in shiplist if r.startswith(f"{MODS}/{BIKINI}")]
-    assert f"{BIKINI_OPT}.ucas" in shiplist
-
-
-def test_optional_pak_without_a_release_name_stops(tmp_path):
-    with pytest.raises(SystemExit, match="GolemHats_P.*OPTIONAL_PAKS"):
-        _shiplist(tmp_path, [{"name": "GolemHats_P", "optional": True}])
-
-
-def test_optional_pak_of_an_unready_creature_does_not_ship_or_stop(tmp_path):
-    shiplist, _ = _shiplist(tmp_path, [{"name": "GolemHats_P", "optional": True}], readiness="planning")
-    assert shiplist == {}
-
-
-def test_no_rule_matches_by_the_creature_name_alone(tmp_path):
-    """The NPC version of the Seducer is not built: only the exact mapped name is an option."""
-    shiplist, prov = _shiplist(tmp_path, [{"name": "SeducerNPCItems"}])
-    assert prov["optional"] == set()
-    assert set(shiplist) == {f"{MODS}/SeducerNPCItems{e}" for e in EXTS}
-
-
 @pytest.fixture
 def trees(tmp_path, monkeypatch):
     """Empty release and game trees, and a writer for files in them."""
@@ -160,21 +113,6 @@ def trees(tmp_path, monkeypatch):
         os.utime(p, (1_800_000_000 - age, 1_800_000_000 - age))
         return p
     return release, game, put
-
-
-def test_optional_pak_is_copied_from_its_installed_name(tmp_path, trees):
-    release, game, put = trees
-    for e in EXTS:
-        put(game, f"{MODS}/{BIKINI}{e}", f"new{e}")
-    put(release, f"{BIKINI_OPT}.ucas", "old", age=60)
-    shiplist, _ = _shiplist(tmp_path, [{"name": BIKINI, "optional": True}])
-
-    _, counts = gather_live.gather(game, apply=True, shiplist=shiplist)
-
-    assert (counts["added"], counts["updated"]) == (2, 1)
-    got = {p.relative_to(release).as_posix(): p.read_text(encoding="utf-8")
-           for p in release.rglob("*") if p.is_file()}
-    assert got == {f"{BIKINI_OPT}{e}": f"new{e}" for e in EXTS}
 
 
 NOSED = "Content/Dev/ObvData/Data/OptionalPatches/OOO_NoSeducers.esp"
@@ -214,19 +152,18 @@ def test_staged_optional_plugin_is_refreshed_like_the_others(trees):
     assert counts["updated"] == 1 and (release / NOSED).read_text(encoding="utf-8") == "final 2"
 
 
-def test_report_names_the_options_only_when_there_are_any(trees, capsys):
+def test_report_names_a_new_optional_plugin_and_how_to_stage_it(trees, capsys):
     _, game, put = trees
-    prov = {k: set() for k in ("item", "map", "exterior", "creature", "optional")}
+    prov = {k: set() for k in ("item", "map", "exterior", "creature")}
 
-    def report(provenance):
+    def report():
         entries, counts = gather_live.gather(game, apply=False, shiplist={})
-        gather_live.print_report(entries, counts, False, provenance, [])
+        gather_live.print_report(entries, counts, False, prov, [])
         return capsys.readouterr().out
-    out = report(prov)
-    assert "optional" not in out and "not-staged" not in out
+    assert "not-staged" not in report()
     put(game, NOSED_LIVE, "x")
-    out = report({**prov, "optional": {BIKINI}})
-    assert "1 optional paks" in out and "--only OOO_NoSeducers.esp" in out
+    out = report()
+    assert "not-staged: 1" in out and "--only OOO_NoSeducers.esp" in out
 
 
 CAMPS = {"_comment": "x", "WestKvatch": {"paint": {}}, "Marlek": {"landscape_ops": []},
