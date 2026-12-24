@@ -203,13 +203,10 @@ current Seducer along with her bikini." Not in beta1: the tattered wings and the
 - **Seen in game on 2026-12-24:** she appears in Darkfathom Cave from the normal spawn lists, with her bikini on (build 12b, plugin `14ee776d99be4e66`). s52
   asked for both, the user answered "Yes, both" (10:12). The two runs before (08:52, no Seducer) were with the older lists. This was with her own loose
   pak, so `OOO_Creatures_P` is still untested.
-- **Gloom Way entrance, found on 2026-12-24 (not the Seducer, listed here with the day's results).** The outside door `0A01E12E` puts the player in the room below the
-  entry tunnel. Measured: landing of the door link UE (-69, 649), first logged player position (-940, 780) after both entries. Not the packing (seen in a log of 12-22 with loose
-  paks), not OOO_REFRFix, not the door link. Cause, about 90 %: OOO's entry tunnel has no navmesh, and since the pairing build of 2026-12-20 (PAIRGEN-T1) the restored door to
-  zone 2 gives the engine a landmark, so it moves the player to the nearest connected navmesh, 8.8 m away. alpha93 is clean by calculation: a regression of beta1. The player is
-  not trapped. Fix in MapClone, `L_GloomWayCaveXX_Map`: navmesh for the tunnel (it helps in either case), or remove `VDoorTeleportMarker_0`. Then rebuild `OOO_Maps_P`.
-  Rocks at that entrance: unchanged since alpha93, base-game rocks, the open MapClone item "Entrance rocks". Varastal must not get its landmark door back without navmesh at
-  its outside door. Evidence and scripts: `work/beta1_test_2026-12-24/run2/` and `gloomway/`.
+- **Gloom Way entrance, found on 2026-12-24.** The outside door puts the player in the room below the entry tunnel. A navmesh fault in `L_GloomWayCaveXX_Map`, a regression against
+  alpha93, not the packing and not OOO_REFRFix. Everything (measurements, cause, open points, fix, tests, the rocks outside) is in **`docs/gloomway-entrance-2026-12-24.md`**. The user
+  shares that document with the MapClone session (user, 2026-12-24: "document everything you found here and give me a link to the document so I can share it"). When the fix is
+  confirmed in game: gather, rebuild `OOO_Maps_P`, new test download.
 - **SyncMap:** `00126A`, `014789`, `01478B` and `01478C` are out of `scripts/syncmap_release_excludes.txt` and on in both files. No other row changed.
 - **How her pak got past the planner:** SpawnClone's tracker had her as `in_progress` until its merge `b136820` (now "released"), so the first copy used `--creature-tracker` with a copy of
   the tracker that has only her readiness changed (`work/beta1_creature_tracker_with_seducer.json`). A plain run now follows her pak like the others.
