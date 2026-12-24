@@ -166,25 +166,25 @@ In `CLAUDE.md`, Constraints, with the user's words: three pak sets; the RAX slot
 settings only in the options folder; heavy logging off by default with a warning. Also: the upgrade
 advice (delete the old paks, start a new game) is approved; website and release notes say the same and the website text wins.
 
-**Changed on 2026-12-24: the Seducer and her bikini add-on ARE in beta1.** This replaces every line above that says she is not.
+**Changed on 2026-12-24: the Seducer IS in beta1, always with her bikini on.** This replaces every line above that says she is not.
 User, 2026-12-24 01:03, to the SpawnClone session s52 (read in its transcript): "The add-on works and shows the bikini, which is cool.
 We can pack this option with the distribution files for beta1 [...] Anyway, all I really want right now is for OOO to gather the
 current Seducer along with her bikini." Not in beta1: the tattered wings and the glowing tattoos.
 
-- **Files,** installed and equal to SpawnClone `dist/`: `SeducerCreature.ucas` `1c977f2ce16181b0`, `SeducerCreature_Bikini_P.ucas`
-  `3448a2a77158090d`. Not gathered yet: the planner takes creatures from the SpawnClone tracker, which session s85 is changing.
+- **One pak, bikini built in.** User, 2026-12-24 01:07, to s52: "The bikini has to be on by default or we will get rated as an adult mod", then:
+  "so it gets packed into the main creature archive". So `SeducerCreature` goes into `OOO_Creatures_P`. No add-on, no options folder.
+- **Never gather build 12** (`SeducerCreature.ucas` `1c977f2ce16181b0`, installed now): alone it shows her without the bikini. Never gather
+  `SeducerCreature_Bikini_P`. SpawnClone session s84 makes build 12b and sends the hash. Gather it only after the user saw it in game with
+  the add-on files removed. Check the hash before the copy: the planner takes what is installed.
+- **Nothing in the release may show or offer her without the bikini:** no file, no picture, no line of text.
 - **She cannot spawn yet.** No record of the staged plugin `e63d5420e7e2931a` refers to her four creatures. s85 builds a patch with the spawn lists;
   the user reviews and merges it. Gather her only together with that plugin.
 - **SyncMap:** when her files go in, take `00126A`, `014789`, `01478B` and `01478C` out of `scripts/syncmap_release_excludes.txt`, then
   `sync-content`, `apply-swap`, `diff-check`. The rows were off only because her files were not included.
-- **The bikini is an option:** it replaces 4 chunks of her main pack (2 textures). It stays out of the pak sets and ships in an options folder.
-  `OOO_Creatures_P` and a file that ends in plain `_P` have the same priority, so the winner is not defined (OB-24). Ship the
-  add-on under a name with a patch number, for example `OOO_SeducerBikini_2_P`, and test it with the final pak set.
 - **Only the creature, not the NPC version.** User, 2026-12-24 01:06, to s52: "We need to be careful to leave out the NPC version of the Seducer,
   which we have not built yet." The plugin has 12 NPC records (`OOOSeducerFemale1` to `5D`, `06EA67` to `06EA72`). No list, placement, quest, script or
   spell refers to them (measured). Their 12 SyncMap rows (bandit forms) and names are the same as in alpha93: leave them. Never match by the word "Seducer" alone.
-- **Tracker format** (agreed with s85): the bikini pak carries `"optional": true` in `facts.paks`. The planner change for it is with session
-  "Beta1: gather latest files and audit for gaps" (`local_74d1117c-a39f-49e5-8560-9f721331f103`).
+- **Tracker:** it lists one pak for her, `SeducerCreature`, and marks her ready only after the user saw build 12b in game.
 - **`OOO_NoSeducers.esp`, for players who do not want to meet her.** User, 2026-12-24 01:06, to s52 (read in its transcript): "After we add
   the Seducer back into the spawn lists, we'll need to make an optional addon OOO_NoSeducers.esp for those who don't want to encounter her."
   - Place: `Data/OptionalPatches/`, like the four other optional plugins. It is off until the player moves it up into `Data/`.
