@@ -1,11 +1,12 @@
 # Nexus Mods page
 
-The text of the OOORF page on Nexus Mods, and how to build what gets uploaded.
+The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928), and how to build what gets uploaded.
 
 | File | Role |
 |------|------|
 | `page.bbcode` | The description. Pictures are written as `[img]{{name}}[/img]`; the upload step replaces each name by its address on Nexus. |
 | `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
+| `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
