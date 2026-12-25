@@ -12,12 +12,15 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 
 ### The main changes
 
-- **New creature looks** for thirteen groups that borrowed a vanilla creature, from Snow
+- **New art** for thirteen groups of OOO creatures who previously used vanilla art, from Snow
   Leopards, Gargoyles and Hell Hounds to ten kinds of golem, the Shivering Isles wisps and
-  the Dead Citizens of Passwall. The Seducer, a winged daedra from classic OOO that alpha93
-  did not have, is in the game too.
+  the Dead Citizens of Passwall. All of the new creatures have distinct colors, effects or
+  textures. The Gargoyle is adapted from the vanilla Imp, but with horns and its own texture.
+  The Hell Hounds are flaming skeleton dogs. The Blood Golem and Water Golem got a unique
+  shape and death effects. The Seducer is our most ambitious new creature, inspired by the
+  classic OOO Seducer, using a heavily modified Spriggan like the original did.
 - **Eight armor and weapon sets** with their own look: Heaven's Fury, Ancient Mithril,
-  Shadowscale, Worn Iron, Durable Iron, Worn Dwemer, the Goblin Tribal Shields and Valen.
+  Shadowscale, Worn Iron, Durable Iron, Worn Dwemer, the Goblin Tribal Shields and Valen armor.
 - **A new hidden quest** that leads to the Shadowscale armor and weapons.
 - **Better detail on existing sets:** weapons keep their full detail up close, and armor on
   the ground shows its own model in 35 sets.
@@ -33,8 +36,11 @@ continuous refinement (there were 93 alpha versions) it took to get here.
   exits, fires, bedrolls and leftover traps.
 - **A base-game bug with doors fixed:** in the base game, NPCs cannot use an interior door
   that a mod adds. In OOO's dungeons they now open the doors and gates.
-- **A base-game bug with clothing and armor fixed:** the game can leave NPCs without the
-  clothing or armor they put on. RAX corrects it.
+- **Three new game fixes in RAX,** all on by default:
+  - NPCs woken by combat put on their cuirass instead of fighting bare-chested.
+  - NPCs show the armor they wear, not another item in the same slot, such as a shirt.
+  - Objects that a mod adds with their own model in the map, such as OOO's snow-covered
+    tents, do not appear twice.
 
 ### Upgrading from an alpha
 
@@ -53,8 +59,7 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 
 ### New creature art
 
-OOO creatures that borrowed a vanilla creature's look now have their own. Thirteen
-groups are new in beta1:
+New art for thirteen groups of OOO creatures that previously used vanilla art:
 
 - **Snow Leopards** get their own spotted white coat instead of borrowing the
   mountain lion's.
@@ -80,10 +85,10 @@ groups are new in beta1:
   in the classic style, in three grey variants, and their classic placements and
   names are back.
 
-**The Seducer,** a winged daedra from classic OOO that alpha93 did not have, is in the
-game, with new art. She can appear in Kvatch, in the planes of Oblivion, near open
-Oblivion gates, and with conjurers in dungeons. If you do not want to meet her, enable
-the new optional plugin `OOO_NoSeducers.esp`.
+**The Seducer** comes on top of these thirteen groups: a winged daedra from classic OOO that
+alpha93 did not have, now in the game with new art. She can appear in Kvatch, in the
+planes of Oblivion, near open Oblivion gates, and with conjurers in dungeons. If you do not
+want to meet her, enable the new optional plugin `OOO_NoSeducers.esp`.
 
 **Base-game creatures look right:** 149 OOO creatures now use the base-game look that
 matches them. In alpha93, OOO's wolves looked like dogs, its brown bears like black bears
@@ -147,10 +152,10 @@ quest that the journal does not track.
   on their walls, with an Imperial Notice header in place of the Black Horse Courier
   masthead. All 35 were checked in game.
 
-### Base-game bug fixed: NPCs wear the right armor (RAX)
+### Three new game fixes in RAX
 
-The base game has a bug in how NPCs put on clothing and armor. RAX corrects it in two ways,
-both on by default:
+RAX corrects three more bugs of the base game, all on by default. The first two are in how
+NPCs put on clothing and armor:
 
 - **NPCs without their cuirass (torso fix):** an NPC asleep in a one-piece outfit and woken
   by combat, for example OOO's Bosmer rangers, put on greaves, gauntlets and boots
@@ -166,6 +171,12 @@ both on by default:
   The fix covers one body slot at a time. An outfit that covers several, such as a robe,
   could still replace a cuirass, so OOO's Sylvan enemies no longer carry such outfits.
   To turn the fix off, use `{ "slot_fix": false }` in the same file.
+- **Doubled objects (pairing fix):** the game matches each placed object with its model in
+  the map through a table that lists only base-game objects. When a mod adds an object with
+  its own model in the map, the game does not find it there and puts a second copy in the
+  same place. Without the fix, OOO's snow-covered tents would stand there twice. RAX
+  connects the object to its model, so no copy appears. To turn it off, create
+  `formsplit.json` in the same folder containing `{ "pairfix": false }`.
 - **Log settings in the options folder:** beta1 ships two ready-made sets for RAX,
   Begone and OOO_REFRFix, `light` and `heavy`, in
   `OblivionRemastered\alpha92_test_optional\logging\`. Copy one file into the installed
