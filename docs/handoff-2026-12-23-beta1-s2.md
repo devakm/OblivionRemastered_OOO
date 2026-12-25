@@ -140,7 +140,7 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 
 ## 7. Next steps, in order
 
-**All steps are done but the last part of step 8: the Spawn Danger data.** Steps: devnull `docs/OOO/OBR/CONTRIBUTING.md`. Do not run `release.py beta1` again: the tag exists and is public. A fix after the release is a patch release (`docs/release-process.md`, "Patch releases").
+**All steps are done. The Spawn Danger page has the beta1 data and opens on it** (user, 2026-12-25), devnull branch `spawn-danger-beta1` `8dacd3d`: checked in the browser, its merge and push wait for the user. The page needs the heatmap from RAX commit `54dc5ec`, a later version of the tool writes another format. The build is in `work/spawn_danger_beta1/`. Do not run `release.py beta1` again: the tag exists and is public. A fix after the release is a patch release (`docs/release-process.md`, "Patch releases").
 
 1. Gather the Seran pen fix: `gather_live.py --tag beta1`, read it, then `--apply`. Check the Begone hash (section 5).
 2. Watch for 3b. When the user confirms it: gather, check the plugin, change the texts (3c).
