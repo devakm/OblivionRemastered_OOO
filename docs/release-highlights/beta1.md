@@ -21,8 +21,9 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 - **Quest objects and all 35 wall notices** stay in place and look right.
 - **A changed landscape at ten camps.** The ground is raised or leveled where a camp needs
   it, soil or snow replaces the grass under the tents, campfires burn, and the tents in the
-  Jerall Mountains are covered in snow. The ground is also raised at the entrances of
-  Cehani, Rosulas, Narind and Deep Cover Cave.
+  Jerall Mountains are covered in snow. The alchemy table at the Arctic Wolves' Clan camp has
+  a custom snow-covered roof. The ground is also raised at the entrances of Cehani, Rosulas,
+  Narind and Deep Cover Cave.
 - **New NPC navigation** for the map cells that OOO changes, across Tamriel and in the
   dungeons and caves, checked in game. NPCs walk around OOO's tents, furniture and clutter,
   and follow a corrected road network.
@@ -35,6 +36,9 @@ continuous refinement (there were 93 alpha versions) it took to get here.
   - NPCs show the armor they wear, not another item in the same slot, such as a shirt.
   - Objects that a mod adds with their own model in the map, such as OOO's snow-covered
     tents, do not appear twice.
+
+  RAX also corrects the level range of spawns, as it has since alpha93, whose release notes did
+  not say so: creatures are picked from the same range of levels as in classic Oblivion.
 
 ### Upgrading from an alpha
 
@@ -171,6 +175,11 @@ NPCs put on clothing and armor:
   same place. Without the fix, OOO's snow-covered tents would stand there twice. RAX
   connects the object to its model, so no copy appears. To turn it off, create
   `formsplit.json` in the same folder containing `{ "pairfix": false }`.
+- **Spawn level range (since alpha93, not in its release notes):** the game picks a spawn
+  from the entries within 8 levels. Classic Oblivion counts those 8 levels down from the
+  highest entry you qualify for. The remaster counts them down from your own level, so when
+  your level falls between two entries it leaves out weaker creatures that should still
+  appear. RAX uses the classic rule. This fix has no off switch.
 - **Log settings in the options folder:** beta1 ships two ready-made sets for RAX,
   Begone and OOO_REFRFix, `light` and `heavy`, in
   `OblivionRemastered\alpha92_test_optional\logging\`. Copy one file into the installed
@@ -212,8 +221,8 @@ fits the OOO camps to the Remastered ground:
   on the ground comes up to them.
 - **Arctic Wolves' Clan Camp:** Vyka's clan lives in the camp. In alpha93 it gathered
   at the camp's old site, about 55 m up the mountain. Two rocks and the bushes that
-  stood in the tents are gone, and the roof over Vyka's alchemy table is covered in
-  snow.
+  stood in the tents are gone, and Vyka's alchemy table has a custom snow-covered roof in
+  place of the plain cloth one.
 - **Ice Dragon Clan Camp:** two tents that stood on steep ground move to flatter
   ground, and clan members no longer appear inside a tent or half buried beside the
   fire. The ground around the fire is level, the stools are no longer sunk in the
