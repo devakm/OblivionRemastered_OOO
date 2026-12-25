@@ -6,7 +6,7 @@ These are the runtime components a player needs to install themselves. **None of
 
 ### Oblivion Remastered
 
-The base game. Install via Steam, Game Pass, or your platform of choice.
+The base game, Steam version. Game Pass is not supported.
 
 | Detail | Value |
 |--------|-------|
