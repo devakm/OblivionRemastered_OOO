@@ -193,7 +193,7 @@ All 71 door landings in the built zones were run through the same rule (extracts
 | Connected navmesh at the feet, player stays | 68 |
 | **Moved to a wrong place** | 1: Gloom Way `0A01E12E` |
 | No navmesh at the feet, stays only because no landmark works | 1: **Varastal** `0A003D59`, landing (-732, 6757, 218). **Tested in game 2026-12-24, works.** User: "I also tested and verified Varastal since it has a similar added entry hall, but it works fine (there is no room below it)". MapClone's log check (VARDOOR-T1) has the player at the door after `player.moveto`. Its landmark door is still removed: before anyone restores it, bake navmesh at the landing |
-| Navmesh only 7.3 m lower | 1: Blood Clot z2 to z1, `0A016ECD`, landing (6689, 3719, 1621). Predicted to drop straight down. Probably harmless, worth a look. Not tested yet |
+| Navmesh only 7.3 m lower | 1: Blood Clot z2 to z1, `0A016ECD`, landing (6689, 3719, 1621). Predicted to drop straight down. **Tested in game 2026-12-24, works.** User: "Blood Clot inner door works fine." |
 
 ## 11. For beta1
 
