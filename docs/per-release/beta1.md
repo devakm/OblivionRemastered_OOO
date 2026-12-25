@@ -43,8 +43,7 @@ continuous refinement (there were 93 alpha versions) it took to get here.
   - Objects that a mod adds with their own model in the map, such as OOO's snow-covered
     tents, do not appear twice.
 
-  RAX also corrects the level range of spawns, as it has since alpha93, whose release notes did
-  not say so: creatures are picked from the same range of levels as in classic Oblivion.
+  RAX already corrected the level range of spawns since alpha93, whose release notes failed to mention this: creatures are now picked from the same range of levels as in classic Oblivion.
 
 ### Upgrading from an alpha
 
