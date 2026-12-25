@@ -23,7 +23,11 @@
 
 Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases) or from [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The main file on Nexus has the same game files, without the folder `alpha92_test_optional\` and without the installer picture; `Begone`, `OOO_REFRFix` and the log settings are a separate optional file there. Each release archive's contents mirror the structure of the game install — the `.7z` holds the folder `OblivionRemastered\` and two files that the game does not need: `OOOInstallerFloydian1.jpg` (the installer banner image) and `old_pak_files.txt` (the alpha paks to delete, see *Upgrading from an alpha*).
 
-## Install — Mod Organizer 2 (recommended)
+You need about 4 GB of free space. An existing save works. You do not need the Deluxe Edition.
+
+## Install — Mod Organizer 2
+
+Mod managers such as Vortex and Mod Organizer 2 should work, but they are not tested and not required. The tested way is *Install — manual* below.
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
 2. Select the OOORF `.7z` you downloaded.
@@ -54,7 +58,54 @@ On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 t
 2. Drag the contents of `OblivionRemastered\` into your `…\Oblivion Remastered\OblivionRemastered\` folder, accepting overwrites.
 3. (Optional) For each patch you want active, move its ESP from `…\Data\OptionalPatches\` up one level into `…\Data\`.
 4. (Optional) To enable a test mod, copy its folder from `…\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `…\Binaries\Win64\ue4ss\Mods\`.
-5. Launch the game once and check the logs (see *Verifying the install*).
+5. Open `Plugins.txt` in `OblivionRemastered\Content\Dev\ObvData\Data` and add this line at the end: `Oscuro's_Oblivion_Overhaul.esp` (see *Example load order*). Add each optional patch you moved, below it.
+6. Run MagicLoader, then start the game.
+7. Check the logs after this first launch (see *Verifying the install*).
+
+### Example load order
+
+This is `Plugins.txt` with the game's own files first, then the Unofficial Patch, then OOORF, then other mods. Leave out every line that you have no file for.
+
+```
+Oblivion.esm
+DLCBattlehornCastle.esp
+DLCFrostcrag.esp
+DLCHorseArmor.esp
+DLCMehrunesRazor.esp
+DLCOrrery.esp
+DLCShiveringIsles.esp
+DLCSpellTomes.esp
+DLCThievesDen.esp
+DLCVileLair.esp
+Knights.esp
+AltarESPMain.esp
+AltarDeluxe.esp
+Unofficial Oblivion Remastered Patch.esp
+Unofficial Oblivion Remastered Patch - Deluxe.esp
+Oscuro's_Oblivion_Overhaul.esp
+Shades_Simple_Saddlebags.esp
+UnlimitedRingsRedux.esp
+OOMC_ImperialCityMages.esp
+OOO_OOMC_Compatibility_Patch.esp
+OOO_UnlimitedRingsReduxPatch.esp
+OOO_DeluxeEdition.esp
+OOO_UORP.esp
+```
+
+The patches that start with `OOO_` go last, below the main plugin and below the mod that each one is for.
+
+These mods in the list are recommended, not required:
+
+| Mod | OOO patch |
+|-----|-----------|
+| [Unofficial Oblivion Remastered Patch](https://www.nexusmods.com/oblivionremastered/mods/477) | `OOO_UORP.esp` |
+| [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457) | `OOO_UnlimitedRingsReduxPatch.esp` |
+| [Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992) | `OOO_OOMC_Compatibility_Patch.esp` |
+| [Shade's Saddlebags](https://www.nexusmods.com/oblivionremastered/mods/1667) | none needed. You will need this to carry all the great loot you find if you survive. |
+
+## Known issue: crash after loading a save
+
+The game can crash at the end of loading a save file, most often in the first few loads after you install, because UE4SS is rebuilding its cached changes. Keep trying and the issue will stop after a few attempts. As a general precaution for playing any mods, save often and always keep more than one save.
 
 ## Verifying the install
 
