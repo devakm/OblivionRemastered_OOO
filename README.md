@@ -4,7 +4,7 @@
 
 ## Downloading a release
 
-Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
+Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. beta1 is also on [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
 
 **Upgrading from an alpha to beta1:** delete the old OOO paks from `…\Content\Paks\~mods\` before you install. An old map pak left in place can win over the new one. The archive lists them in `old_pak_files.txt`, and [Upgrading from an alpha](docs/installation.md#upgrading-from-an-alpha) has the steps.
 
@@ -18,7 +18,7 @@ These are the runtime components a player installs separately. **None of them ar
 
 | Dependency | Why OOORF needs it |
 | ------------ | -------------------- |
-| **Oblivion Remastered** | The base game (Unreal Engine 5.3), via Steam, Game Pass or your platform of choice. |
+| **Oblivion Remastered** | The base game (Unreal Engine 5.3), Steam version. Game Pass is not supported. |
 | **[MagicLoader](https://www.nexusmods.com/oblivionremastered/mods/1966)** | OOORF ships its plugin in two complementary forms: `Oscuro's_Oblivion_Overhaul.esp` plus a per-record-type JSON family under `…\ObvData\Data\MagicLoader\` that carries localization strings and map-loading instructions. MagicLoader reads those JSONs at game start and merges them into the live record set. Required for the custom dungeons to load and for localized strings (books, creature, item, spell and location names, quest dialogue). Non-English speakers can swap the strings for their own language. |
 | **[TesSyncMapInjector](https://www.nexusmods.com/oblivionremastered/mods/1272)** (UE4SS Lua mod) | Reads `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` (`<TES4 FormID>=<UE5 SoftObjectPath>` lines) at load time and binds each FormID to its UE5 asset. Required to avoid invisible or missing assets and crashes when NPCs and creatures spawn, and for every new item set. |
 | **UE4SS — "UE4SS new", v3.0.1-1164** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for one exact UE4SS version (the alpha92 DLL is not safe on the old UE4SS, and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with "UE4SS new". |
