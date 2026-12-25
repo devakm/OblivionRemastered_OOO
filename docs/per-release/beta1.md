@@ -85,6 +85,10 @@ game, with new art. She can appear in Kvatch, in the planes of Oblivion, near op
 Oblivion gates, and with conjurers in dungeons. If you do not want to meet her, enable
 the new optional plugin `OOO_NoSeducers.esp`.
 
+**Base-game creatures look right:** 149 OOO creatures now use the base-game look that
+matches them. In alpha93, OOO's wolves looked like dogs, its brown bears like black bears
+and its does like bucks, and all of its minotaurs, horses and zombies shared one look each.
+
 Blood Golems are now named **Blood Golem**; they showed as Flesh Golem. Some Giant
 Wolves showed only the letter "o" as their name; they now show Giant Wolf.
 
