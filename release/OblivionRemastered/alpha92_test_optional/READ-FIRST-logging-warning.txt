@@ -1,0 +1,72 @@
+WARNING: THE GAME MAY CRASH MORE OFTEN WHILE LOGGING IS ON
+==========================================================
+
+Nothing in this folder is installed by default, and normal play does not need it.
+The logs are for troubleshooting only, for example when a developer asks for one.
+
+Before you turn a log on:
+  - Make a separate save.
+  - Turn on only the log you need, one at a time.
+  - Turn it off again directly after the test.
+
+
+The two sets of log settings
+----------------------------
+  logging\light\   fine for a normal play session
+  logging\heavy\   only when a developer asks for one
+
+  Mods\RAX\streamwatch.json    light, heavy   the game's map-streaming list, to trace
+                                              a crash in map streaming
+  Mods\RAX\spawnlog.json       light          every creature and NPC as it spawns
+                               heavy          also positions within 100 m and every
+                                              roll of a spawn list (large logs)
+  Mods\RAX\equipwatch.json     heavy          what nearby NPCs equip and wear
+  Mods\Begone\settings.json    light          where you are, at each spell you cast
+                               heavy          how NPCs move and find their way
+  Mods\OOO_REFRFix\settings.json
+                               light          the areas you enter and the actors
+                                              the mod moves in an old save
+                               heavy          also every actor, at each spell you cast
+
+
+How to turn a log on
+--------------------
+  1. Close the game.
+  2. Copy one file from logging\light\Mods\ or logging\heavy\Mods\ into the same
+     folder under
+        OblivionRemastered\Binaries\Win64\ue4ss\Mods\
+  3. Only for a Begone or OOO_REFRFix file: first copy the folder of that mod from
+        alpha92_test_optional\Binaries\Win64\ue4ss\Mods\
+     into the same Mods folder, and create the folder C:\Temp. Without C:\Temp
+     these two mods write no log at all.
+  4. Start the game. The files are read once, at the start.
+
+How to turn it off
+------------------
+  Close the game and delete the file you copied, and the mod folder if you
+  copied it only for the test. All RAX fixes stay on without the files.
+
+
+Rules for a heavy log
+---------------------
+  - Keep the test to 10 to 15 minutes, at one place.
+  - Do not save over a normal save.
+  - Do not use player.moveto while NPCs chase you. Load a save first.
+  - Begone's NavTrace starts with a spell cast. Stop it with F7 before you leave
+    the area.
+
+Rules for every log
+-------------------
+  - Copy the logs before you start the game again, also after a crash: Begone
+    and OOO_REFRFix empty their logs at each start.
+  - Send the log, the crash folder and the name of the file that was on.
+
+Where the logs are
+------------------
+  RAX          Mods\RAX\streamlogs, Mods\RAX\spawnlogs, Mods\RAX\equiplogs
+  Begone       C:\Temp\Begone.log
+  OOO_REFRFix  C:\Temp\OOO_REFRFix.log
+
+
+Every setting is explained in the README:
+https://github.com/devakm/OblivionRemastered_OOO#bundled-ue4ss-mod-rax

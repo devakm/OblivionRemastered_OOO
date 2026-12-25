@@ -9,9 +9,5 @@
   "keep_files": 5,
   "max_mb": 50,
   "torso_fix": true,
-  "torso_fix_interval_ms": 1000,
-  "torso_fix_radius": 12000,
-  "torso_fix_check_ms": 2000,
-  "torso_fix_on_arrival": true,
-  "torso_fix_max_attempts": 2
+  "slot_fix": true
 }

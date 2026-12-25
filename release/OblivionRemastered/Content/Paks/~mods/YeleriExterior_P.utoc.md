@@ -1,0 +1,5 @@
+# YeleriExterior_P.utoc
+
+| Release | SHA-256 | Size | Changed | Description | Download |
+|---------|---------|------|---------|-------------|----------|
+| beta1 | `4c0f64d662ff` | 559 B (559 B) | ★ | [release beta1](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta1) | [beta1.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/beta1/beta1.7z) |

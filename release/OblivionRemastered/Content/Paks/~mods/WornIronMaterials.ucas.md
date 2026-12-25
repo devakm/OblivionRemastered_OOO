@@ -1,0 +1,5 @@
+# WornIronMaterials.ucas
+
+| Release | SHA-256 | Size | Changed | Description | Download |
+|---------|---------|------|---------|-------------|----------|
+| beta1 | `2bd9abf0425f` | 53.9 MiB (56,531,090 B) | ★ | [release beta1](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta1) | [beta1.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/beta1/beta1.7z) |

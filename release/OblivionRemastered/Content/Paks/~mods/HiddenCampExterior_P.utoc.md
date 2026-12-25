@@ -1,0 +1,5 @@
+# HiddenCampExterior_P.utoc
+
+| Release | SHA-256 | Size | Changed | Description | Download |
+|---------|---------|------|---------|-------------|----------|
+| beta1 | `87d32683a96d` | 571 B (571 B) | ★ | [release beta1](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta1) | [beta1.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/beta1/beta1.7z) |

@@ -1,0 +1,2102 @@
+{
+  "OOOInstallerFloydian1.jpg": {
+    "sha256": "77f509a4b0070ce478fb1829096ad64fd0b6aed02f071c3d7e182772c0f83a7a",
+    "size": 187736
+  },
+  "OblivionRemastered/Binaries/Win64/ue4ss/Mods/RAX/dlls/main.dll": {
+    "sha256": "b2caa54d45271096884a3085fddeb4def2ac213ac2417033b67b84d679b56e9a",
+    "size": 1618944
+  },
+  "OblivionRemastered/Binaries/Win64/ue4ss/Mods/RAX/enabled.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "OblivionRemastered/Binaries/Win64/ue4ss/Mods/RAX/scripts/main.lua": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_ACTI.json": {
+    "sha256": "98d66c82ebb799ec32bdf82b52298a6e3980d49d36305f495ae035ec27469e98",
+    "size": 1550
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_ALCH.json": {
+    "sha256": "116cc31f516d59a813e14ef756928e48c3566a67abc9d8ac529876869bad8851",
+    "size": 2876
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_AMMO.json": {
+    "sha256": "22e1f1ca7516c167f17208dc512f35eb169c37497e4f2a515208c87c51fa75b7",
+    "size": 2294
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_ARMO.json": {
+    "sha256": "166256888c1e4633e04cf1e432b9585c5094b54a484e95be33c273fc6c36bc43",
+    "size": 54200
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_BOOK.json": {
+    "sha256": "d1732595b496309b3a22124ed21dcb0d4500bf518f8d47dcbff74a79afeb3068",
+    "size": 932738
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_CELL.json": {
+    "sha256": "ffe6df6a5cb6e2c0153c6b5bb94ad5366b12ea9dfe890c823133b161bf51711a",
+    "size": 2778
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_CELLMAP.json": {
+    "sha256": "b5c1e4893a325b7effd12d7b4266215ec58a1c35b92b05a509619b87924d95d6",
+    "size": 13890
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_CLAS.json": {
+    "sha256": "7e965129c96f5651e079dd17821e15f2765c0272265bffc7a736802a739c7701",
+    "size": 1456
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_CLOT.json": {
+    "sha256": "5952208b0cb0bb56207792e6466fd44c0549a991bf1c691065e34c1c557fcace",
+    "size": 6263
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_CONT.json": {
+    "sha256": "7509a1455ddd6ec053953f8043066b657b789584ade4883ca7e8f7cde8ac5738",
+    "size": 28166
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_CREA.json": {
+    "sha256": "44eaa6f5f2df3f265444fd247eef7ce0e11565d9a500fe9806f0001010f5c6c0",
+    "size": 23680
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_DIAL.json": {
+    "sha256": "f744613711942631b190e270a90d3c578fcee19a1ea005d92ab6d7badc935cae",
+    "size": 36700
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_DOOR.json": {
+    "sha256": "08c9d9d3a86481b1d83119390ad7cdcb59dcd441fed0c829a7d9aad92ab1f01b",
+    "size": 611
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_ENCH.json": {
+    "sha256": "f375e6b8ce9ed5ee34b81500d9caea0dc27c6f32b590aa9b8822f9d2622f1f65",
+    "size": 928
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_FACT.json": {
+    "sha256": "40666b7fd43083afbc698e429e89cd64c4c55a74d9d10d8e3f9a92e901d75d84",
+    "size": 2976
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_INGR.json": {
+    "sha256": "08101f61da39bb3f960fc9f9a72e2b399a670da96307db3625d0264b4cae72ef",
+    "size": 3143
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_KEY.json": {
+    "sha256": "b2785051311da023646621f8d6d519ce5703a654affd4e53dffe4d8f45550b80",
+    "size": 4727
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_MISC.json": {
+    "sha256": "a0ad6b61f690aa474639ccf84a2b458d62806b9803454447eca053724cd8d569",
+    "size": 9789
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_NPC_.json": {
+    "sha256": "d4b0859ef95a21d5bca2c6a49dd5aa96e344cd4af5da12502e506acd81488edf",
+    "size": 63791
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_QUST.json": {
+    "sha256": "1ec0b180d58ec5a8a5bd257b540f53cd52b27a7660c86b04b5f4f0b7668fd9ee",
+    "size": 209882
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_SCPT.json": {
+    "sha256": "9eb8269a209efe486965efebb0e01196f4a62af573f29374e2797f8eb05b111d",
+    "size": 96718
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_SGST.json": {
+    "sha256": "6217ca0d614c19167f94bd5841616bc1bb1836ccf9773b8177611629cd0ac4d1",
+    "size": 1396
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_SLGM.json": {
+    "sha256": "128a38d448ef717e9b601a0f13b1c760df9aa53fa1e444ff22c369367237467c",
+    "size": 238
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_SPELL.json": {
+    "sha256": "f6cf77bcfd1ea7c5818cdda605c76a2993a05a1783acdec37c91565116783e4d",
+    "size": 47866
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/MagicLoader/Oscuro's_Oblivion_Overhaul_WEAP.json": {
+    "sha256": "5821dd942a2a7aecf33d3d2691a60f4572394d61ad744478b052cc75a3864711",
+    "size": 57402
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/OOO_DeluxeEdition.esp": {
+    "sha256": "1d8d2a2f6588ad4efb1350afe8295d9f03aeb4fbbb12b368a2aa4803ccad0686",
+    "size": 82323
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/OOO_NoSeducers.esp": {
+    "sha256": "cef51dbb76dcde73f73f6feac5fdb32ecd0fd76c4029faea08ced2f17e8be8c4",
+    "size": 14829
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/OOO_OOMC_Compatibility_Patch.esp": {
+    "sha256": "1773af74c47572b020240871c1510743ca9d812e5194b20a3f00efad2f081a7a",
+    "size": 26732
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/OOO_UORP.esp": {
+    "sha256": "71c28015d9e678f500504cc72388e004df41194ca7a34d158665aec4001fed1f",
+    "size": 50341
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/OOO_UnlimitedRingsReduxPatch.esp": {
+    "sha256": "a115cf9f51f147f7b1d967c6107ed148f15e0ace704045931722da8786de777c",
+    "size": 38472
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini": {
+    "sha256": "99d2ef2adbabe2b55a8c8c08a07ede7910e205ca5c6b911956794c2fa6f899a6",
+    "size": 576462
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/Oscuro's_Oblivion_Overhaul.esp": {
+    "sha256": "14ee776d99be4e66ea9e721557b764813725335ff93dd47a5bdcc81531f774aa",
+    "size": 16994202
+  },
+  "OblivionRemastered/Content/Dev/ObvData/Data/SyncMap/Oscuro's_Oblivion_Overhaul.ini": {
+    "sha256": "99d2ef2adbabe2b55a8c8c08a07ede7910e205ca5c6b911956794c2fa6f899a6",
+    "size": 576462
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncestralItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncestralItems.ucas": {
+    "sha256": "0d0303bc0f1f3ad54042aab568cb3a0797fca7a3ec1bb7b9890f03612d7384a7",
+    "size": 6336
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncestralItems.utoc": {
+    "sha256": "f01803bd0fb0f3d0be96cc39923a9009b529bf424f08a97a2aec529e434f2439",
+    "size": 1038
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncestralMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncestralMaterials.ucas": {
+    "sha256": "f703d5abb72215607245998af2e11d402f1b0289fff50bc36a0a86d5c31c4f21",
+    "size": 43537323
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncestralMaterials.utoc": {
+    "sha256": "ab5f94f694a4d834df86bb732aa993bdd5e758163abd676b788042b1590da591",
+    "size": 15458
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncientMithrilItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncientMithrilItems.ucas": {
+    "sha256": "096cf4c39595356b7a3fb9f5bba282501a277bc8cc95820795a8bd459ab841bd",
+    "size": 6851
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncientMithrilItems.utoc": {
+    "sha256": "dc2fe6873aed2a29b6311525208ed683a7ee041ec0b2e1e8dc11993a0c170032",
+    "size": 1445
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncientMithrilMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncientMithrilMaterials.ucas": {
+    "sha256": "6e4dd6bfac001a9821ca56c0e0f3c42ee5b5a47f89a8813d1f548a550278e95d",
+    "size": 114142825
+  },
+  "OblivionRemastered/Content/Paks/~mods/AncientMithrilMaterials.utoc": {
+    "sha256": "383ad03701b436e17f2bff0fc93faac0df21db7de1c617e088374d16c93d6504",
+    "size": 31273
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticBearCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticBearCreature.ucas": {
+    "sha256": "84831bae39657afdb60daf1886adc19f87097b613dba1abaaf61a9191b16055f",
+    "size": 23450565
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticBearCreature.utoc": {
+    "sha256": "447fd52d1f73cb943618683c0cc4d15cb33970c89fc7132fdeb7254b494dab38",
+    "size": 5621
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp1Exterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp1Exterior_P.ucas": {
+    "sha256": "91ac4c2d674b04fd9eb754f1817aed3dc935f01a293a7617e5466d048a15bc62",
+    "size": 2794821
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp1Exterior_P.utoc": {
+    "sha256": "ddd92f2ab6f6252696a5ed10ce2d18b1e5e5c5c8a47ce8075abffe9892d02a9c",
+    "size": 1051
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp1Landscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp1Landscape_P.ucas": {
+    "sha256": "4b4e916173f0d2e83f83bdc3239e3d636d8a7825ff0bad8746cec4384a3bb610",
+    "size": 20003191
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp1Landscape_P.utoc": {
+    "sha256": "76e95a67108778e1eaa0a54baec9a5b843e168de601eb4f64a75b85586f81138",
+    "size": 4310
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp3Exterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp3Exterior_P.ucas": {
+    "sha256": "261b1a8d3ce0990481ac26d4ad5ea3d31e6bf0e3ed8402c9cc5fdda113f804ac",
+    "size": 23624414
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp3Exterior_P.utoc": {
+    "sha256": "d166b9a223f4f8cdf960e4c8c2928746105321ff90499d9aad910866c51a15c7",
+    "size": 4867
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp3Landscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp3Landscape_P.ucas": {
+    "sha256": "bcec08dd8146ef052e3d2bf6c7892808c3b6f6e54a16c864774e172af537545f",
+    "size": 20757154
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticCamp3Landscape_P.utoc": {
+    "sha256": "84b7c0d3835ba8563cb113ecdf522223a3978778386ab8bf1e5b0d7f791d33fc",
+    "size": 4442
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticFurItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticFurItems.ucas": {
+    "sha256": "d838ddaf36008f15734a4ef66564ae760db7af888a21c7105e3346b2aa2fbac0",
+    "size": 5769
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticFurItems.utoc": {
+    "sha256": "eb830206c5040544b70fc853e12cffbf728745fc7fdc8686325e1a87bfa5669e",
+    "size": 932
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticFurMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticFurMaterials.ucas": {
+    "sha256": "f32642a8d0755a0b75cbc23b596a34750c7a7c44a2ff1cb5df852fe19800b9de",
+    "size": 47733007
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticFurMaterials.utoc": {
+    "sha256": "72dd5e6ee2a82a5c8e91edbff7443d5799aacce39adca39fb1c49ae0b4c5f3e3",
+    "size": 16184
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticWolvesLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticWolvesLandscape_P.ucas": {
+    "sha256": "19bb80f65f88bafda96ba1d298209b571abb7ad287b6863db23ef5d1f23f8496",
+    "size": 19985379
+  },
+  "OblivionRemastered/Content/Paks/~mods/ArcticWolvesLandscape_P.utoc": {
+    "sha256": "d3c2012510f27e5dc6ce5c49781085ad4d5cc6e49546215c60fc3ee058f3b9fd",
+    "size": 4310
+  },
+  "OblivionRemastered/Content/Paks/~mods/AureusItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AureusItems.ucas": {
+    "sha256": "39b7748e211ee5e652685f816e887ac5de871c3a511f8d238492418af6b566ec",
+    "size": 6749
+  },
+  "OblivionRemastered/Content/Paks/~mods/AureusItems.utoc": {
+    "sha256": "ce08424c8ae51b6566b470785e758a3f95ca4e39430e2e3e4e662d504cc1ee15",
+    "size": 1020
+  },
+  "OblivionRemastered/Content/Paks/~mods/AureusMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AureusMaterials.ucas": {
+    "sha256": "f8fb7ae94c7e0f1b3aa40b1649f745884b59ab8192b17be55ee02d68a737898c",
+    "size": 32676188
+  },
+  "OblivionRemastered/Content/Paks/~mods/AureusMaterials.utoc": {
+    "sha256": "70d2b289cf7937a12ffaab87b13fcd31e2f70651e540be1cfe4571ec2c951dfb",
+    "size": 14553
+  },
+  "OblivionRemastered/Content/Paks/~mods/AyleidItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AyleidItems.ucas": {
+    "sha256": "c0f3dc16fda7142e8e62ea7f53304b519648817e41d353c38859eb17b2d817de",
+    "size": 8109
+  },
+  "OblivionRemastered/Content/Paks/~mods/AyleidItems.utoc": {
+    "sha256": "08fee5ad60586701df313bc84fff7f12a47e1612c47f8726372ced54b9600c49",
+    "size": 1373
+  },
+  "OblivionRemastered/Content/Paks/~mods/AyleidMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/AyleidMaterials.ucas": {
+    "sha256": "36df0274284816a594959b8d1266cd843e6b615002244425118bc277b2d941b1",
+    "size": 189328484
+  },
+  "OblivionRemastered/Content/Paks/~mods/AyleidMaterials.utoc": {
+    "sha256": "a5f4be425afc855131228ca5a200593842411a1857cbf04e6d2f0c472bd53d11",
+    "size": 46091
+  },
+  "OblivionRemastered/Content/Paks/~mods/BladesEliteItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BladesEliteItems.ucas": {
+    "sha256": "2caef08031e7d4803eb1534c10b6b13a397dabc93456318fb8281cb73512e867",
+    "size": 6169
+  },
+  "OblivionRemastered/Content/Paks/~mods/BladesEliteItems.utoc": {
+    "sha256": "efd0f2aeb7a6b8f1b5fb8bd421694573f6c3d19d3735003d24247a90f667cef8",
+    "size": 942
+  },
+  "OblivionRemastered/Content/Paks/~mods/BladesEliteMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BladesEliteMaterials.ucas": {
+    "sha256": "a9125da8b07b49deac0adf045f46f2a5a1259dba7a2e1c5a444d95cbf02e861a",
+    "size": 41232522
+  },
+  "OblivionRemastered/Content/Paks/~mods/BladesEliteMaterials.utoc": {
+    "sha256": "17d7a7aa82185a0495a335a6acd19fae89314873003c0b92c8fbeb12e1487881",
+    "size": 14548
+  },
+  "OblivionRemastered/Content/Paks/~mods/BloodLeatherItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BloodLeatherItems.ucas": {
+    "sha256": "f3f5ebf8e1cc35d16dc44477233320ecb2edbfa01059fd2fa1b52e376d167fe6",
+    "size": 5850
+  },
+  "OblivionRemastered/Content/Paks/~mods/BloodLeatherItems.utoc": {
+    "sha256": "cff0fe17a5e4c79901743a6d414c9a21817f92b7075fc069148fca6f35d4cc8b",
+    "size": 947
+  },
+  "OblivionRemastered/Content/Paks/~mods/BloodLeatherMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BloodLeatherMaterials.ucas": {
+    "sha256": "7d7715957d5d72419802b7cc11d8b2fd233f9a3757487c5830764b8225eb1bbd",
+    "size": 25555554
+  },
+  "OblivionRemastered/Content/Paks/~mods/BloodLeatherMaterials.utoc": {
+    "sha256": "ec9486034f4167756403d5688cdad08c1f1dd96335bf4ceee14ee2eaa54d59f8",
+    "size": 12314
+  },
+  "OblivionRemastered/Content/Paks/~mods/BlueGlassItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BlueGlassItems.ucas": {
+    "sha256": "fa72e971736c921ec8c1c30b14767fcc07d8d5bdc8f60c6d71844162878fd1af",
+    "size": 7286
+  },
+  "OblivionRemastered/Content/Paks/~mods/BlueGlassItems.utoc": {
+    "sha256": "63aa9e3035484aca786e1e8ebb5bd4a80de80f53bcfff0af3db686784dd83090",
+    "size": 1038
+  },
+  "OblivionRemastered/Content/Paks/~mods/BlueGlassMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BlueGlassMaterials.ucas": {
+    "sha256": "553bdaea8227a02003399426ecb55c38c236f1f61bdc059cbde083f1162826fe",
+    "size": 43745084
+  },
+  "OblivionRemastered/Content/Paks/~mods/BlueGlassMaterials.utoc": {
+    "sha256": "0da9270bef9bc612810a47d4d65f630ae30823753c5982adfb8b7753fc2fd301",
+    "size": 17215
+  },
+  "OblivionRemastered/Content/Paks/~mods/BogOgreCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/BogOgreCreature.ucas": {
+    "sha256": "cbbc77cddd4e9713fe1684e642192448842d4eb816648d9bc6bb75555677d0a1",
+    "size": 20710112
+  },
+  "OblivionRemastered/Content/Paks/~mods/BogOgreCreature.utoc": {
+    "sha256": "45bbc3ffa7bf1d2d326d3a600c353dd5bde393ce4438f51e07e3adba3ae7e54d",
+    "size": 6185
+  },
+  "OblivionRemastered/Content/Paks/~mods/DaedricPrinceItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DaedricPrinceItems.ucas": {
+    "sha256": "092446f26b4194af929d1e49b6fbfc70a1007424079c7460c51a423c547bb4a8",
+    "size": 7550
+  },
+  "OblivionRemastered/Content/Paks/~mods/DaedricPrinceItems.utoc": {
+    "sha256": "3a9c3677a20e9e1082003acb435bdfe1d57ca6792ab3f0716623a13a69b7da82",
+    "size": 1062
+  },
+  "OblivionRemastered/Content/Paks/~mods/DaedricPrinceMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DaedricPrinceMaterials.ucas": {
+    "sha256": "0a9ab2f53c54fd130a4ada21d2c955cfb785cdca41a05ecff8fcf8e3b10185a1",
+    "size": 35124596
+  },
+  "OblivionRemastered/Content/Paks/~mods/DaedricPrinceMaterials.utoc": {
+    "sha256": "310e2379715f6e6f14d70645b1889d458cbf4d8118732f7a9f8a47ac93f4458a",
+    "size": 14777
+  },
+  "OblivionRemastered/Content/Paks/~mods/DarkMalachiteItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DarkMalachiteItems.ucas": {
+    "sha256": "0f683c6cd3865979b717d9addbb7dad7122448c30fbb3df330b9403553fc9468",
+    "size": 5270
+  },
+  "OblivionRemastered/Content/Paks/~mods/DarkMalachiteItems.utoc": {
+    "sha256": "ca7e49112b38f51538044772f8f344871dbcb78eea52c35d7e9f498fb2e3ff1d",
+    "size": 842
+  },
+  "OblivionRemastered/Content/Paks/~mods/DarkMalachiteMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DarkMalachiteMaterials.ucas": {
+    "sha256": "3664ec4d5630c43b05616338faca54f2c76ee0c376ca81dc4046cb12bea880a4",
+    "size": 40274127
+  },
+  "OblivionRemastered/Content/Paks/~mods/DarkMalachiteMaterials.utoc": {
+    "sha256": "94d71542383a898143e45eb54d269332b3a52bcdc8852e744b53a11b3630788d",
+    "size": 14336
+  },
+  "OblivionRemastered/Content/Paks/~mods/DraconisItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DraconisItems.ucas": {
+    "sha256": "3113dc1927bfd14de441e410d3941620c1fe369653668be9c5086cda53ca6875",
+    "size": 2184
+  },
+  "OblivionRemastered/Content/Paks/~mods/DraconisItems.utoc": {
+    "sha256": "bf8ca0b47e2d168aa76e61d553725d2cd672e9d49d8ce672540e5637806c4ac2",
+    "size": 609
+  },
+  "OblivionRemastered/Content/Paks/~mods/DraconisMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DraconisMaterials.ucas": {
+    "sha256": "51019e52ec032ab140919a5920df01bdd53a570a1946fcb0e84145cf55a1b864",
+    "size": 46499638
+  },
+  "OblivionRemastered/Content/Paks/~mods/DraconisMaterials.utoc": {
+    "sha256": "70a3fca99ee9dbbc26808a615c14aa028ab9e8c6418147407165e0140e66b9b1",
+    "size": 12050
+  },
+  "OblivionRemastered/Content/Paks/~mods/DragonborneItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DragonborneItems.ucas": {
+    "sha256": "5016b78c0c9d6d202fc36de00ca84e2fdcf2dbf70b7373d71354d288c6516c06",
+    "size": 5834
+  },
+  "OblivionRemastered/Content/Paks/~mods/DragonborneItems.utoc": {
+    "sha256": "80ba9605f884266085678735ced648fdadc5074598ecda9bf88763701824306c",
+    "size": 942
+  },
+  "OblivionRemastered/Content/Paks/~mods/DragonborneMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DragonborneMaterials.ucas": {
+    "sha256": "98e0fc631a974b35a246237e2d0c85f4d60fa2fbd9c2d7f4a6f21e688632dbde",
+    "size": 52722911
+  },
+  "OblivionRemastered/Content/Paks/~mods/DragonborneMaterials.utoc": {
+    "sha256": "42bfc3e907b1648ef3225365a6a63d2825ce949d11b4d1751f9c3fdbc37905fe",
+    "size": 16434
+  },
+  "OblivionRemastered/Content/Paks/~mods/DrakefiredItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DrakefiredItems.ucas": {
+    "sha256": "8f9a51be38fab1da8cc4d59c1239a7b45098e3d9eb7eae69075c84ba14c0d371",
+    "size": 7349
+  },
+  "OblivionRemastered/Content/Paks/~mods/DrakefiredItems.utoc": {
+    "sha256": "35ef9fa77386db8c4bac45966b5620cca0328c5493f94a374a6562aa44deccf0",
+    "size": 1044
+  },
+  "OblivionRemastered/Content/Paks/~mods/DrakefiredMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DrakefiredMaterials.ucas": {
+    "sha256": "d202b6ce0e5a21780d537c6b64ef091f8fea46a905314f9e8d87d5396f2f2531",
+    "size": 43745397
+  },
+  "OblivionRemastered/Content/Paks/~mods/DrakefiredMaterials.utoc": {
+    "sha256": "1d6de1935c91935e38e0581abce06e264be746ae551dde804b49764b9bccf687",
+    "size": 17286
+  },
+  "OblivionRemastered/Content/Paks/~mods/DreadItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DreadItems.ucas": {
+    "sha256": "519afdd58b64ab3f1147fcdedbcfcb879b054f7786123f805415ae0208932701",
+    "size": 6078
+  },
+  "OblivionRemastered/Content/Paks/~mods/DreadItems.utoc": {
+    "sha256": "c829324a05ab0101bb31e2d6d639dcf98b316d1d7b85780d38a7f66834a68f1b",
+    "size": 912
+  },
+  "OblivionRemastered/Content/Paks/~mods/DreadMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DreadMaterials.ucas": {
+    "sha256": "21b50a62bc583fd8c3050a39a3856d20fcda57f02c85362c0cd9e65975a291f7",
+    "size": 30122799
+  },
+  "OblivionRemastered/Content/Paks/~mods/DreadMaterials.utoc": {
+    "sha256": "7ff9a5679e57944a639865cbbbb264e46492fef8764b779af36f571493267a12",
+    "size": 12607
+  },
+  "OblivionRemastered/Content/Paks/~mods/DremoraEliteItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DremoraEliteItems.ucas": {
+    "sha256": "08d2f28cd28c59969e21a4f4f2565ec44eaad82a28e1aefff4975d31baaa4b04",
+    "size": 7469
+  },
+  "OblivionRemastered/Content/Paks/~mods/DremoraEliteItems.utoc": {
+    "sha256": "460adc96ad67541c4a2cc2576023b9e244991e7fc6bd8be9221fd6732b1cc4a6",
+    "size": 1056
+  },
+  "OblivionRemastered/Content/Paks/~mods/DremoraEliteMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DremoraEliteMaterials.ucas": {
+    "sha256": "e27a85c4374b72687b06953d8cfc4b281d52949884f07514a2569c0a05a42235",
+    "size": 34982989
+  },
+  "OblivionRemastered/Content/Paks/~mods/DremoraEliteMaterials.utoc": {
+    "sha256": "c5861e3def35f7b84b5aecc7614323ee045e05c0edaa170ce04d2ce81c472a27",
+    "size": 14569
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableIronItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableIronItems.ucas": {
+    "sha256": "375f26336b27384c75436d84c060635a51520415b9b54c4d9d669f24929963e5",
+    "size": 7167
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableIronItems.utoc": {
+    "sha256": "45794f3a29e790a446e3aeb6af6f4dbdae90b7afc6c671f347a04d4461eb1cd7",
+    "size": 1050
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableIronMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableIronMaterials.ucas": {
+    "sha256": "1bb2d799ad9ba6875ba3819ec11f737d474e430ffef3dd727db14f77cc30291c",
+    "size": 28564121
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableIronMaterials.utoc": {
+    "sha256": "14bf4f85fa744db266252ade90350bd8dca142fff515e58a6d841f18bcda6f82",
+    "size": 13549
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableSteelItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableSteelItems.ucas": {
+    "sha256": "67701baaf7003d302d7554b1a2a1d3cea8aee1b95a20771991d9c6a7319ef99b",
+    "size": 7247
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableSteelItems.utoc": {
+    "sha256": "0ad0f9d431a9f6c8546cdfc5ca4ef59fb88ea92275b601a7ca2a04532ce4ba92",
+    "size": 1056
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableSteelMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableSteelMaterials.ucas": {
+    "sha256": "e910b5dff1fbf4ab8955f532770425a19fe024351a0d36ca6d94102a4fc45284",
+    "size": 44145476
+  },
+  "OblivionRemastered/Content/Paks/~mods/DurableSteelMaterials.utoc": {
+    "sha256": "5c3f526fd7475c81a0484b750c6fbc9c1c7609c33a4bdb652c454d95e2b4bedb",
+    "size": 15830
+  },
+  "OblivionRemastered/Content/Paks/~mods/EboronItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/EboronItems.ucas": {
+    "sha256": "0a1efa0fec073d640bf088d952b6f7413965b925061acd62b91aba161c454918",
+    "size": 6749
+  },
+  "OblivionRemastered/Content/Paks/~mods/EboronItems.utoc": {
+    "sha256": "0eb2e0cf318360480e73f842f5c9615862bbaa0693387d81173ba2cf90e4e69f",
+    "size": 1020
+  },
+  "OblivionRemastered/Content/Paks/~mods/EboronMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/EboronMaterials.ucas": {
+    "sha256": "867f9dff249d6c77071d53f0cba58f080ac6c6e249e757dd8c6df26ef421874d",
+    "size": 27082717
+  },
+  "OblivionRemastered/Content/Paks/~mods/EboronMaterials.utoc": {
+    "sha256": "0ce0f3bdf7be1577c68e0a119ba792396aac669087e1c9d1cf2d6ca2add5b383",
+    "size": 13310
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenEldarItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenEldarItems.ucas": {
+    "sha256": "de10360729ce7f6a44d7be34da5e8e938c92d6269c5ad0f9269e03d4c7db2d03",
+    "size": 7307
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenEldarItems.utoc": {
+    "sha256": "baa64c3b9fa5048b8f6d0e701c7bc66078f624ed70d1f9083a224a651c7f6201",
+    "size": 1044
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenEldarMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenEldarMaterials.ucas": {
+    "sha256": "1bb532c3cb75b1309829a5292f553ed36134ef1376dd4ab3df1e89b52de80258",
+    "size": 66414398
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenEldarMaterials.utoc": {
+    "sha256": "3bf0bc52ec1f7c525652fdb3068d41769793ea404aedb84549e8cd76163a2fa8",
+    "size": 21000
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenNightItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenNightItems.ucas": {
+    "sha256": "b67660a6340f96e0aa7ffff448836aed4a92491b95586fa0e1217af46035ba34",
+    "size": 7307
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenNightItems.utoc": {
+    "sha256": "6b1b3fc39593c4af6a412f36a7bec8f6365fa263778c56facb550a111a7675d4",
+    "size": 1044
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenNightMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenNightMaterials.ucas": {
+    "sha256": "275afbb6844e92c4abe4dd2b99dcfd2b916b46625a1acba4ada8cfe24260b767",
+    "size": 66414398
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenNightMaterials.utoc": {
+    "sha256": "29283549f6c39369ddc787ee7de218ef27175cb6a0e8f9cffc0cbb2dc02ced51",
+    "size": 21000
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenSkyItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenSkyItems.ucas": {
+    "sha256": "9b084cb06dad4bb939e58cc9d3d96a99fd121a201002e8e391964d2b5b1b9aa0",
+    "size": 7181
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenSkyItems.utoc": {
+    "sha256": "02a35ad27ca38577a2741bcb716a2c9b77ddae93dc80fb8e23bf64a8db178a4b",
+    "size": 1032
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenSkyMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenSkyMaterials.ucas": {
+    "sha256": "4e2802f0d7eef24178ce63eeb53e273b62d9048e08943b025c52531629b0089e",
+    "size": 66413984
+  },
+  "OblivionRemastered/Content/Paks/~mods/ElvenSkyMaterials.utoc": {
+    "sha256": "17634c8a8f19546f8654b5d9b3d2ea6aa1e036ccb8d858f064de737281b0d48e",
+    "size": 20862
+  },
+  "OblivionRemastered/Content/Paks/~mods/FrostTitanCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/FrostTitanCreature.ucas": {
+    "sha256": "fad730292866fcda794b72716a4c7d51aa44ae3d9b2828b79d28e096a227736f",
+    "size": 12604090
+  },
+  "OblivionRemastered/Content/Paks/~mods/FrostTitanCreature.utoc": {
+    "sha256": "d9ee4bccb32e6d82c58f3eb6dca85f42bed24cb5aba0c839b652f74e6b3a3611",
+    "size": 3958
+  },
+  "OblivionRemastered/Content/Paks/~mods/GargoyleCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GargoyleCreature.ucas": {
+    "sha256": "544f1b5aaa06b916c9fd9aa004464d5bf35d5177d5c81f7013fa3c7858dd4b73",
+    "size": 41314457
+  },
+  "OblivionRemastered/Content/Paks/~mods/GargoyleCreature.utoc": {
+    "sha256": "039eda77f0ed125d5b114d4f979aea07fc574417d8acc14bb2dcd12b4b1a8309",
+    "size": 10607
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoblinTribalShieldsItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoblinTribalShieldsItems.ucas": {
+    "sha256": "1aa49d13f82ad999cce3831e7aa8517dd0b74a6f6b40c5c171c5e7c633f816b8",
+    "size": 7519
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoblinTribalShieldsItems.utoc": {
+    "sha256": "0895bdb137693fcb7fcad347c4cc9814ada213fa70f530036f113971491dec59",
+    "size": 1197
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoblinTribalShieldsMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoblinTribalShieldsMaterials.ucas": {
+    "sha256": "acf24b888fb4c6bbce34c2866e79e2275e5d38a72663949b84765197a93e2aaf",
+    "size": 114577282
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoblinTribalShieldsMaterials.utoc": {
+    "sha256": "44dac9b418601ca25a1530f45d2699d2ee2b12b7e7816acdd87c6606c21d273e",
+    "size": 28134
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoldenBronzeItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoldenBronzeItems.ucas": {
+    "sha256": "51575f7f2613309be1823f81dabc2edab7cc0577968131cccb2f2e2a0f782ca9",
+    "size": 7079
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoldenBronzeItems.utoc": {
+    "sha256": "342d5e29f972553ca0f221c47c0e9d9648a0543658edfd3cfd13eaf5eb918842",
+    "size": 1056
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoldenBronzeMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoldenBronzeMaterials.ucas": {
+    "sha256": "bfb984945cd7c62a30473399abdd5cf8a244a0d759cc2bbef000a323f092dfe6",
+    "size": 32677424
+  },
+  "OblivionRemastered/Content/Paks/~mods/GoldenBronzeMaterials.utoc": {
+    "sha256": "7d39645918d1139b3a8c6160ba31a6bad38a8cd1bd3eb8d147a1ec068735b32c",
+    "size": 14967
+  },
+  "OblivionRemastered/Content/Paks/~mods/GolemCreatures.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GolemCreatures.ucas": {
+    "sha256": "6b25e9c624ddc1482d21f2c3027be8ec40da69cf39b6e7b94ecf27adf22f3d8c",
+    "size": 186203544
+  },
+  "OblivionRemastered/Content/Paks/~mods/GolemCreatures.utoc": {
+    "sha256": "47bf42636a35cd90d0fe7fdb3063da9e5c85c65d3cfa7e72673d7448c026b9d0",
+    "size": 44352
+  },
+  "OblivionRemastered/Content/Paks/~mods/GraveGroundExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GraveGroundExterior_P.ucas": {
+    "sha256": "1b2e69ae591f55a4d189960cb2cde0dfb7e011bde9be9b0c41a6e965e0e10604",
+    "size": 7652612
+  },
+  "OblivionRemastered/Content/Paks/~mods/GraveGroundExterior_P.utoc": {
+    "sha256": "dd92fd026273b4260e2cb822191a6e067b22bd47fb729860d0802215d40b7b74",
+    "size": 1939
+  },
+  "OblivionRemastered/Content/Paks/~mods/GrayFoxItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GrayFoxItems.ucas": {
+    "sha256": "43723bb7f99398bb154d43cb1ce001db4bdb25b4070fe3d487da66fa4eff8c3c",
+    "size": 5739
+  },
+  "OblivionRemastered/Content/Paks/~mods/GrayFoxItems.utoc": {
+    "sha256": "49c94c925a3c5374a91e17d599581ab9cc87cbb8a9bc3769ed85d616282b16d1",
+    "size": 922
+  },
+  "OblivionRemastered/Content/Paks/~mods/GrayFoxMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/GrayFoxMaterials.ucas": {
+    "sha256": "989c03211a992bcf1ac835819becff0e11c4fd26a6fc639ce9e6f7fd1b9fa225",
+    "size": 25877800
+  },
+  "OblivionRemastered/Content/Paks/~mods/GrayFoxMaterials.utoc": {
+    "sha256": "bbd36d5a078133fd22cad45278c32f19294fa1787b87bddf7de0eba35f26b4ee",
+    "size": 12219
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryActivators.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryActivators.ucas": {
+    "sha256": "23383d23aa94be1a790d6b9e1dfdc0dbb450173c20d7734aa03a9e66ca327142",
+    "size": 36855
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryActivators.utoc": {
+    "sha256": "daf262ebb948d30b7201bd1d47c267495b777be88d54a3b5f5cf4467f2cf295d",
+    "size": 2323
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryItems.ucas": {
+    "sha256": "11d108eabfed06e649258170779fe415be618333795496077918d5897c613b76",
+    "size": 6024
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryItems.utoc": {
+    "sha256": "1a620511bd3626753c5c5dadb8eb974213f6d245b6ab18110e79f5b498541e33",
+    "size": 1050
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryLongswordItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryLongswordItems.ucas": {
+    "sha256": "d611ebb96b5447ff9c0ee4a66efaf543326b828ffa4346d06869a444504599b8",
+    "size": 924
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryLongswordItems.utoc": {
+    "sha256": "a2fdae240262afe435ae91df07169663f8ed2a24f60970141cf115b87abdc0b5",
+    "size": 515
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryLongswordMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryLongswordMaterials.ucas": {
+    "sha256": "ef176c7112d27f991efaf8e36ac721b697dea6d5a23f973fb74aed65914283bc",
+    "size": 17784003
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryLongswordMaterials.utoc": {
+    "sha256": "9ef38991b737540fbab7295ff329f2888003fc402acf2e69fb688125af8a7379",
+    "size": 5429
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryMaterials.ucas": {
+    "sha256": "b5707d6f5cdd0c942af084f516e2a7ea0ba4e30bc733f5b83e2d892fb10a590a",
+    "size": 34436568
+  },
+  "OblivionRemastered/Content/Paks/~mods/HeavensFuryMaterials.utoc": {
+    "sha256": "707e5b7d33dd13e0160e5e4e88b2f93677abde034e47f6d9e9be9c4f9e6e48f0",
+    "size": 13323
+  },
+  "OblivionRemastered/Content/Paks/~mods/HellHoundCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HellHoundCreature.ucas": {
+    "sha256": "ffca507e2673b37f34b0626d963f72b9b5f45e75f0e2dd5066d12c78276b899b",
+    "size": 4194817
+  },
+  "OblivionRemastered/Content/Paks/~mods/HellHoundCreature.utoc": {
+    "sha256": "307ecec658ee4a02bd7193b74878bcd7c5128c9d0258e4586eb2544081e2f531",
+    "size": 1923
+  },
+  "OblivionRemastered/Content/Paks/~mods/HiddenCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/HiddenCampExterior_P.ucas": {
+    "sha256": "78ea90118557d42774f176e8f7bc4ef8d8ed4de8db6586bff1aa9430ff2d337f",
+    "size": 180816
+  },
+  "OblivionRemastered/Content/Paks/~mods/HiddenCampExterior_P.utoc": {
+    "sha256": "87d32683a96d97585ad9717eecc2081c4e4d78e5c6614133c8faff0c4810b9f4",
+    "size": 571
+  },
+  "OblivionRemastered/Content/Paks/~mods/ImagoStormItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ImagoStormItems.ucas": {
+    "sha256": "108c12acbfa37c58ada999b6993f9668f0cda9565433b75e45b447ea923b9f8d",
+    "size": 6333
+  },
+  "OblivionRemastered/Content/Paks/~mods/ImagoStormItems.utoc": {
+    "sha256": "518b391da4de5c5170251150e1712b1341131127ef28d6bdd1c0d5d9a7688ae8",
+    "size": 937
+  },
+  "OblivionRemastered/Content/Paks/~mods/ImagoStormMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ImagoStormMaterials.ucas": {
+    "sha256": "a6e39db2243372aa3ac97fe67c2fbd26fdc79f593e085e6bc8dd77d02ee0da4a",
+    "size": 30123704
+  },
+  "OblivionRemastered/Content/Paks/~mods/ImagoStormMaterials.utoc": {
+    "sha256": "6eefcb1b7122b757d20f347506dbfa02e2f1529989db41bddfce035cc3994c30",
+    "size": 12877
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Arondar_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Arondar_Map.ucas": {
+    "sha256": "981a1b8cd13823be0a310779ae5b87efdc0c0f5a4cf0c15792f91ccf5e9ac961",
+    "size": 23579696
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Arondar_Map.utoc": {
+    "sha256": "9816fa6b31f908fb1b8f1aecba15a66cbadb40067c78ebaabc4de6c8aa47667e",
+    "size": 6493
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Baras_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Baras_Map.ucas": {
+    "sha256": "e956c2220017a3c3d938e23c9b3f4898670eabead6a51083826bfed53c9b77bf",
+    "size": 10731104
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Baras_Map.utoc": {
+    "sha256": "df77e70d8765655609a0c2ac6bd83397af642c06d9b5727b4d0452f3e9772f98",
+    "size": 3509
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_BloodClotCave_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_BloodClotCave_Map.ucas": {
+    "sha256": "d68956de53004bc5aa08a756bac3227eab09ae3bfdbff9a83af73c6dcff65e38",
+    "size": 9475005
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_BloodClotCave_Map.utoc": {
+    "sha256": "82d05ba8c2df4fa10ee2a7bf8e73ad787ca480ef3d448e512c5accde663e0241",
+    "size": 4323
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_BrokenToothCaveXX_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_BrokenToothCaveXX_Map.ucas": {
+    "sha256": "b28a897f277d1e178f70b3f41c1b745fd901c17a14113283ac2f48e7b3029a5c",
+    "size": 7331108
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_BrokenToothCaveXX_Map.utoc": {
+    "sha256": "61fd98f27c26d100eb2d5dc6bc3f55614b5501af562d15923d142cd1bcc037a8",
+    "size": 3055
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Cehan_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Cehan_Map.ucas": {
+    "sha256": "22b897fc8e83e0c55cf0e1ffa54bbb5e3f4d917900da41e676b082ad31096d05",
+    "size": 8448573
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Cehan_Map.utoc": {
+    "sha256": "79dd955a2c2f799e9129c512bf1f757535b883fbd31ec78ce1cab1044814bbb7",
+    "size": 3089
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_DeepCoverCav_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_DeepCoverCav_Map.ucas": {
+    "sha256": "adf92e46704ce9bbec76a9f57ea73f97ebf383f16f456eed92898738fd29604c",
+    "size": 13666514
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_DeepCoverCav_Map.utoc": {
+    "sha256": "445584d2c061fe36357455d44245dc78f91b786858622861c17c7fac2f397d97",
+    "size": 4347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Dostares_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Dostares_Map.ucas": {
+    "sha256": "0b8d040e0787cb8f62719e1136677c5007bfeb6614d775b2ed273cf8af267c53",
+    "size": 7466833
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Dostares_Map.utoc": {
+    "sha256": "9d46d8f78c11a3d4ca9b510f8cf15ddad9ae16cf23f03c24afe728e037931fd4",
+    "size": 2946
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_DrownedHopesCa_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_DrownedHopesCa_Map.ucas": {
+    "sha256": "2c4342bdab4a580e0e798eb01f09db0b0672a9a95752c97ef2d4bc412fb94554",
+    "size": 8207397
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_DrownedHopesCa_Map.utoc": {
+    "sha256": "906fd138d3d7fc3bfb792b35728940eb95b79e19e14542d4d4fead29df7801d0",
+    "size": 3357
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_GloomWayCaveXX_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_GloomWayCaveXX_Map.ucas": {
+    "sha256": "517087a86192cde06a9e0360ccb47e11516cf472a3dd99f0221d5f3802c54587",
+    "size": 9389106
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_GloomWayCaveXX_Map.utoc": {
+    "sha256": "99bd05c5082de0113c4e0b5d589567fb9935bc9d1e49a148e8de0ccdd7557157",
+    "size": 3581
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_GraveGroundCaveXX_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_GraveGroundCaveXX_Map.ucas": {
+    "sha256": "5372c78d22f9baab94b9b88976641fa2216ad61647cb965fc25e29a97ee2145f",
+    "size": 4784931
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_GraveGroundCaveXX_Map.utoc": {
+    "sha256": "62e1557d89c1b28c460ac55c5231e4431fa58937e30ee907de37566a221e7da6",
+    "size": 1933
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_LipsTarn03_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_LipsTarn03_Map.ucas": {
+    "sha256": "418fd50831aa3ef01fd3e3d5addb84a1fcd4de07f171f4ca2342a1c378acb36c",
+    "size": 4030365
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_LipsTarn03_Map.utoc": {
+    "sha256": "546bb7c5c42303590ccbc4a15f392a904f02659af87b1cae98dc417b7919c9e9",
+    "size": 1748
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_NarindXXX_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_NarindXXX_Map.ucas": {
+    "sha256": "eb6ac87faf6a2c5536146dfe8c47e11cc9f5d09402f930600cea36a2e4501b59",
+    "size": 10087582
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_NarindXXX_Map.utoc": {
+    "sha256": "c4e15e20e789d169c92bb1650ed2646369b11223c0026b30b032a7a9ee4012a0",
+    "size": 3477
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOOR1waterCave_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOOR1waterCave_Map.ucas": {
+    "sha256": "0a6a72090d857d38485f62a8b1b343957afd1cde374de80b1fc6530c7c2d72b6",
+    "size": 5516417
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOOR1waterCave_Map.utoc": {
+    "sha256": "64770d38478e69a80d67c95998952225aea6e86fb3fd244c45fab427560b40b4",
+    "size": 2141
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOOR2waterCave02_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOOR2waterCave02_Map.ucas": {
+    "sha256": "609f546acc5cbf866018d00eeea8796d9dd4ab6b3ee34ffa65b03f24dff8fc15",
+    "size": 1686684
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOOR2waterCave02_Map.utoc": {
+    "sha256": "8d65c7af4f981bdce6deb3f4de5e83ca53cb261e17fd487e3b8876540c85755b",
+    "size": 1459
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOORCastleInterior_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOORCastleInterior_Map.ucas": {
+    "sha256": "e8130b41a4b350e7f1bfa75b998251c228410d6059a1e2200442b794a4189026",
+    "size": 27414
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OOORCastleInterior_Map.utoc": {
+    "sha256": "bd4cb758516c755eb571aad8db0286a9a227979f9edf54a9095c1f4afe92d963",
+    "size": 1047
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OscuroWaterCellCHMGWell0_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OscuroWaterCellCHMGWell0_Map.ucas": {
+    "sha256": "07c6d2ff2f5682d6e41c48fe4a3d30893fb28f12f4d1ae4668519a59c9aced3c",
+    "size": 606772
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_OscuroWaterCellCHMGWell0_Map.utoc": {
+    "sha256": "5d08ebce2ffef8c30ee62c23e254d3994c09f7485c17fc6734a139820cfb3607",
+    "size": 1331
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_RedGillCave_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_RedGillCave_Map.ucas": {
+    "sha256": "870c47970b38624a58f5a4f404c5eea5eba2a1f2babe99ffab4ded10b10a6dfd",
+    "size": 4070926
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_RedGillCave_Map.utoc": {
+    "sha256": "d53753ce93f2de1290f6c23e147af16e49729d8300a96abca6bb5f134568c2db",
+    "size": 1853
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_RosulasXX_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_RosulasXX_Map.ucas": {
+    "sha256": "b1120b4efc8bf8bab114a170458330b36512b032428c06c97836300f8d7d4b4d",
+    "size": 10697043
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_RosulasXX_Map.utoc": {
+    "sha256": "18f2ffff85fc6061463ed80987f6d1512218189b1c380bb4c4108985db8ce266",
+    "size": 3561
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_ThunderingSte_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_ThunderingSte_Map.ucas": {
+    "sha256": "58bb50b1b6d6996390fad03dfc57ec22c38853ccf6b2bf0cd1223700764fd605",
+    "size": 9397317
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_ThunderingSte_Map.utoc": {
+    "sha256": "07a95fd7e7a2ed2d87e917b39cfbd0c6355ef888a67f6887bb1eaff70be02594",
+    "size": 3992
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_VarastalXX_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_VarastalXX_Map.ucas": {
+    "sha256": "d81e1161bb5ed50ab34fb8ca4125722e7e0c5a8c8f1faa89ed24638176f8839a",
+    "size": 4028525
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_VarastalXX_Map.utoc": {
+    "sha256": "7c9d6fcffe05dd9cd26d275f6e72218737e212b74b0589b1fcadaf67b502fedd",
+    "size": 1748
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Yele_Map.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Yele_Map.ucas": {
+    "sha256": "d59f2d2a2e31e4e6a21335332a1dde7fa9d49be23da1add76569175f20f97061",
+    "size": 13743643
+  },
+  "OblivionRemastered/Content/Paks/~mods/L_Yele_Map.utoc": {
+    "sha256": "fea5309eeb0df1fb5bc7f1cc58a59257726a17c7984a685b82f6b57133d5d7a8",
+    "size": 4612
+  },
+  "OblivionRemastered/Content/Paks/~mods/LeopardCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LeopardCreature.ucas": {
+    "sha256": "d0b2eba9f0c22fa0268f0bf2b0c013b64d71b2d6ec39b77ba0b5606b29c711a7",
+    "size": 16131009
+  },
+  "OblivionRemastered/Content/Paks/~mods/LeopardCreature.utoc": {
+    "sha256": "376d89e8780dbc42ad9f79544481d634e764f57110f47dfeb9c7838fd5e821c5",
+    "size": 4529
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawn0Items.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawn0Items.ucas": {
+    "sha256": "b32f4a4b73c1f916b064fd2593f1f07238b78ec3ff40b0cc75539c9ffb7f17cd",
+    "size": 1054
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawn0Items.utoc": {
+    "sha256": "4d4fe73d67ccfc881d08b9433dea909f781a5a21c3103493b41df52a3d40bb36",
+    "size": 508
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawn0Materials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawn0Materials.ucas": {
+    "sha256": "a2d46d0c981c32bd1d01459f1af4b74838b5d5f3463bcc53bb3d61532043eabd",
+    "size": 40349792
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawn0Materials.utoc": {
+    "sha256": "e3a8b26f396f97a68a1508314dff22e4bcd3da2ab79a3192ee6859614c83ec0a",
+    "size": 9432
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnAItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnAItems.ucas": {
+    "sha256": "943427ff147ad5cb657583746284a9238e2d874e160571e1a077dc5f48822918",
+    "size": 1054
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnAItems.utoc": {
+    "sha256": "4a0c802afbb96b374b09c4f55d5f3672875d4fe2cb497d05904d829ba303550b",
+    "size": 508
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnAMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnAMaterials.ucas": {
+    "sha256": "88646c47476c9f08d336591b8b3cd8a5de318bdc70982bc2ff4e8d856b53b9e5",
+    "size": 40349792
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnAMaterials.utoc": {
+    "sha256": "1b6cc2fa211803c214e09f9903d21a8ee9131018c8617e9a21e33d47bf64f8fc",
+    "size": 9432
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnBItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnBItems.ucas": {
+    "sha256": "01def74429f681e3bac68f1fa1827285f07f31af641bff4aacb54b28feeba8e5",
+    "size": 1054
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnBItems.utoc": {
+    "sha256": "f12c77a1d99277b0a6c67ba6a5ba6a069e456efd6e8cb9d10b797753dc326eee",
+    "size": 508
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnBMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnBMaterials.ucas": {
+    "sha256": "a9e47b6897f96d1b0efd78f5104c68b946917aa617337d39d684922e9921336c",
+    "size": 40349792
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnBMaterials.utoc": {
+    "sha256": "6214fd4d1210d5dff71151d8f2e4b6e2f506f10d7a5e10912b9ec4b9373e3750",
+    "size": 9432
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnItems.ucas": {
+    "sha256": "aacb049ce158003388f9831fe1deff76f9dc2e45d92cd63d80ddf3a7b92d8e3c",
+    "size": 1046
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnItems.utoc": {
+    "sha256": "202402a021f14080d27bbe5e793a27b74d45284e68e4a22936be5c1733d68c86",
+    "size": 507
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnMaterials.ucas": {
+    "sha256": "bead077fc8df7a3f75949e54668dbd891507a2ca15212697334ba23cfc2e72b4",
+    "size": 40349759
+  },
+  "OblivionRemastered/Content/Paks/~mods/LightOfDawnMaterials.utoc": {
+    "sha256": "13f04ea3b4860947a904afa825368c4192f970b159d6a31fe4e85c7631f70602",
+    "size": 9420
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarlekCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarlekCampExterior_P.ucas": {
+    "sha256": "a1e28787848f60e5ea6a534295e04625251df4a281569d4a725ef020978a33ca",
+    "size": 609882
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarlekCampExterior_P.utoc": {
+    "sha256": "75ef0768d20e71453650b9b8b7cb543719ef11d1e865a62c9dca48798ba59e5b",
+    "size": 655
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarlekLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarlekLandscape_P.ucas": {
+    "sha256": "b181d71ee4b912fa0817863b5c7a64c2a0956c5dafa0788427be0a995fca2eda",
+    "size": 21645543
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarlekLandscape_P.utoc": {
+    "sha256": "a002d1b7c9b9b57cec037567208d6ae1f74a61c75d2745bd45584030753c3fc0",
+    "size": 4610
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarshPunkCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarshPunkCampExterior_P.ucas": {
+    "sha256": "89c971fc5d2cd8c96b2874586a3a3e165672953530fe1ec7cd0e9336a51e5675",
+    "size": 36333656
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarshPunkCampExterior_P.utoc": {
+    "sha256": "5221fe54e95b4ddf4373aeb279e29d8f101b9836e48f302db010e19ec3a294e9",
+    "size": 7365
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarshPunkLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarshPunkLandscape_P.ucas": {
+    "sha256": "b7e4f57f77bcc638efc2344755b3a2b08c37dab6577ce0e150ed683f9cd7cc42",
+    "size": 23580353
+  },
+  "OblivionRemastered/Content/Paks/~mods/MarshPunkLandscape_P.utoc": {
+    "sha256": "959f82bf92e62679bc42a5c88d83553e2bce5ac2bd4a7770fd6c98ef773dfb8f",
+    "size": 4970
+  },
+  "OblivionRemastered/Content/Paks/~mods/MelusGraveExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/MelusGraveExterior_P.ucas": {
+    "sha256": "a15e14cd73a4227fa00311beaa12f084a1ac9d7d4cceda00e388f1b4ae2b9abe",
+    "size": 31442878
+  },
+  "OblivionRemastered/Content/Paks/~mods/MelusGraveExterior_P.utoc": {
+    "sha256": "de14e46b87ce75f185008e9c544302376783d737947746ad244450289b068e76",
+    "size": 6465
+  },
+  "OblivionRemastered/Content/Paks/~mods/NarindExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/NarindExterior_P.ucas": {
+    "sha256": "24414042c4df3d7cf4dbd126b40fca3768637659d21c52f0f64a2e69fad6fde7",
+    "size": 156036
+  },
+  "OblivionRemastered/Content/Paks/~mods/NarindExterior_P.utoc": {
+    "sha256": "66d4c933991fa276db7973ccf7e0330339d35b762572c4af8e2eb20cd59713d0",
+    "size": 571
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonCampExterior_P.ucas": {
+    "sha256": "3f4896749e2f6eb645a766edc3c802a29e6c6418fce047ea79f25da9cc06119c",
+    "size": 47832428
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonCampExterior_P.utoc": {
+    "sha256": "b8b04819cf25baf0d2660c62a2274766db15028ecd6137c183aba699477b58aa",
+    "size": 9295
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonCampNorthExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonCampNorthExterior_P.ucas": {
+    "sha256": "3f7456e197f6dda868458e2e43acaefb20d90c17adada1ebac4fd686ecb0fe4f",
+    "size": 34210076
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonCampNorthExterior_P.utoc": {
+    "sha256": "a701b246a49b495ec91a3b49a31bea7d6d10f81c746494628ceaa94a5c691f22",
+    "size": 6799
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonLandscape_P.ucas": {
+    "sha256": "9d34308671a8d50e2905a63bb8be2ec2a1983609ad6f25220672199e54a20443",
+    "size": 43404896
+  },
+  "OblivionRemastered/Content/Paks/~mods/NayonLandscape_P.utoc": {
+    "sha256": "9e659ef34b979938c6edc6f68af3e7df7d679bdc092229b265ec7d93d79f6523",
+    "size": 8811
+  },
+  "OblivionRemastered/Content/Paks/~mods/NobleItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/NobleItems.ucas": {
+    "sha256": "b16ab65e3745b08013c0f5baa299257fa568899c3e223d1dbcd4e8433332f61c",
+    "size": 6124
+  },
+  "OblivionRemastered/Content/Paks/~mods/NobleItems.utoc": {
+    "sha256": "46f619e42bd07a67adb6c537d630ef33350c629d954661f365cd26ec8d6f30cf",
+    "size": 1014
+  },
+  "OblivionRemastered/Content/Paks/~mods/NobleMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/NobleMaterials.ucas": {
+    "sha256": "828ba331b4c06221db3cb9d52500efb84d050c5f978abe231141ea5bf3c5ed21",
+    "size": 43536635
+  },
+  "OblivionRemastered/Content/Paks/~mods/NobleMaterials.utoc": {
+    "sha256": "5eefd0eb46f13f5708ba271a8f08cfe362006518be725f6ca37a3c1ac3e0b729",
+    "size": 15234
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOExteriorNavmesh_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOExteriorNavmesh_P.ucas": {
+    "sha256": "a7ab07a98d812c813f5db0f719db59b8ca56a5ce390a1f966e5bceaee7e3180d",
+    "size": 77948303
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOExteriorNavmesh_P.utoc": {
+    "sha256": "0fd63e20e8e78d9f2cd98735d1b899f78d9ccf95bec89dd2070e89dcbbaa3f96",
+    "size": 18043
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOWallNotices.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOWallNotices.ucas": {
+    "sha256": "ac34a83f5f0f72a7a85538818a0f94bd90f382285be8d1b75e1f8133fa2529aa",
+    "size": 2188836
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOWallNotices.utoc": {
+    "sha256": "6a3c02cdf8c5dcb77ea226d4de46b0691dea014c06451ce90df62f8e3290c59a",
+    "size": 1819
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOWispColours.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOWispColours.ucas": {
+    "sha256": "51d6cf55f4e0ba5bd4f22bfc537855ca1a03c6a604cf87e749655d55a1f210e9",
+    "size": 11587968
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOOWispColours.utoc": {
+    "sha256": "36e8935e2078de998ed05f57b10cdd0a08eae7f856f3033c6974042c0e4ef5ba",
+    "size": 13278
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOO_CampAssets.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOO_CampAssets.ucas": {
+    "sha256": "a6ffd873100cb0f11884fc03f86cc216fb920be8936023eaad7ace6725657200",
+    "size": 28370732
+  },
+  "OblivionRemastered/Content/Paks/~mods/OOO_CampAssets.utoc": {
+    "sha256": "9070a39d6597829f6afb15d5b84df81188596687d1a5a176a453bc6573b15552",
+    "size": 6141
+  },
+  "OblivionRemastered/Content/Paks/~mods/ObsidianItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ObsidianItems.ucas": {
+    "sha256": "86c6698ae3f8b708686e8191e10b4ea1a36b7589f4b6649d81f30498b35a6b1c",
+    "size": 14838
+  },
+  "OblivionRemastered/Content/Paks/~mods/ObsidianItems.utoc": {
+    "sha256": "c02c7fc99cc7324464d39df8392190efc0fcb3beb48e8297a3d287b60b45f9fc",
+    "size": 2051
+  },
+  "OblivionRemastered/Content/Paks/~mods/ObsidianMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ObsidianMaterials.ucas": {
+    "sha256": "44a703a98aa2b5f5389b88af9b8885ad4b3974eca466ff5a4f9f5d0bcaeab9a3",
+    "size": 123718397
+  },
+  "OblivionRemastered/Content/Paks/~mods/ObsidianMaterials.utoc": {
+    "sha256": "2b8e9919e91a63fee4a4188027ab9d7806986bd2c6227cd03144b2d11f0987c1",
+    "size": 41861
+  },
+  "OblivionRemastered/Content/Paks/~mods/PasswallHumanCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/PasswallHumanCreature.ucas": {
+    "sha256": "9b05100203666a629c4a5b086cd505d0f4b0c0883734e5c8f2ee78e58514487e",
+    "size": 22151422
+  },
+  "OblivionRemastered/Content/Paks/~mods/PasswallHumanCreature.utoc": {
+    "sha256": "6dda51c45a30301e574c73f553ffe243109fc8f112a6746138a50c5c254af768",
+    "size": 9219
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeducerCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeducerCreature.ucas": {
+    "sha256": "3c8be114b63b2f7b713729e21b0d3f6d53c839eb281bb98c5d8aeb9a841f8471",
+    "size": 182216507
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeducerCreature.utoc": {
+    "sha256": "cddbba09335774b8805b09a69ea9f73a24cbc99ec083e419c525ff9897e8b192",
+    "size": 44097
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeranCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeranCampExterior_P.ucas": {
+    "sha256": "1c20daa51263d63d278f758399f8ded971201f7ef1a26037c3b30384266def6e",
+    "size": 25354674
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeranCampExterior_P.utoc": {
+    "sha256": "b388fd0ffb82ea3a8d205306a56f2c4af91ae3ff5ecafa745a5310fc282e8631",
+    "size": 5179
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeranLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeranLandscape_P.ucas": {
+    "sha256": "7579826e92ff26b80b0dd83e1177d3b366384244a015e18cd5d3a7d52f3c098c",
+    "size": 23722474
+  },
+  "OblivionRemastered/Content/Paks/~mods/SeranLandscape_P.utoc": {
+    "sha256": "e1698c6f47be9c373f110f82a9a5fa6e03e7aa9015cc42727be3bf201ec6b8cb",
+    "size": 4994
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowMailItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowMailItems.ucas": {
+    "sha256": "7870a0d6090193e83f286393d3b638a918a6ff10d1509ba7a8fd37284bf6a070",
+    "size": 6969
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowMailItems.utoc": {
+    "sha256": "7f22d8c6e8661ec7e87cce74bf1cc22e58f3fdcb8bc80f3a067bc35aa77bf9db",
+    "size": 1044
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowMailMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowMailMaterials.ucas": {
+    "sha256": "46c09366f040e94a869115dc74b634b4c438415469f478531d75e494d11363be",
+    "size": 32677012
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowMailMaterials.utoc": {
+    "sha256": "ab12a74d9ec940b1132cfeb8f9a540780f76ebe3f6ad4d20ba4034f628523bee",
+    "size": 14829
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowscaleItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowscaleItems.ucas": {
+    "sha256": "182613db41e4106d400fdfaa27bef3736bf9668c990e78db1c2cf62c5ac25ca6",
+    "size": 12637
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowscaleItems.utoc": {
+    "sha256": "81e6908b694b21bf5a31442c4e7b1e1f781e3cfbbcc3b0715b35f1fd8a14e792",
+    "size": 2096
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowscaleMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowscaleMaterials.ucas": {
+    "sha256": "dafb208ecbd952ec18921363aa70e1e56afcf5bba44efab0574f7fffa49d3cfe",
+    "size": 270505167
+  },
+  "OblivionRemastered/Content/Paks/~mods/ShadowscaleMaterials.utoc": {
+    "sha256": "0be923f299ef27cec494e7fc840be01f0a8110df58b2b996e29244d1a58c766e",
+    "size": 71620
+  },
+  "OblivionRemastered/Content/Paks/~mods/SmokeHoleCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SmokeHoleCampExterior_P.ucas": {
+    "sha256": "f6b5c057727961adec567f0aade23117478b2a55e31c9c3567708722b1f19df5",
+    "size": 27857810
+  },
+  "OblivionRemastered/Content/Paks/~mods/SmokeHoleCampExterior_P.utoc": {
+    "sha256": "a3c737476e936f0da837102708c41452c8403a1265b835f9e868e0a0d42af5e0",
+    "size": 5635
+  },
+  "OblivionRemastered/Content/Paks/~mods/SmokeHoleLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SmokeHoleLandscape_P.ucas": {
+    "sha256": "d2baebf48ca04b429f5a93b92bc90ed1145a28877fe2c028824fca407560dab1",
+    "size": 23567027
+  },
+  "OblivionRemastered/Content/Paks/~mods/SmokeHoleLandscape_P.utoc": {
+    "sha256": "dd9a9b2d203f659295e2e0999aeee3c40eae57a797ca23e4a159f38297ade4a6",
+    "size": 4958
+  },
+  "OblivionRemastered/Content/Paks/~mods/SnowLeopardCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SnowLeopardCreature.ucas": {
+    "sha256": "9f1b337fa5fd304844abe82a4e974a49b5d3972438ed58b65f08023a8bcd059c",
+    "size": 16131165
+  },
+  "OblivionRemastered/Content/Paks/~mods/SnowLeopardCreature.utoc": {
+    "sha256": "ec6565dcd197c674060357b77b950297fa45aada27225bf32ccf6629ad9c9206",
+    "size": 4569
+  },
+  "OblivionRemastered/Content/Paks/~mods/SnowMountainLionCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/SnowMountainLionCreature.ucas": {
+    "sha256": "27e4eb1dc536a4cb184b92ed205459585c9db8195a5faa1ad4deeefb4b98de99",
+    "size": 16131126
+  },
+  "OblivionRemastered/Content/Paks/~mods/SnowMountainLionCreature.utoc": {
+    "sha256": "5cad1ce3847baf34fc25a8b5c67303aabfc6efa0110de4730ecc026f86d01613",
+    "size": 4559
+  },
+  "OblivionRemastered/Content/Paks/~mods/StridRiverCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/StridRiverCampExterior_P.ucas": {
+    "sha256": "5c9082d415a4c33ab580875f2c333f2c2fd38131fbe9648adbb62c076c0f3162",
+    "size": 14040457
+  },
+  "OblivionRemastered/Content/Paks/~mods/StridRiverCampExterior_P.utoc": {
+    "sha256": "69b810cfb3ce9f4867f1c018ad8b4ff9e4a48787de2686ad86fe89bb0c7ebc54",
+    "size": 3115
+  },
+  "OblivionRemastered/Content/Paks/~mods/StridRiverLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/StridRiverLandscape_P.ucas": {
+    "sha256": "8f751daf1df62a11722d5cc1bbc4d6dd0a383019a7093a25daee003616abf864",
+    "size": 22541283
+  },
+  "OblivionRemastered/Content/Paks/~mods/StridRiverLandscape_P.utoc": {
+    "sha256": "8bc9f7c205831a4c88b9252f3854dd81c8cd97e66daceef4f49e73a132c3ba16",
+    "size": 4778
+  },
+  "OblivionRemastered/Content/Paks/~mods/TheBearItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/TheBearItems.ucas": {
+    "sha256": "996fe6d1c8c6588aa30cb074983a6107ebe6f3197fe15c7bfee66135603a12ca",
+    "size": 6953
+  },
+  "OblivionRemastered/Content/Paks/~mods/TheBearItems.utoc": {
+    "sha256": "f24e1ccf1f78bc405fe5fb4c5ce28f5d483bd04afcb966f4838f9b9ac12203b4",
+    "size": 1026
+  },
+  "OblivionRemastered/Content/Paks/~mods/TheBearMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/TheBearMaterials.ucas": {
+    "sha256": "4bd97956b5473568a11c0b187d579a64e83bde9728881fbd763767d6ef698b80",
+    "size": 44144531
+  },
+  "OblivionRemastered/Content/Paks/~mods/TheBearMaterials.utoc": {
+    "sha256": "b8112aba44cb9d4d12628be2a06890f28868a6b49243df48febfb2804fcba00f",
+    "size": 15535
+  },
+  "OblivionRemastered/Content/Paks/~mods/TundraWolfCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/TundraWolfCreature.ucas": {
+    "sha256": "565b95dc500547d7351666b9bcf6a1bd5f2698359bc0546cdca900aeaaec8428",
+    "size": 12997297
+  },
+  "OblivionRemastered/Content/Paks/~mods/TundraWolfCreature.utoc": {
+    "sha256": "e990cd13d21a579f38f58911843a86bb38d1b85fe418d353e49caa084bc4470b",
+    "size": 3905
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedAncestralItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedAncestralItems.ucas": {
+    "sha256": "2e32b78a88f036e177690f1a3890184b312846d8d5c27959210dceaa9ee7f1c4",
+    "size": 4489
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedAncestralItems.utoc": {
+    "sha256": "0eb7d25ba29b700be4921b8f0a224e294ccb156ac97134f623bf09fff7415d73",
+    "size": 866
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedAncestralMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedAncestralMaterials.ucas": {
+    "sha256": "6fd5acefdb8ae919865305ff272e1626efe1def78b2d1b1006755d9994174abb",
+    "size": 32791605
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedAncestralMaterials.utoc": {
+    "sha256": "23dd2fe2352122a8c246637014a55703a675f206eebf088c70d3407587f25e29",
+    "size": 11134
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedSteelItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedSteelItems.ucas": {
+    "sha256": "39e5a38bd59b4382c93b3e2721c8a6cb35da7663a161774e2cc890983ef7bd2d",
+    "size": 1294
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedSteelItems.utoc": {
+    "sha256": "d4766f50bedc22c0686cdb4e0d85ec50236dff9fe7bc40e9394f658912b3c149",
+    "size": 511
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedSteelMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedSteelMaterials.ucas": {
+    "sha256": "804c4c5f4097455baedfdad38012aa8c4c25b2c11f3acbd3446265cb5b666c5c",
+    "size": 22970119
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedSteelMaterials.utoc": {
+    "sha256": "739e95fc4d1ca60267d8c6a09a3dce094a71a6848988f4a0e9b365da4def7e7c",
+    "size": 6190
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedWornSteelItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedWornSteelItems.ucas": {
+    "sha256": "08fb17e31fc89690fd1e66b2b431e5c974c3dc0da37a0a5d57f8ecbf4e7d4a46",
+    "size": 1334
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedWornSteelItems.utoc": {
+    "sha256": "da956dfc9fbf3ea38cb7dcb40eda31bcee61750b5b717d01b919bc62bdb016e0",
+    "size": 515
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedWornSteelMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedWornSteelMaterials.ucas": {
+    "sha256": "637b30d9e1100a33397d736795f61f432cd98bc6fd2bd249d8bcdbc84b8e99aa",
+    "size": 28563813
+  },
+  "OblivionRemastered/Content/Paks/~mods/UnfinishedWornSteelMaterials.utoc": {
+    "sha256": "d02796f3abf721bc00a47421185e06e9523fe0a89be27fa8cd410c09d7de7f13",
+    "size": 7507
+  },
+  "OblivionRemastered/Content/Paks/~mods/ValenItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ValenItems.ucas": {
+    "sha256": "dae0e9732d64f640dcbf8361caf9cf11acc3ca020014c3e818404a07c8d39e79",
+    "size": 6998
+  },
+  "OblivionRemastered/Content/Paks/~mods/ValenItems.utoc": {
+    "sha256": "f07cd7f5e121c4cad98672ca5d6d006fa5a8ca2bc7a75ea16c3ba6030537cd59",
+    "size": 1014
+  },
+  "OblivionRemastered/Content/Paks/~mods/ValenMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/ValenMaterials.ucas": {
+    "sha256": "594a883fba06bca3954a80a716196887bcda5892abd954a014405d953e9a61bc",
+    "size": 66413363
+  },
+  "OblivionRemastered/Content/Paks/~mods/ValenMaterials.utoc": {
+    "sha256": "9c2e5d6dd6cb6ac9237827226ec97a7d8ff672afa719c6ca4345e21a153ab1a3",
+    "size": 20655
+  },
+  "OblivionRemastered/Content/Paks/~mods/VykaCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/VykaCampExterior_P.ucas": {
+    "sha256": "94c7c9ffe3ecd988287df9f37cdd19c7898bed8b9f4ecf102033191d7a973d74",
+    "size": 6165826
+  },
+  "OblivionRemastered/Content/Paks/~mods/VykaCampExterior_P.utoc": {
+    "sha256": "8921314a57148d5ce906a5e3a5f34199f1f2fe236fb483be6373d2585f5727de",
+    "size": 1675
+  },
+  "OblivionRemastered/Content/Paks/~mods/WargCreature.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WargCreature.ucas": {
+    "sha256": "8b62fe65272d345d87305cb50de8cbeaeb22df8d1fbaaa6241de92dea6a1099b",
+    "size": 12997105
+  },
+  "OblivionRemastered/Content/Paks/~mods/WargCreature.utoc": {
+    "sha256": "bca119350f59b98f5ecd1f3a2dcd843cd05d153cf01ff6d5a54b39cf31f18240",
+    "size": 3845
+  },
+  "OblivionRemastered/Content/Paks/~mods/WestKvatchCampExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WestKvatchCampExterior_P.ucas": {
+    "sha256": "00d2b3ada6d16614f8c2fa75b483be5c3a8fd6b6c3cd8848f94aba3a7d0e071d",
+    "size": 22355172
+  },
+  "OblivionRemastered/Content/Paks/~mods/WestKvatchCampExterior_P.utoc": {
+    "sha256": "c91947406f14f53f5a06a66ff39a6c6afe5cc58ec091db93e28506f8a1734c3e",
+    "size": 4639
+  },
+  "OblivionRemastered/Content/Paks/~mods/WestKvatchLandscape_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WestKvatchLandscape_P.ucas": {
+    "sha256": "c60e2b330f5454897715fa1e6f2f53cd7c028f6214fea98e6d3599c36666c5c1",
+    "size": 21543048
+  },
+  "OblivionRemastered/Content/Paks/~mods/WestKvatchLandscape_P.utoc": {
+    "sha256": "578512c0094156ac01a84826d0fe460de9b7c53f14c2eecd724eef96e8837055",
+    "size": 4598
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornAncestralItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornAncestralItems.ucas": {
+    "sha256": "33210c8c8b7559465f3985e744faa77db34beb610303b9f7fcb8bd8495c696b6",
+    "size": 4344
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornAncestralItems.utoc": {
+    "sha256": "380e7b94ca561589e03259ddf00ed6dd597cb840eff103ed5c31af08a5466197",
+    "size": 842
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornAncestralMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornAncestralMaterials.ucas": {
+    "sha256": "e4bc960422fe4f710b5e7f6b62f6d83f00685dee9806699bec15210648c94b92",
+    "size": 32790915
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornAncestralMaterials.utoc": {
+    "sha256": "7214d34c1b998cbaf68bd33ebe2ee6ccae6c3f2f0d0da039ca17b15b7302b6d8",
+    "size": 10930
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornDwemerItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornDwemerItems.ucas": {
+    "sha256": "79269a5f2dc1ec9755ca4f9a9df18d911c1af2765c5b24a9decf3bd058bdb9b7",
+    "size": 7161
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornDwemerItems.utoc": {
+    "sha256": "b5e19ee8139a76c8fa14002c57175858996f4f804217819fb579e427eabe6dc5",
+    "size": 1044
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornDwemerMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornDwemerMaterials.ucas": {
+    "sha256": "c397d34654424a677cd2becf8821708f1141d3ef491052d5ee65a802f33457aa",
+    "size": 41005893
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornDwemerMaterials.utoc": {
+    "sha256": "10d47c4d2b1eb334d52ea549d911c0da39c5eb8314df062f389133d609e082f1",
+    "size": 16251
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornFurItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornFurItems.ucas": {
+    "sha256": "16b3f205fc50da716560f799ae3a5b9081668791aa4013833d3dcce2c9dc34af",
+    "size": 6647
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornFurItems.utoc": {
+    "sha256": "1960e208f9b4c9e00982b1c2d1985b77e618dda8ad268f81aa51441148eaeb67",
+    "size": 1026
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornFurMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornFurMaterials.ucas": {
+    "sha256": "47a05a30bd6b4a73a95e77476cb9d44ac97c67bd34095c93760433d6a476e2c7",
+    "size": 49992315
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornFurMaterials.utoc": {
+    "sha256": "2ef4c47644839ef64d1bf34474239a3ffd23da19bf3fd4dd2c2e846c437eff85",
+    "size": 17370
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornIronItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornIronItems.ucas": {
+    "sha256": "d98c8192f7e9201cfc503a45eafd974af2dc60f7b81ef70b4d3147a2ee79e7de",
+    "size": 6990
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornIronItems.utoc": {
+    "sha256": "67857a89a15c5741b4568b17e421389cadb2651fe710ca6109a76469644483df",
+    "size": 1032
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornIronMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornIronMaterials.ucas": {
+    "sha256": "2bd9abf0425f4255bee659971cbe13430dd6ff9c830902398432f57fafdca78c",
+    "size": 56531090
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornIronMaterials.utoc": {
+    "sha256": "ed3319704b4d2121da84a92727501f77bf3086e1619e7a9ccd8f76ce775818dd",
+    "size": 19596
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornLeatherItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornLeatherItems.ucas": {
+    "sha256": "63e0561b41db2feff36f0e3c83518adfa0a093dd165a3a4dbfafcb5ca79e7645",
+    "size": 6847
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornLeatherItems.utoc": {
+    "sha256": "a0c7475dbfbd58afe8353770ce7b174f4e4a45702b0822cd727cc6db5836fe64",
+    "size": 1050
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornLeatherMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornLeatherMaterials.ucas": {
+    "sha256": "d76e87203c7bb7ee503ccb96455efa9e807ee0d2ffe951d8d0847f40c10a6844",
+    "size": 29217747
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornLeatherMaterials.utoc": {
+    "sha256": "f75d978085cab0ec667f4984ac386b98e150ea6313fe05b19479982caecb2ab9",
+    "size": 13626
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornSteelItems.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornSteelItems.ucas": {
+    "sha256": "57cbfdbb8105d9e5c0d89039b67c253df421bcf24e2216f431e010321a576596",
+    "size": 7070
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornSteelItems.utoc": {
+    "sha256": "9be5f73bcd4b28134f5a7d383faa38ab45040fbde91bd2f4331327c948d426a7",
+    "size": 1038
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornSteelMaterials.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornSteelMaterials.ucas": {
+    "sha256": "548e474377a20e6f88373e82ea14560f4c5021d3970132d7dcc224de42f4e5a0",
+    "size": 73511573
+  },
+  "OblivionRemastered/Content/Paks/~mods/WornSteelMaterials.utoc": {
+    "sha256": "4d7f37661ba40d738d5159ba34bf347b72f1d94e0d03c8f7c93d5c456befa8f5",
+    "size": 22375
+  },
+  "OblivionRemastered/Content/Paks/~mods/YeleriExterior_P.pak": {
+    "sha256": "75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd",
+    "size": 347
+  },
+  "OblivionRemastered/Content/Paks/~mods/YeleriExterior_P.ucas": {
+    "sha256": "7a66e45cdfb836b99d7a9f27a00739dcdadab4106c720a519fd1983983eb542e",
+    "size": 98830
+  },
+  "OblivionRemastered/Content/Paks/~mods/YeleriExterior_P.utoc": {
+    "sha256": "4c0f64d662ff03b9f9e453a6ba75d4cbaeab0cb7464adc7d58938754216c051b",
+    "size": 559
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/Begone/Config/OscurosOblivionOverhaul.json": {
+    "sha256": "90b2f60c79d8bd459af9190fe2155778ca9e69b3e6e385048beaf94af6def018",
+    "size": 547
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/Begone/Scripts/main.lua": {
+    "sha256": "329b0c798203fd5e27000959315388bbdd1401b4e596c22d56e69422f903578d",
+    "size": 101222
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/Begone/enabled.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/OOO_REFRFix/Scripts/main.lua": {
+    "sha256": "5d4360ca002a3fb0e5ce90e6db23861983b38662f07452bc68c585bd9280cc0a",
+    "size": 66588
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/OOO_REFRFix/Scripts/spawn_deltas.lua": {
+    "sha256": "783e94f4485a3b94c25f2d8ad54517f483e566643e25b4d5a17dc4700819b63b",
+    "size": 10365
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/OOO_REFRFix/Scripts/tests.lua": {
+    "sha256": "4fba25563e23512478d0e81c9e86e9f6dc7088c13aac44a82f0c5c9b5f846483",
+    "size": 10017
+  },
+  "OblivionRemastered/alpha92_test_optional/Binaries/Win64/ue4ss/Mods/OOO_REFRFix/enabled.txt": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "OblivionRemastered/alpha92_test_optional/READ-FIRST-logging-warning.txt": {
+    "sha256": "db560d7c45c8101d9bcfca3957dd5dae296f0af40ce6134f0af0c05d030c31d3",
+    "size": 3088
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/heavy/Mods/Begone/settings.json": {
+    "sha256": "a58481c9c708216748ed89794bae18a557e931c7cc27e9ffb609aaff95252d2b",
+    "size": 1345
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/heavy/Mods/OOO_REFRFix/settings.json": {
+    "sha256": "2df082123954e6f85044321701685d48902de8a411330ab385fbe79ed4630971",
+    "size": 64
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/heavy/Mods/RAX/equipwatch.json": {
+    "sha256": "1552d3a3578479acd63370ad594f1f6e4f4fa8f6e4cff2de9c3f26d55080cd5a",
+    "size": 211
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/heavy/Mods/RAX/spawnlog.json": {
+    "sha256": "9bf0f64cbcd2c1bf731d0220e16b0d038513fd0fe410dc69323e9484e7dd7758",
+    "size": 164
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/heavy/Mods/RAX/streamwatch.json": {
+    "sha256": "8a360e9a2e85723d386d95e95637dc89c9beccfdd57fb86be41cb847d3f31e41",
+    "size": 118
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/light/Mods/Begone/settings.json": {
+    "sha256": "36af24736027c5cb187c3735c22839e9d5e753332a7d446ec5235b6fb51102d9",
+    "size": 24
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/light/Mods/OOO_REFRFix/settings.json": {
+    "sha256": "3002cfff453b8d07f584e455272f2e7ff5317cc6cbf867119e817767458ce116",
+    "size": 22
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/light/Mods/RAX/spawnlog.json": {
+    "sha256": "b76a4c6e5ac76436013826e46dafa4d51d6d7af2b411d418db115da31c4395a8",
+    "size": 161
+  },
+  "OblivionRemastered/alpha92_test_optional/logging/light/Mods/RAX/streamwatch.json": {
+    "sha256": "8a360e9a2e85723d386d95e95637dc89c9beccfdd57fb86be41cb847d3f31e41",
+    "size": 118
+  }
+}

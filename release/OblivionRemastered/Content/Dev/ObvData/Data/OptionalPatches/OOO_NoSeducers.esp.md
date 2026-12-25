@@ -1,0 +1,5 @@
+# OOO_NoSeducers.esp
+
+| Release | SHA-256 | Size | Changed | Description | Download |
+|---------|---------|------|---------|-------------|----------|
+| beta1 | `cef51dbb76dc` | 14.5 KiB (14,829 B) | ★ | [release beta1](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta1) | [beta1.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/beta1/beta1.7z) |

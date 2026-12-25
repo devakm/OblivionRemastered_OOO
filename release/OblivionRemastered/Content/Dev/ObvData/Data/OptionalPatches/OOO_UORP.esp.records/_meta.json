@@ -1,7 +1,8 @@
 {
   "esp": "OOO_UORP.esp",
   "record_types": [
-    "NPC_"
+    "NPC_",
+    "WRLD"
   ],
   "tes4": {
     "masters": [

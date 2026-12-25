@@ -1,0 +1,70 @@
+{
+  "verbose": true,
+  "cast_hook": true,
+  "dump_nearby_actors": true,
+  "nearby_radius": 900,
+  "dump_actor_components": true,
+  "dump_camp_actors": true,
+  "camp_radius": 250,
+  "navtrace": true,
+  "navtrace_camp": {
+    "x": -239990,
+    "y": 51230
+  },
+  "navtrace_fire": {
+    "x": -240097,
+    "y": 51186,
+    "z": 5442
+  },
+  "navtrace_marker": {
+    "x": -239889,
+    "y": 51160,
+    "z": 5497
+  },
+  "navtrace_targets": [
+    {
+      "id": "0A008562",
+      "name": "Arondar entrance",
+      "x": -242579,
+      "y": 45448,
+      "z": 6349
+    },
+    {
+      "id": "0A008548",
+      "name": "Cehani entrance",
+      "x": -231718,
+      "y": 49292,
+      "z": 6320
+    },
+    {
+      "id": "0A00DA3D",
+      "name": "bandit camp",
+      "x": -214145,
+      "y": 47572,
+      "z": 10320
+    },
+    {
+      "id": "0A00DA3C",
+      "name": "Oblivion gate and ruin",
+      "x": -253511,
+      "y": 24571,
+      "z": 8346
+    },
+    {
+      "id": "0A001E1C",
+      "name": "Cehani door (Cehani01)",
+      "x": -231482,
+      "y": 49221,
+      "z": 6392
+    }
+  ],
+  "navtrace_census_radius": 2000,
+  "navtrace_census_every": 20,
+  "navtrace_grid_radius": 1500,
+  "navtrace_period_ms": 500,
+  "navtrace_cast_dumps": false,
+  "navtrace_live_queries": true,
+  "navtrace_acc_radius": false,
+  "navtrace_hits": true,
+  "navtrace_hits_len": 600
+}

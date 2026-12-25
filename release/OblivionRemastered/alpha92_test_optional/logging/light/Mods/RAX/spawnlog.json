@@ -1,8 +1,9 @@
 {
   "enabled": true,
-  "rng_trace": true,
   "interval_ms": 1000,
   "include_npcs": true,
-  "track_radius": 10000,
+  "rng_trace": false,
+  "track_radius": 0,
+  "watch_form": "",
   "output_dir": "spawnlogs"
 }

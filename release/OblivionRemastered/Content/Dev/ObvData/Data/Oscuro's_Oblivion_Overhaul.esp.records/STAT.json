@@ -4,5 +4,11 @@
     "formid": "Oscuro's_Oblivion_Overhaul.esp:007AFA",
     "full": null,
     "modl": "clutter\\Paintings\\MelusVena01.nif"
+  },
+  {
+    "edid": "OOOTentRoofJoined01",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA6",
+    "full": null,
+    "modl": "Architecture\\Tents\\TentRoof01.NIF"
   }
 ]

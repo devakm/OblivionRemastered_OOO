@@ -106967,16 +106967,6 @@
       {
         "count": 1,
         "level": 1,
-        "ref_formid": "Oblivion.esm:01C884"
-      },
-      {
-        "count": 1,
-        "level": 1,
-        "ref_formid": "Oblivion.esm:01C887"
-      },
-      {
-        "count": 1,
-        "level": 1,
         "ref_formid": "Oblivion.esm:0229AA"
       },
       {
@@ -107018,11 +107008,6 @@
         "count": 1,
         "level": 1,
         "ref_formid": "Oblivion.esm:02ECB0"
-      },
-      {
-        "count": 1,
-        "level": 1,
-        "ref_formid": "Oblivion.esm:0352BA"
       },
       {
         "count": 1,
@@ -229446,6 +229431,11 @@
         "count": 1,
         "level": 1,
         "ref_formid": "Oblivion.esm:033675"
+      },
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oblivion.esm:044E62"
       },
       {
         "count": 1,

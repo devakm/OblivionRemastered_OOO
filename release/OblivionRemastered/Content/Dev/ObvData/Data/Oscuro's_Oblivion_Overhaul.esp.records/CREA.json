@@ -2730,6 +2730,12 @@
     "modl": "OOOSE\\creatures\\Beetle\\skeleton.nif"
   },
   {
+    "edid": "DaedraSeducer",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00126A",
+    "full": "LOC_FN_DaedraSeducer",
+    "modl": "Creatures\\Spriggan\\Skeleton.nif"
+  },
+  {
     "edid": "CreatureImpMysticalBossRGCave",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:001648",
     "full": "LOC_FN_CreatureImpMysticalBossRGCave",
@@ -3182,25 +3188,25 @@
   {
     "edid": "OOOSEOrderedPasswallCitizenArgon1",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0039BA",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenArgon1",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenArgon2",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0039BB",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenArgon2",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenArgon3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0039BC",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenArgon3",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenArgon4",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0039BD",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenArgon4",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
@@ -4974,6 +4980,30 @@
     "modl": "Creatures\\Skeleton\\skeleton.NIF"
   },
   {
+    "edid": "CreatureHellHoundGreaterOOO",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9C",
+    "full": "LOC_FN_CreatureHellHoundOOO",
+    "modl": "Creatures\\Dog\\Skeleton.NIF"
+  },
+  {
+    "edid": "CreatureHellHoundGreaterOOO1",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9D",
+    "full": "LOC_FN_CreatureHellHoundGreaterOOO1",
+    "modl": "Creatures\\Dog\\Skeleton.NIF"
+  },
+  {
+    "edid": "CreatureHellHoundGreaterOOO2",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9E",
+    "full": "LOC_FN_CreatureHellHoundGreaterOOO2",
+    "modl": "Creatures\\Dog\\Skeleton.NIF"
+  },
+  {
+    "edid": "CreatureHellHoundGreaterOOO3",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9F",
+    "full": "LOC_FN_CreatureHellHoundGreaterOOO3",
+    "modl": "Creatures\\Dog\\Skeleton.NIF"
+  },
+  {
     "edid": "CreatureGolemGlass3Summon",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DF56",
     "full": "LOC_FN_CreatureGolemGlass3Summon",
@@ -5060,7 +5090,7 @@
   {
     "edid": "OOOSEOrderedPasswallCitizenOrc1",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0139BE",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenOrc1",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
@@ -5158,6 +5188,24 @@
     "formid": "Oscuro's_Oblivion_Overhaul.esp:01477F",
     "full": "LOC_FN_CreatureFishYellow6",
     "modl": "Creatures\\Slaughterfish\\Skeleton.NIF"
+  },
+  {
+    "edid": "DaedraSeducer1",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:014789",
+    "full": "LOC_FN_DaedraSeducer1",
+    "modl": "Creatures\\Spriggan\\Skeleton.nif"
+  },
+  {
+    "edid": "DaedraSeducer2",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:01478B",
+    "full": "LOC_FN_DaedraSeducer2",
+    "modl": "Creatures\\Spriggan\\Skeleton.nif"
+  },
+  {
+    "edid": "DaedraSeducer3",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:01478C",
+    "full": "LOC_FN_DaedraSeducer3",
+    "modl": "Creatures\\Spriggan\\Skeleton.nif"
   },
   {
     "edid": "CreatureSprigganSpirit",
@@ -6632,31 +6680,31 @@
   {
     "edid": "OOOSEOrderedPasswallCitizenHuman1",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0939B7",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenHuman1",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenHuman2",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0939B8",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenHuman2",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenHuman3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0939B9",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenHuman3",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenOrc2",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0939BF",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenOrc2",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {
     "edid": "OOOSEOrderedPasswallCitizenOrc3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0939C0",
-    "full": "Dead Citizen of Passwall",
+    "full": "LOC_FN_OOOSEOrderedPasswallCitizenOrc3",
     "modl": "Creatures\\Zombie\\Skeleton.NIF"
   },
   {

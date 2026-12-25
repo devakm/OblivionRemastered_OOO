@@ -9780,57 +9780,57 @@
     "modl": "Weapons\\Ebony\\Claymore.NIF"
   },
   {
-    "edid": "WeapHarbingerShortswordOOO",
+    "edid": "WeapShadowscaleShortswordOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE67",
-    "full": "LOC_FN_WeapHarbingerShortswordOOO",
+    "full": "LOC_FN_WeapShadowscaleShortswordOOO",
     "modl": "Weapons\\Iron\\ShortSword.NIF"
   },
   {
-    "edid": "WeapHarbingerDaggerOOO",
+    "edid": "WeapShadowscaleDaggerOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE68",
-    "full": "LOC_FN_WeapHarbingerDaggerOOO",
+    "full": "LOC_FN_WeapShadowscaleDaggerOOO",
     "modl": "Weapons\\Iron\\Dagger.NIF"
   },
   {
-    "edid": "WeapHarbingerLongswordOOO",
+    "edid": "WeapShadowscaleLongswordOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE69",
-    "full": "LOC_FN_WeapHarbingerLongswordOOO",
+    "full": "LOC_FN_WeapShadowscaleLongswordOOO",
     "modl": "Weapons\\Iron\\LongSword.NIF"
   },
   {
-    "edid": "WeapHarbingerClaymoreOOO",
+    "edid": "WeapShadowscaleClaymoreOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE6A",
-    "full": "LOC_FN_WeapHarbingerClaymoreOOO",
+    "full": "LOC_FN_WeapShadowscaleClaymoreOOO",
     "modl": "Weapons\\Iron\\Claymore.NIF"
   },
   {
-    "edid": "WeapHarbingerMaceOOO",
+    "edid": "WeapShadowscaleMaceOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE6B",
-    "full": "LOC_FN_WeapHarbingerMaceOOO",
+    "full": "LOC_FN_WeapShadowscaleMaceOOO",
     "modl": "Weapons\\Iron\\Mace.NIF"
   },
   {
-    "edid": "WeapHarbingerWarAxeOOO",
+    "edid": "WeapShadowscaleWarAxeOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE6C",
-    "full": "LOC_FN_WeapHarbingerWarAxeOOO",
+    "full": "LOC_FN_WeapShadowscaleWarAxeOOO",
     "modl": "Weapons\\Iron\\WarAxe.NIF"
   },
   {
-    "edid": "WeapHarbingerBattleAxeOOO",
+    "edid": "WeapShadowscaleBattleAxeOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE6D",
-    "full": "LOC_FN_WeapHarbingerBattleAxeOOO",
+    "full": "LOC_FN_WeapShadowscaleBattleAxeOOO",
     "modl": "Weapons\\Iron\\Battleaxe.NIF"
   },
   {
-    "edid": "WeapHarbingerWarhammerOOO",
+    "edid": "WeapShadowscaleWarhammerOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE6E",
-    "full": "LOC_FN_WeapHarbingerWarhammerOOO",
+    "full": "LOC_FN_WeapShadowscaleWarhammerOOO",
     "modl": "Weapons\\Iron\\Warhammer.NIF"
   },
   {
-    "edid": "WeapHarbingerBowOOO",
+    "edid": "WeapShadowscaleBowOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE6F",
-    "full": "LOC_FN_WeapHarbingerBowOOO",
+    "full": "LOC_FN_WeapShadowscaleBowOOO",
     "modl": "Weapons\\Iron\\Bow.NIF"
   },
   {

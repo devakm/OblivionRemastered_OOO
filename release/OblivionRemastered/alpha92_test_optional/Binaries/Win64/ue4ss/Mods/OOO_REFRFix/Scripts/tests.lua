@@ -1,19 +1,16 @@
 -- ===========================================================================
 -- OOO_REFRFix unit tests  (v2.39.4)
 -- Pure Lua — no UE4SS APIs.  Simulates core logic in isolation.
--- Exported: tests.run_tests() -> bool (true = all pass)
--- Called from main.lua BOOT when version file does not match VERSION.
+-- Exported: tests.run_tests(log) -> bool (true = all pass)
+-- Called from main.lua at each start with logging on. With logging off, the tests do not run.
 -- ===========================================================================
 
 local M = {}
 
 -- ── helpers ────────────────────────────────────────────────────────────────
 
-local LOG_PATH = "C:\\Temp\\OOO_REFRFix.log"
-local function tlog(msg)
-    local f = io.open(LOG_PATH, "a")
-    if f then f:write(msg .. "\n"); f:close() end
-end
+-- The log function of main.lua. The tests write no file themselves.
+local tlog = function() end
 
 local pass_count = 0
 local fail_count = 0
@@ -190,7 +187,8 @@ end
 
 -- ── public entry point ─────────────────────────────────────────────────────
 
-function M.run_tests()
+function M.run_tests(log)
+    tlog = log or tlog
     pass_count = 0
     fail_count = 0
 

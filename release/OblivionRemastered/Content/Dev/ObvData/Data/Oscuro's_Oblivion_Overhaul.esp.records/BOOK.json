@@ -726,6 +726,12 @@
     "modl": "Clutter\\Books\\Parchment01.NIF"
   },
   {
+    "edid": "ZLetterOcheevaShadowscale",
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA4",
+    "full": "LOC_FN_ZLetterOcheevaShadowscale",
+    "modl": "Clutter\\Books\\Parchment01.NIF"
+  },
+  {
     "edid": "XSunChildBook",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00EA4C",
     "full": "LOC_FN_XSunChildBook",

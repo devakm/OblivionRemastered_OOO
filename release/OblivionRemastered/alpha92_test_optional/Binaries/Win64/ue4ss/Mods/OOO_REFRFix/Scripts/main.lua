@@ -3,7 +3,9 @@
 -- The ONLY permitted ops on that path are Get-Content / Select-String reads.
 -- NEVER write, edit, copy, move, or patch any file under that path. Ever.
 -- Violations: 2026-03-14 (Copy-Item), 2026-03-22 (Set-Content in-place patch)
--- ===========================================================================-- OOO_REFRFix -- Lua version  (v2.49.0)
+-- ===========================================================================-- OOO_REFRFix -- Lua version  (v2.55.0)
+-- v2.55.0 (2026-12-24): logging is off by default. With no settings.json the script writes no file and hooks no spell cast.
+-- The fixes are the same as in v2.54.0. Settings: ue4ss\Mods\OOO_REFRFix\settings.json, key table in README.md.
 -- Corrects stale NPC/creature positions in all OOO shifted cells by scanning
 -- for Character/Pawn actors and snapping them to patched ESP target positions.
 --
@@ -37,21 +39,176 @@
 -- "fix"   → apply delta once per session per FormID
 local MODE = "fix"
 
+-- ─── Settings ─────────────────────────────────────────────────────────────────
+-- Same method as Begone: plain JSON beside the mod, defaults here, key table in README.md. A key that the file does not
+-- set keeps its default. No file, or a file that is not valid JSON, means that logging is off.
+-- Relative to the Binaries\Win64 working directory.
+local SETTINGS_PATH = "ue4ss\\Mods\\OOO_REFRFix\\settings.json"
+local LOG_PATH      = "C:/Temp/OOO_REFRFix.log"
+
+-- JSON reader of Begone, copied with no change (work/test_refrfix_settings.py compares the two).
+local JSON_NULL = setmetatable({}, {__tostring = function() return "null" end})
+local JSON_ESC = {['"'] = '"', ["\\"] = "\\", ["/"] = "/", b = "\b", f = "\f",
+    n = "\n", r = "\r", t = "\t"}
+local JSON_WORDS = {["true"] = true, ["false"] = false, ["null"] = JSON_NULL}
+local function jsonDecode(text)
+    local pos = 1
+    if text:sub(1, 3) == "\239\187\191" then pos = 4 end   -- UTF-8 byte order mark
+    local function fail(msg) error({msg = msg .. " at byte " .. pos}, 0) end
+    local function skip()
+        while true do
+            local _, e = text:find("^[ \t\r\n]+", pos)
+            if e then pos = e + 1 end
+            if text:sub(pos, pos + 1) ~= "//" then return end
+            local nl = text:find("\n", pos, true)
+            pos = nl and nl + 1 or #text + 1
+        end
+    end
+    local function str()
+        local buf = {}
+        pos = pos + 1   -- the opening quote
+        while true do
+            local c = text:sub(pos, pos)
+            if c == "" then fail("unterminated string") end
+            if c == '"' then pos = pos + 1; return table.concat(buf) end
+            if c == "\\" then
+                local e = text:sub(pos + 1, pos + 1)
+                if e == "u" then
+                    local hex = text:match("^%x%x%x%x", pos + 2)
+                    if not hex then fail("bad \\u escape") end
+                    buf[#buf + 1] = utf8.char(tonumber(hex, 16)); pos = pos + 6
+                elseif JSON_ESC[e] then
+                    buf[#buf + 1] = JSON_ESC[e]; pos = pos + 2
+                else
+                    fail("bad escape")
+                end
+            else
+                buf[#buf + 1] = c; pos = pos + 1
+            end
+        end
+    end
+    local value
+    local function list(close, item)
+        pos = pos + 1; skip()
+        if text:sub(pos, pos) == close then pos = pos + 1; return end
+        while true do
+            item(); skip()
+            local d = text:sub(pos, pos); pos = pos + 1
+            if d == close then return end
+            if d ~= "," then pos = pos - 1; fail("expected ',' or '" .. close .. "'") end
+            skip()
+        end
+    end
+    value = function()
+        skip()
+        local c = text:sub(pos, pos)
+        if c == "{" then
+            local obj = {}
+            list("}", function()
+                if text:sub(pos, pos) ~= '"' then fail("expected a key") end
+                local k = str(); skip()
+                if text:sub(pos, pos) ~= ":" then fail("expected ':'") end
+                pos = pos + 1
+                obj[k] = value()
+            end)
+            return obj
+        elseif c == "[" then
+            local arr = {}
+            list("]", function() arr[#arr + 1] = value() end)
+            return arr
+        elseif c == '"' then
+            return str()
+        end
+        local num = text:match("^-?%d+%.?%d*", pos)
+        if num then
+            num = num .. (text:match("^[eE][-+]?%d+", pos + #num) or "")
+            pos = pos + #num
+            return tonumber(num)
+        end
+        for word, v in pairs(JSON_WORDS) do
+            if text:sub(pos, pos + #word - 1) == word then pos = pos + #word; return v end
+        end
+        fail("unexpected character")
+    end
+    local ok, res = pcall(function()
+        local v = value(); skip()
+        if pos <= #text then fail("text after the end") end
+        return v
+    end)
+    if ok then return res end
+    return nil, type(res) == "table" and res.msg or tostring(res)
+end
+
+-- --- Settings ---------------------------------------------------------------------
+-- {key, default}. Each value is true or false.
+local SETTINGS_SPEC = {
+    {"logging",   false},   -- write the log file, the console progress lines and the F8 dump
+    {"cast_hook", false},   -- with logging: dump all actors at each player spell cast
+    {"keep_log",  false},   -- with logging: do not empty the log at the game start
+}
+
+local function settingsText(s) return (tostring(s):lower():gsub("%s+", "_")) end
+
+-- Returns the settings table and the SETTINGS lines. The lines after the first one are warnings.
+local function loadSettings()
+    local S, notes, n, known = {}, {}, 0, {}
+    for _, sp in ipairs(SETTINGS_SPEC) do S[sp[1]] = sp[2]; known[sp[1]] = true end
+    local f = io.open(SETTINGS_PATH, "r")
+    if not f then return S, {"SETTINGS none file=" .. SETTINGS_PATH .. " defaults=all"} end
+    local text = f:read("*a"); f:close()
+    local data, err = jsonDecode(text or "")
+    if type(data) ~= "table" or data == JSON_NULL or data[1] ~= nil then
+        return S, {"SETTINGS ERR file=" .. SETTINGS_PATH .. " defaults=all msg="
+            .. settingsText(err or "the file is not a json object")}, true
+    end
+    for _, sp in ipairs(SETTINGS_SPEC) do
+        local key = sp[1]
+        if type(data[key]) == "boolean" then
+            S[key], n = data[key], n + 1
+        elseif data[key] ~= nil then
+            notes[#notes + 1] = "SETTINGS WARN key=" .. key .. " msg=bad_value_default_kept"
+        end
+    end
+    for key in pairs(data) do
+        if not known[key] then
+            local hint = key:lower() == key and "" or "_keys_are_lower_case"
+            notes[#notes + 1] = "SETTINGS WARN key=" .. settingsText(key) .. " msg=unknown_key_ignored" .. hint
+        end
+    end
+    if S.cast_hook and not S.logging then
+        S.cast_hook = false
+        notes[#notes + 1] = "SETTINGS WARN key=cast_hook msg=needs_logging_cast_hook_off"
+    end
+    table.insert(notes, 1, string.format("SETTINGS file=%s keys=%d", SETTINGS_PATH, n))
+    return S, notes
+end
+
+local S, SETTINGS_LINES, SETTINGS_BAD = loadSettings()
+local LOGGING, LOG_STATE = S.logging, "logging off"
+if LOGGING then
+    local f = io.open(LOG_PATH, S.keep_log and "a" or "w")
+    if f then
+        f:close()
+        LOG_STATE = "logging on: " .. LOG_PATH .. "  The game may crash more often while logging is on.  F8=diag  F9=scan"
+    else
+        LOGGING, LOG_STATE = false, "logging off, cannot write " .. LOG_PATH .. " (is there a folder C:/Temp?)"
+    end
+end
+
 -- ─── Own log file ────────────────────────────────────────────────────────────
--- Writes to C:\Temp\OOO_REFRFix.log via standard Lua io, completely bypassing
--- the UE4SS print buffer that gets corrupted by rapid-fire calls from other mods.
--- Each line has an OS timestamp so scans are easy to correlate with game events.
--- The file is appended-to for the entire game session; delete it to reset.
--- print() is still called for the UE4SS console window (may still garble there,
--- but the file log is always clean and that is the authoritative source).
-local LOG_PATH = "C:/Temp/OOO_REFRFix.log"
+-- log() writes to C:\Temp\OOO_REFRFix.log via standard Lua io, not through the UE4SS print buffer, which rapid calls
+-- from other mods can corrupt. say() writes a progress line to the UE4SS console. While logging is off, the two do nothing.
+-- No fix reads the log or needs a call of the two.
 local function log(msg)
+    if not LOGGING then return end
     local f = io.open(LOG_PATH, "a")
     if f then
         f:write(os.date("[%Y-%m-%d %H:%M:%S] ") .. msg .. "\n")
         f:close()
     end
 end
+local function say(msg) if LOGGING then print("\n[REFRFIX] " .. msg) end end
+for _, line in ipairs(SETTINGS_LINES) do log(line) end
 
 -- UE5 cm deltas per streaming level name.
 -- Matched as substring of actor:GetFullName() (which includes full package path).
@@ -83,29 +240,65 @@ local LEVEL_DELTAS = {
     { pattern = "L_NarindXXX",    dx =  4986.2, dy =   5088.1, dz =  -9752.9 },  -- zOOONarind
 }
 
--- Absolute UE5 player landing positions derived from XTEL subrecords in the patched ESP.
--- These are the authoritative spawn targets for the player on cell entry — NOT cur+delta.
--- Conversion: UE5_X = TES4_X*1.4162,  UE5_Y = -TES4_Y*1.4162,  UE5_Z = TES4_Z*1.4162
--- Only defined for cells whose exterior door XTEL has been patched by fix_ooo_positions.py.
--- Cells without an entry here will have the player skipped (not moved) — add entry once XTEL is patched.
---   All entries below are generated from fix_ooo_positions.py EXTERIOR_XTEL_FIXES (auto-discovered 3/9/2026).
---   Pick the primary exterior worldspace entry door for each cell (highest TES4 Z = closest to surface).
---   L_Arondar02, L_Arondar03, L_Baras02 : entered only via interior passage doors — player Z
---     should be at interior room height, not sky position → skip (no entry needed).
---   Landing coordinates are the PATCHED ESP XTEL XYZ converted to UE5:
---     ue5_x = tes4_x * 1.4162,  ue5_y = -tes4_y * 1.4162,  ue5_z = tes4_z * 1.4162
-local PLAYER_LANDING = {
-    -- L_Arondar: main entry 0x0A0076F4   TES4 (-3336.3, -17.4, 787.7)
-    ["L_Arondar"]       = { x = -4724.5, y =    24.6, z =  1115.3 },
-    -- L_Baras: entry 0x0A00160A         TES4 (-2412.0,  -2.8, 476.6)
-    ["L_Baras"]         = { x = -3415.8, y =     3.9, z =   675.0 },
-    -- L_BloodClotCave: entry 0x0A016ECD  TES4 (4681.6, -2602.6, 1134.9)
-    ["L_BloodClotCave"] = { x =  6630.0, y =  3685.9, z =  1607.2 },
-    -- L_NarindXXX: entry 0x0A0023E7     TES4 (2878.0, -3226.3, -1280.0)
-    ["L_NarindXXX"]     = { x =  4075.8, y =  4569.1, z = -1812.7 },
-    -- L_Narid02XXXX: entry 0x0A0022A8   TES4 (2850.3, -3398.9, -1280.2)
-    ["L_Narid02XXXX"]   = { x =  4036.6, y =  4813.6, z = -1813.0 },
+-- v2.54.0: every door landing of each cell (centre of the player), from the XTEL records of the live OOO plugin.
+-- Made by investigations/narind-door-link/patch_landing.py. The first row of a cell is its main entry (a door from
+-- outside, if there is one). L_Arondar02, L_Arondar03 and L_Baras02 have no row: the player is not moved there.
+local DOOR_LANDINGS = {
+    ["L_Arondar"] = {
+        { x = -4766.7, y = 24.9, z = 1222.4 },  -- door 0A0076F4 from outside -> 0A0071D7
+        { x = 408.6, y = -3655.6, z = -817.4 },  -- door 0A007D1B from zOOOArondar03 -> 0A0071D8
+        { x = 391.7, y = 3662.0, z = -817.4 },  -- door 0A007D1C from zOOOArondar03 -> 0A0071DB
+        { x = -40.0, y = -4390.4, z = 1011.4 },  -- door 0A007E9F from zOOOArondar02 -> 0A0071D9
+        { x = -19.3, y = 4392.3, z = 1013.3 },  -- door 0A007EA0 from zOOOArondar02 -> 0A0071DA
+    },
+    ["L_Baras"] = {
+        { x = -3446.1, y = 3.9, z = 777.9 },  -- door 0A00160A from outside -> 0A000F07
+        { x = 6357.4, y = -3909.7, z = -588.8 },  -- door 0A0010B9 from zOOOBarastas02 -> 0A000F0B
+        { x = 1223.1, y = -1697.8, z = -131.6 },  -- door 0A0010BA from zOOOBarastas02 -> 0A000F0A
+    },
+    ["L_BloodClotCave"] = {
+        { x = -4140.1, y = -748.0, z = 1088.4 },  -- door 0A016D49 from outside -> 0A016E21
+        { x = 6688.8, y = 3718.5, z = 1718.5 },  -- door 0A016ECD from BloodClotCave02 -> 0A016E22
+    },
+    ["L_NarindXXX"] = {
+        { x = 166.8, y = 0.1, z = 94.9 },  -- door 0A00294D from outside -> 0A0022A5
+        { x = 7035.6, y = 6082.3, z = -1731.8 },  -- door 0A0023E6 from zOOONarid02 -> 0A0022A9
+        { x = 4111.9, y = 4609.6, z = -1731.8 },  -- door 0A0023E7 from zOOONarid02 -> 0A0022A8
+    },
+    ["L_Narid02XXXX"] = {
+        { x = 4072.4, y = 4856.2, z = -1732.1 },  -- door 0A0022A8 from zOOONarind -> 0A0023E7
+        { x = 6993.2, y = 6288.2, z = -1732.1 },  -- door 0A0022A9 from zOOONarind -> 0A0023E6
+    },
 }
+
+local LANDING_OK    = 300    -- UE: the player is at a door landing
+local LANDING_STALE = 600    -- UE: the player is at the old place of a landing (landing minus the cell shift)
+local LANDING_SKY   = 3000   -- UE over the highest landing: an old position in the sky
+local LANDING_FAR   = 40000  -- UE in plan from the main entry: the player is not in this cell yet
+
+-- What to do with the player at (x, y, z) in the cell of delta d. Returns an action and a landing:
+--   "ok" at a door landing, "move" to the landing (old save position), "leave" anywhere else in the cell,
+--   "wait" not in the cell yet, "no_xtel" no row for the cell.
+local function landing_action(d, x, y, z)
+    local rows = DOOR_LANDINGS[d.pattern]
+    if not rows then return "no_xtel" end
+    local function near(l, ox, oy, oz, r)
+        local a, b, c = x - (l.x - ox), y - (l.y - oy), z - (l.z - oz)
+        return a * a + b * b + c * c < r * r
+    end
+    local top = rows[1].z
+    for _, l in ipairs(rows) do
+        if near(l, 0, 0, 0, LANDING_OK) then return "ok", l end
+        if l.z > top then top = l.z end
+    end
+    for _, l in ipairs(rows) do
+        if near(l, d.dx, d.dy, d.dz, LANDING_STALE) then return "move", l end
+    end
+    local px, py = x - rows[1].x, y - rows[1].y
+    if px * px + py * py > LANDING_FAR * LANDING_FAR then return "wait" end
+    if z > top + LANDING_SKY then return "move", rows[1] end
+    return "leave"
+end
 
 -- Idempotency: cache of actor fullname → absolute CENTER target {x,y,z}.
 -- Always stores the un-scattered entry target so LVLC assignment matching stays
@@ -145,12 +338,8 @@ local entry_land_count = {}  -- v2.31.0 (scatter idx; cleared per-zone on ZONE_C
 -- Confirmed root cause (KL 94 free-fall). Keep flagged-off; flip to true if re-entry
 -- issues regress and we need tick-level ZGUARD/PAWN data again.
 local DIAG_REENTRY_LOG = false
--- Feature flag: intercept SendSpellCast to trigger diagnostic dump from controller.
--- Set false when Begone is handling SendSpellCast to avoid duplicate hooks.
-local DIAG_SPELL_CAST_HOOK = true
--- Feature flag: append to log instead of truncating at boot.
--- Set true to preserve multi-session detail for cross-session analysis.
-local DIAG_PRESERVE_BOOT_LOG = true
+-- With logging: SendSpellCast triggers the diagnostic dump from the controller (settings.json, cast_hook).
+local DIAG_SPELL_CAST_HOOK = LOGGING and S.cast_hook
 -- Per-session diagnostic: log first N getDeltaForActor-rejected pawn fullnames.
 local diag_count = 0
 -- placement_pending[fn] = {sp=string, tgt={x,y,z}} -- actors we attempted to place this zone visit.
@@ -256,11 +445,51 @@ local function findBestSpawnEntry(active_cell, cx, cy, cz)
     return best_e, best_d, false
 end
 
+-- --- Game thread timers and safe list reads -----------------------------------
+-- UE4SS runs LoopAsync callbacks on its own thread. A read past the end of a TArray does not give nil: UE4SS adds null
+-- entries to the live engine array (LuaTArray.cpp, AddZeroed). The game changes World.StreamingLevels at each cell
+-- change. So a loop on the other thread can leave a null entry there, and the game crashes on it (exe+331b38c,
+-- MapClone investigations/streaming-null-crash). Rules: no LoopAsync in this script, and read the list only with
+-- streamingLevels() and levelAt().
+-- While logging is off, only the first error goes to the console, because a timer can repeat it each 500 ms.
+local timer_error_seen = false
+local function timerError(err)
+    if timer_error_seen and not LOGGING then return end
+    timer_error_seen = true
+    print("\n[REFRFIX] ERR timer: " .. tostring(err))
+end
+
+-- Repeats fn on the game thread. fn returns true to stop.
+local function gameLoop(ms, fn)
+    if not LoopInGameThreadWithDelay then return timerError("no LoopInGameThreadWithDelay in this UE4SS, loop is off") end
+    local handle
+    local made, res = pcall(LoopInGameThreadWithDelay, ms, function()     -- it throws when UE4SS has no tick hook
+        local ok, stop = pcall(fn)
+        if not ok then timerError(stop) end
+        if ok and stop == true and handle then CancelDelayedAction(handle) end
+    end)
+    if made then handle = res else timerError(res) end
+end
+
+-- The live World.StreamingLevels array, or nil when this is not the game thread.
+local function streamingLevels(world)
+    if not (IsInGameThread and IsInGameThread()) then return nil end
+    local ok, levels = pcall(function() return world.StreamingLevels end)
+    return ok and levels or nil
+end
+
+-- Entry i, or nil past the present end. It reads the length again each time, because a call between two reads can
+-- change the list.
+local function levelAt(levels, i)
+    if i < 1 or i > #levels then return nil end
+    return levels[i]
+end
+
 local function getActiveCellDelta()
     local world = UEHelpers.GetWorld()
     if not world or not world:IsValid() then return nil end
-    local ok, levels = pcall(function() return world.StreamingLevels end)
-    if not ok or not levels then return nil end
+    local levels = streamingLevels(world)
+    if not levels then return nil end
     -- v2.2.0: build a set of loaded basenames first, then check LEVEL_DELTAS in
     -- priority order (longest suffix first).  This guarantees L_Arondar02 wins
     -- over L_Arondar when both are simultaneously resident in StreamingLevels,
@@ -268,7 +497,7 @@ local function getActiveCellDelta()
     -- was non-deterministic and caused zone 2 to be misidentified as zone 1.
     local loaded = {}
     for i = 1, #levels do
-        local ok_l, lvl = pcall(function() return levels[i] end)
+        local ok_l, lvl = pcall(levelAt, levels, i)
         if ok_l and lvl then
             local ok_iv, iv = pcall(function() return lvl:IsValid() end)
             if ok_iv and iv then
@@ -306,7 +535,7 @@ local function getActiveCellDelta()
             end
         end
     end
-    -- v2.24.0: Z-override moved here so ALL callers (LoopAsync + runScan) agree on zone.
+    -- v2.24.0: Z-override moved here so ALL callers (the 500 ms loop + runScan) agree on zone.
     -- L_Arondar02 never unloads, so after returning to zone 1 it still wins priority.
     -- If player is at zone-1 floor height (Z < 1500), return L_Arondar entry instead.
     if best and best.pattern == "L_Arondar02" then
@@ -490,7 +719,7 @@ local function runScan()
     local persistent_delta = getActiveCellDelta()
     if not persistent_delta then
         log(string.format("#%d SKIP", scan_count))
-        print(string.format("\n[REFRFIX] #%d SKIP", scan_count))
+        say(string.format("#%d SKIP", scan_count))
         return
     end
 
@@ -548,30 +777,26 @@ local function runScan()
                     plyr_status = "ok_at_tgt"
                     log("  PLYR  already landed this visit, skip")
                 else
-                    local landing = PLAYER_LANDING[persistent_delta.pattern]
-                    if not landing then
-                        plyr_status = "no_xtel"; log("  PLYR  no XTEL data for this cell, skip")
+                    local ok_ploc, ploc = pcall(function() return pawn:K2_GetActorLocation() end)
+                    if not ok_ploc or not ploc then plyr_status = "no_loc"
                     else
-                        local ok_ploc, ploc = pcall(function() return pawn:K2_GetActorLocation() end)
-                        if not ok_ploc or not ploc then plyr_status = "no_loc"
-                        else
-                            local ddx=ploc.X-landing.x; local ddy=ploc.Y-landing.y; local ddz=ploc.Z-landing.z
-                            if (ddx*ddx+ddy*ddy+ddz*ddz) < (200*200) then
-                                player_landed=true; plyr_status="ok_at_tgt"
-                                log(string.format("  PLYR  at landing (%.0f,%.0f,%.0f)  skip",ploc.X,ploc.Y,ploc.Z))
+                        local act, landing = landing_action(persistent_delta, ploc.X, ploc.Y, ploc.Z)
+                        if act == "move" then
+                            local ok_set=pcall(function()
+                                pawn:K2_SetActorLocation({X=landing.x,Y=landing.y,Z=landing.z},false,{},true)
+                            end)
+                            if ok_set then
+                                pawn_moved=pawn_moved+1; player_landed=true; plyr_status="moved"
+                                log(string.format("  PLYR  moved (%.0f,%.0f,%.0f)->(%.0f,%.0f,%.0f)",
+                                    ploc.X,ploc.Y,ploc.Z,landing.x,landing.y,landing.z))
                             else
-                                local ok_set=pcall(function()
-                                    pawn:K2_SetActorLocation({X=landing.x,Y=landing.y,Z=landing.z},false,{},true)
-                                end)
-                                if ok_set then
-                                    pawn_moved=pawn_moved+1; player_landed=true; plyr_status="moved"
-                                    log(string.format("  PLYR  moved (%.0f,%.0f,%.0f)->(%.0f,%.0f,%.0f)",
-                                        ploc.X,ploc.Y,ploc.Z,landing.x,landing.y,landing.z))
-                                else
-                                    errors=errors+1; plyr_status="err"
-                                    log("  PLYR  K2_SetActorLocation failed")
-                                end
+                                errors=errors+1; plyr_status="err"
+                                log("  PLYR  K2_SetActorLocation failed")
                             end
+                        else
+                            if act ~= "wait" then player_landed=true end
+                            plyr_status = act == "ok" and "ok_at_tgt" or act
+                            log(string.format("  PLYR  %s (%.0f,%.0f,%.0f)  not moved",act,ploc.X,ploc.Y,ploc.Z))
                         end
                     end
                 end
@@ -827,13 +1052,14 @@ local function runScan()
             scan_count, persistent_delta.pattern,
             pawn_scanned, pawn_matched, pawn_moved, pawn_skip, pawn_landed, notes)
         log("DONE " .. summary)
-        print("\n[REFRFIX] " .. summary)
+        say(summary)
     end
     return pawn_moved
 end
 
 -- ─── Auto-scan on cell load ────────────────────────────────────────────────────
 -- v2.17.0: Continuous 500ms probe loop mirroring Begone architecture.
+-- v2.53.0: The loop runs on the game thread (before: LoopAsync, on the UE4SS thread).
 -- v2.43.0: Continuous 500ms scan loop — no window, no WINDOW_CLOSE.
 -- Fires every 500ms whenever an OOO cell is active. npc_landed dedup prevents
 -- re-moving actors already placed this session (cleared only on ClientRestart).
@@ -842,7 +1068,7 @@ end
 local restartSeq   = 0
 local last_pattern = nil
 
-LoopAsync(500, function()
+gameLoop(500, function()
     local delta   = getActiveCellDelta()
     local pattern = delta and delta.pattern or nil
     if pattern ~= last_pattern then
@@ -860,7 +1086,7 @@ LoopAsync(500, function()
             scan_open_at              = os.clock()
         end
         log(string.format("ZONE_CHANGE  new=%s  window=%.0fs", pattern or "nil", SCAN_WINDOW_SECS))
-        print(string.format("\n[REFRFIX] ZONE_CHANGE  new=%s", pattern or "nil"))
+        say(string.format("ZONE_CHANGE  new=%s", pattern or "nil"))
     end
     if pattern then
         local elapsed = scan_open_at and (os.clock() - scan_open_at) or 0
@@ -871,7 +1097,6 @@ LoopAsync(500, function()
             -- NPC_FLOOR logging still fires for any truly-new floor arrivals if window re-opens.
         end
     end
-    return false
 end)
 
 RegisterHook("/Script/Engine.PlayerController:ClientRestart", function()
@@ -889,15 +1114,16 @@ RegisterHook("/Script/Engine.PlayerController:ClientRestart", function()
     placement_pending = {}
     scan_open_at      = nil
     log(string.format("RESTART #%d  probe reset", restartSeq))
-    print(string.format("\n[REFRFIX] RESTART #%d probe reset", restartSeq))
+    say(string.format("RESTART #%d probe reset", restartSeq))
 end)
 
 -- ─── Diagnostic dump (F8 / SendSpellCast) ──────────────────────────────────
 -- Logs EVERY Character/Pawn actor with: class name, full path, XYZ, and exact
 -- distance to the nearest spawn-point entry (unlimited radius).
+-- It only reads and logs. No fix uses it, so it is on only with logging.
 local function runDiagDump()
     log("=== DIAG DUMP ===")
-    print("\n[REFRFIX] DIAG DUMP")
+    say("DIAG DUMP")
     local persistent_delta = getActiveCellDelta()
     if not persistent_delta then
         log("  no active Arondar cell, abort")
@@ -954,7 +1180,7 @@ local function runDiagDump()
         ::nextcls_diag::
     end
     log(string.format("=== DIAG END  total=%d ===", total))
-    print(string.format("\n[REFRFIX] DIAG done, %d actors logged to %s", total, LOG_PATH))
+    say(string.format("DIAG done, %d actors logged to %s", total, LOG_PATH))
     -- Verify actors we attempted to place this zone visit.
     local np = 0; for _ in pairs(placement_pending) do np=np+1 end
     log(string.format("=== PLACEMENT VERIFY  n=%d ===", np))
@@ -987,18 +1213,18 @@ local function runDiagDump()
     end
     log(string.format("=== VERIFY DONE  verified=%d  failed=%d  displaced=%d  missing=%d ===",nv,nf,nd,nm))
 end
-RegisterKeyBind(Key.F8, function() runDiagDump() end)
+if LOGGING then RegisterKeyBind(Key.F8, function() runDiagDump() end) end
 
 -- ─── Manual trigger ───────────────────────────────────────────────────────────
 RegisterKeyBind(Key.F9, function()
     log("F9 manual scan")
-    print("\n[REFRFIX] F9 manual scan")
+    say("F9 manual scan")
     runScan()
 end)
 
 -- ─── Controller diagnostic trigger (SendSpellCast) ───────────────────────────
 -- Player spell cast fires the diagnostic dump without needing keyboard access.
--- Set DIAG_SPELL_CAST_HOOK = false when Begone has SEND_SPELL_CAST_ENABLED = true.
+-- It is off by default: settings.json, keys logging and cast_hook.
 if DIAG_SPELL_CAST_HOOK then
     RegisterHook("/Script/Altar.VPairedPawn:SendSpellCast", function(self)
         -- Guard: fires for ALL pawns; stale ptr faults in GetInternalIndex (pcall can't catch native AV).
@@ -1011,37 +1237,21 @@ if DIAG_SPELL_CAST_HOOK then
 end
 
 -- ─── Startup ──────────────────────────────────────────────────────────────────
--- Truncate the log at boot unless DIAG_PRESERVE_BOOT_LOG is set.
-if not DIAG_PRESERVE_BOOT_LOG then
-    local f = io.open(LOG_PATH, "w"); if f then f:close() end
-end
-
--- ─── Boot-time unit tests (Phase 9-C) ────────────────────────────────────────
--- Run tests.lua once per version bump; skip silently on subsequent boots.
-local VERSION = "v2.52.0"
-do
-    local last_ver = ""
-    local ok_f, last_f = pcall(function()
-        return io.open("C:\\Temp\\OOO_REFRFix_tests_last.txt", "r")
-    end)
-    if ok_f and last_f then
-        last_ver = last_f:read("*l") or ""
-        last_f:close()
-    end
-    if last_ver ~= VERSION then
-        local ok_t, tests = pcall(function() return require("tests") end)
-        if ok_t and tests and tests.run_tests() then
-            local wf = io.open("C:\\Temp\\OOO_REFRFix_tests_last.txt", "w")
-            if wf then wf:write(VERSION); wf:close() end
-            log("[TESTS PASSED " .. VERSION .. "]")
-        else
-            log("[TESTS FAILED " .. VERSION .. " -- check log for details]")
-        end
-    end
+local VERSION = "v2.55.0"
+-- Unit tests (Phase 9-C), only with logging. They test a copy of the logic and change nothing in the game.
+if LOGGING then
+    local ok_t, passed = pcall(function() return require("tests").run_tests(log) end)
+    log(ok_t and passed and "[TESTS PASSED " .. VERSION .. "]" or "[TESTS FAILED " .. VERSION .. " -- check log for details]")
 end
 
 local total_spawn_entries = 0
 for _, v in pairs(SPAWN_BY_CELL) do total_spawn_entries = total_spawn_entries + #v end
 log(string.format("BOOT   %s  mode=%s  entries=%d  cells=%d  F8=diag  F9=scan",
     VERSION, MODE, total_spawn_entries, (function() local n=0; for _ in pairs(SPAWN_BY_CELL) do n=n+1 end; return n end)()))
-print(string.format("\n[REFRFIX] BOOT %s  mode=%s  F8=diag  F9=scan", VERSION, MODE))
+-- The start lines on the console: one line for the state, and one more when settings.json has a problem.
+if SETTINGS_BAD then
+    print("\n[REFRFIX] " .. SETTINGS_LINES[1])
+elseif #SETTINGS_LINES > 1 then
+    print("\n[REFRFIX] " .. table.concat(SETTINGS_LINES, "  ", 2))
+end
+print(string.format("\n[REFRFIX] BOOT %s  mode=%s  %s", VERSION, MODE, LOG_STATE))

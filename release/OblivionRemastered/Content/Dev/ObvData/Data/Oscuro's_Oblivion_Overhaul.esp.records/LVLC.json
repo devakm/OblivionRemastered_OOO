@@ -329,6 +329,16 @@
       },
       {
         "count": 1,
+        "level": 5,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 7,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 8,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
       }
@@ -1381,6 +1391,11 @@
         "count": 1,
         "level": 17,
         "ref_formid": "Oblivion.esm:012028"
+      },
+      {
+        "count": 1,
+        "level": 17,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 2,
@@ -3339,6 +3354,11 @@
       },
       {
         "count": 1,
+        "level": 4,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 7,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:02EAEB"
       },
@@ -3367,6 +3387,11 @@
         "count": 1,
         "level": 1,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 4,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -4933,6 +4958,11 @@
       },
       {
         "count": 1,
+        "level": 8,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
+      },
+      {
+        "count": 1,
         "level": 9,
         "ref_formid": "Oblivion.esm:03E9D1"
       },
@@ -4955,6 +4985,11 @@
         "count": 2,
         "level": 9,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00949D"
+      },
+      {
+        "count": 1,
+        "level": 9,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -4985,6 +5020,11 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -5098,6 +5138,11 @@
       },
       {
         "count": 1,
+        "level": 22,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 23,
         "ref_formid": "Oblivion.esm:012028"
       },
@@ -5124,7 +5169,7 @@
       {
         "count": 1,
         "level": 23,
-        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 1,
@@ -5163,6 +5208,11 @@
       },
       {
         "count": 1,
+        "level": 27,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
+      },
+      {
+        "count": 1,
         "level": 29,
         "ref_formid": "Oblivion.esm:03E9D5"
       },
@@ -5185,6 +5235,11 @@
         "count": 1,
         "level": 30,
         "ref_formid": "Oblivion.esm:03265D"
+      },
+      {
+        "count": 1,
+        "level": 30,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -5317,6 +5372,11 @@
       },
       {
         "count": 1,
+        "level": 12,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 13,
         "ref_formid": "Oblivion.esm:041009"
       },
@@ -5379,6 +5439,11 @@
         "count": 1,
         "level": 20,
         "ref_formid": "Oblivion.esm:03265D"
+      },
+      {
+        "count": 1,
+        "level": 20,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 1,
@@ -10941,8 +11006,18 @@
       },
       {
         "count": 1,
+        "level": 7,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
+      },
+      {
+        "count": 1,
         "level": 9,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F70"
+      },
+      {
+        "count": 1,
+        "level": 9,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 2,
@@ -10973,6 +11048,11 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -11171,6 +11251,11 @@
       {
         "count": 1,
         "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:02EAEB"
       },
       {
@@ -11360,6 +11445,11 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -11572,6 +11662,11 @@
       },
       {
         "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 15,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F71"
       },
@@ -11624,6 +11719,11 @@
         "count": 3,
         "level": 22,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:009478"
+      },
+      {
+        "count": 3,
+        "level": 22,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       }
     ],
     "formid": "Oblivion.esm:03EE6A"
@@ -17381,6 +17481,11 @@
         "count": 1,
         "level": 7,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
+      },
+      {
+        "count": 1,
+        "level": 7,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       }
     ],
     "formid": "Oblivion.esm:090AB6"
@@ -17466,8 +17571,23 @@
       },
       {
         "count": 1,
+        "level": 6,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 6,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 8,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       }
     ],
     "formid": "Oblivion.esm:09226C"
@@ -19741,6 +19861,16 @@
         "count": 1,
         "level": 8,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       }
     ],
     "formid": "Oblivion.esm:0C891C"
@@ -30170,6 +30300,16 @@
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
       },
       {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
         "count": 2,
         "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:02EAEB"
@@ -30353,6 +30493,11 @@
       },
       {
         "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 15,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F71"
       },
@@ -30466,6 +30611,11 @@
         "count": 1,
         "level": 13,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F71"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -30585,6 +30735,11 @@
       },
       {
         "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 15,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F71"
       },
@@ -30701,6 +30856,11 @@
       },
       {
         "count": 1,
+        "level": 10,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 13,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
       },
@@ -30728,6 +30888,16 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -30821,6 +30991,11 @@
       },
       {
         "count": 1,
+        "level": 22,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 23,
         "ref_formid": "Oblivion.esm:012028"
       },
@@ -30847,7 +31022,7 @@
       {
         "count": 1,
         "level": 23,
-        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 1,
@@ -30868,6 +31043,11 @@
         "count": 1,
         "level": 27,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F75"
+      },
+      {
+        "count": 1,
+        "level": 27,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 1,
@@ -30893,6 +31073,11 @@
         "count": 1,
         "level": 30,
         "ref_formid": "Oblivion.esm:03265D"
+      },
+      {
+        "count": 1,
+        "level": 30,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -30972,8 +31157,18 @@
       },
       {
         "count": 1,
+        "level": 7,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00E6AD"
+      },
+      {
+        "count": 1,
         "level": 8,
         "ref_formid": "Oblivion.esm:03E9D2"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       }
     ],
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00949E"
@@ -30984,12 +31179,22 @@
       {
         "count": 1,
         "level": 1,
+        "ref_formid": "Oblivion.esm:034097"
+      },
+      {
+        "count": 1,
+        "level": 1,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F73"
       },
       {
         "count": 1,
         "level": 1,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00949E"
+      },
+      {
+        "count": 1,
+        "level": 5,
+        "ref_formid": "Oblivion.esm:012028"
       },
       {
         "count": 1,
@@ -31015,6 +31220,11 @@
         "count": 1,
         "level": 7,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oblivion.esm:012028"
       },
       {
         "count": 1,
@@ -31053,6 +31263,16 @@
       },
       {
         "count": 1,
+        "level": 9,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 13,
+        "ref_formid": "Oblivion.esm:012028"
+      },
+      {
+        "count": 1,
         "level": 13,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
       },
@@ -31065,6 +31285,16 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oblivion.esm:03E9D2"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -31158,6 +31388,11 @@
       },
       {
         "count": 1,
+        "level": 22,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 23,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
       },
@@ -31170,6 +31405,11 @@
         "count": 1,
         "level": 23,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 23,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 3,
@@ -31213,6 +31453,11 @@
       },
       {
         "count": 1,
+        "level": 27,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
+      },
+      {
+        "count": 1,
         "level": 29,
         "ref_formid": "Oblivion.esm:03E9D5"
       },
@@ -31230,6 +31475,11 @@
         "count": 1,
         "level": 30,
         "ref_formid": "Oblivion.esm:03265D"
+      },
+      {
+        "count": 1,
+        "level": 30,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -31300,6 +31550,11 @@
       {
         "count": 1,
         "level": 5,
+        "ref_formid": "Oblivion.esm:012028"
+      },
+      {
+        "count": 1,
+        "level": 5,
         "ref_formid": "Oblivion.esm:092DA6"
       },
       {
@@ -31321,6 +31576,11 @@
         "count": 1,
         "level": 7,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oblivion.esm:012028"
       },
       {
         "count": 1,
@@ -31359,6 +31619,16 @@
       },
       {
         "count": 1,
+        "level": 9,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 13,
+        "ref_formid": "Oblivion.esm:012028"
+      },
+      {
+        "count": 1,
         "level": 13,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
       },
@@ -31371,6 +31641,16 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oblivion.esm:03E9D2"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -31464,6 +31744,11 @@
       },
       {
         "count": 1,
+        "level": 22,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 23,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
       },
@@ -31476,6 +31761,11 @@
         "count": 1,
         "level": 23,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 23,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 3,
@@ -31519,6 +31809,11 @@
       },
       {
         "count": 1,
+        "level": 27,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
+      },
+      {
+        "count": 1,
         "level": 29,
         "ref_formid": "Oblivion.esm:03E9D5"
       },
@@ -31536,6 +31831,11 @@
         "count": 1,
         "level": 30,
         "ref_formid": "Oblivion.esm:03265D"
+      },
+      {
+        "count": 1,
+        "level": 30,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -31591,12 +31891,22 @@
       {
         "count": 1,
         "level": 1,
+        "ref_formid": "Oblivion.esm:034097"
+      },
+      {
+        "count": 1,
+        "level": 1,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F73"
       },
       {
         "count": 1,
         "level": 1,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00949E"
+      },
+      {
+        "count": 1,
+        "level": 5,
+        "ref_formid": "Oblivion.esm:012028"
       },
       {
         "count": 1,
@@ -31622,6 +31932,11 @@
         "count": 1,
         "level": 7,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 8,
+        "ref_formid": "Oblivion.esm:012028"
       },
       {
         "count": 1,
@@ -31660,6 +31975,16 @@
       },
       {
         "count": 1,
+        "level": 9,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 13,
+        "ref_formid": "Oblivion.esm:012028"
+      },
+      {
+        "count": 1,
         "level": 13,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6D"
       },
@@ -31672,6 +31997,16 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oblivion.esm:03E9D2"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -31765,6 +32100,11 @@
       },
       {
         "count": 1,
+        "level": 22,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 23,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
       },
@@ -31777,6 +32117,11 @@
         "count": 1,
         "level": 23,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F72"
+      },
+      {
+        "count": 1,
+        "level": 23,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
       },
       {
         "count": 3,
@@ -31820,6 +32165,11 @@
       },
       {
         "count": 1,
+        "level": 27,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
+      },
+      {
+        "count": 1,
         "level": 29,
         "ref_formid": "Oblivion.esm:03E9D5"
       },
@@ -31837,6 +32187,11 @@
         "count": 1,
         "level": 30,
         "ref_formid": "Oblivion.esm:03265D"
+      },
+      {
+        "count": 1,
+        "level": 30,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -34224,6 +34579,32 @@
       }
     ],
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE40"
+  },
+  {
+    "edid": "LL0HellHoundGreater100",
+    "entries": [
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9C"
+      },
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9D"
+      },
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9E"
+      },
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00DE9F"
+      }
+    ],
+    "formid": "Oscuro's_Oblivion_Overhaul.esp:00DEA0"
   },
   {
     "edid": "LL0HellHoundPack",
@@ -36970,12 +37351,22 @@
       {
         "count": 1,
         "level": 1,
-        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:06EA73"
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:00126A"
       },
       {
         "count": 1,
         "level": 1,
-        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:06EA73"
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:014789"
+      },
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478B"
+      },
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478C"
       }
     ],
     "formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
@@ -44371,6 +44762,11 @@
       },
       {
         "count": 1,
+        "level": 10,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
+      },
+      {
+        "count": 1,
         "level": 13,
         "ref_formid": "Oblivion.esm:012028"
       },
@@ -44393,6 +44789,11 @@
         "count": 1,
         "level": 14,
         "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:008F6F"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 1,
@@ -44554,6 +44955,11 @@
         "count": 1,
         "level": 17,
         "ref_formid": "Oblivion.esm:012028"
+      },
+      {
+        "count": 1,
+        "level": 17,
+        "ref_formid": "Oscuro's_Oblivion_Overhaul.esp:01478D"
       },
       {
         "count": 2,

@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "delete_listener": true,
+  "spawn_history_s": 30,
+  "sweep_radius": 10000,
+  "keep_files": 5
+}

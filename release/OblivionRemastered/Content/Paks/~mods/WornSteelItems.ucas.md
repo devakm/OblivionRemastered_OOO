@@ -2,5 +2,6 @@
 
 | Release | SHA-256 | Size | Changed | Description | Download |
 |---------|---------|------|---------|-------------|----------|
+| beta1 | `57cbfdbb8105` | 6.9 KiB (7,070 B) | ★ | [release beta1](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta1) | [beta1.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/beta1/beta1.7z) |
 | alpha93 | `a8f6493825f9` | 6.9 KiB (7,022 B) |   | [release alpha93](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/alpha93) | [alpha93.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/alpha93/alpha93.7z) |
 | alpha92 | `a8f6493825f9` | 6.9 KiB (7,022 B) | ★ | [release alpha92](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/alpha92) | [alpha92.7z](https://github.com/devakm/OblivionRemastered_OOO/releases/download/alpha92/alpha92.7z) |

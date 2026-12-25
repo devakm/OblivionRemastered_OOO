@@ -8142,40 +8142,40 @@
     "modl": "Armor\\Mithril\\M\\Cuirass.NIF"
   },
   {
-    "edid": "UniqueHarbingerBootsOOO",
+    "edid": "UniqueShadowscaleBootsOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE56",
-    "full": "LOC_FN_UniqueHarbingerBootsOOO",
-    "modl": "Armor\\Glass\\M\\Boots.NIF"
+    "full": "LOC_FN_UniqueShadowscaleBootsOOO",
+    "modl": null
   },
   {
-    "edid": "UniqueHarbingerCuirassOOO",
+    "edid": "UniqueShadowscaleCuirassOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE57",
-    "full": "LOC_FN_UniqueHarbingerCuirassOOO",
-    "modl": "Armor\\Glass\\M\\Cuirass.NIF"
+    "full": "LOC_FN_UniqueShadowscaleCuirassOOO",
+    "modl": null
   },
   {
-    "edid": "UniqueHarbingerGauntletsOOO",
+    "edid": "UniqueShadowscaleGauntletsOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE58",
-    "full": "LOC_FN_UniqueHarbingerGauntletsOOO",
-    "modl": "Armor\\Glass\\M\\Gauntlets.NIF"
+    "full": "LOC_FN_UniqueShadowscaleGauntletsOOO",
+    "modl": null
   },
   {
-    "edid": "UniqueHarbingerGreavesOOO",
+    "edid": "UniqueShadowscaleGreavesOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE59",
-    "full": "LOC_FN_UniqueHarbingerGreavesOOO",
+    "full": "LOC_FN_UniqueShadowscaleGreavesOOO",
     "modl": "Armor\\Glass\\M\\Greaves.NIF"
   },
   {
-    "edid": "UniqueHarbingerHelmetOOO",
+    "edid": "UniqueShadowscaleHelmetOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE5A",
-    "full": "LOC_FN_UniqueHarbingerHelmetOOO",
-    "modl": "Armor\\Glass\\Helmet.NIF"
+    "full": "LOC_FN_UniqueShadowscaleHelmetOOO",
+    "modl": null
   },
   {
-    "edid": "UniqueHarbingerShieldOOO",
+    "edid": "UniqueShadowscaleShieldOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00DE5B",
-    "full": "LOC_FN_UniqueHarbingerShieldOOO",
-    "modl": "Armor\\Glass\\Shield.NIF"
+    "full": "LOC_FN_UniqueShadowscaleShieldOOO",
+    "modl": null
   },
   {
     "edid": "UniqueAncestralBootsOOO",
