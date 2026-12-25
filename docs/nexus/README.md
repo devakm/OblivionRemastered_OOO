@@ -1,0 +1,43 @@
+# Nexus Mods page
+
+The text of the OOORF page on Nexus Mods, and how to build what gets uploaded.
+
+| File | Role |
+|------|------|
+| `page.bbcode` | The description. Pictures are written as `[img]{{name}}[/img]`; the upload step replaces each name by its address on Nexus. |
+| `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
+
+The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
+
+- `tools/prep_images.py` makes the page pictures, the banners and the gallery crops. Its tables name the original and the crop of each picture.
+- `tools/build_preview.py` checks the BBCode and writes `page/preview.html`, a self-contained preview. It reads the working copy in `work/nexus_page/page/`. Copy a change there and here.
+- `tools/build_preview.py --final urls.json` writes `page/page_final.bbcode` with the uploaded picture addresses. This is the text to paste into Nexus.
+
+## Archives
+
+Both are built from the published `dist/<tag>.7z`, never from `release/`, and go to `dist/nexus/` (not in git).
+
+| Archive | Contents | Place on Nexus |
+|---------|----------|----------------|
+| `OOORF_<tag>.7z` | The release without `OblivionRemastered\alpha92_test_optional\` and without the installer picture | Main file |
+| `OOORF_<tag>_debugging_tools.7z` | Only `OblivionRemastered\alpha92_test_optional\`: Begone, OOO_REFRFix, the two sets of log settings and the crash warning | Optional file |
+
+`old_pak_files.txt` stays in the main file: the install guide tells players who upgrade from an alpha to use it.
+
+In a Bash shell, from the repo root:
+
+```bash
+cp dist/beta1.7z dist/nexus/OOORF_beta1.7z
+7z d dist/nexus/OOORF_beta1.7z -mx=9 -m0=lzma2 -ms=on 'OblivionRemastered\alpha92_test_optional' 'OOOInstallerFloydian1.jpg'
+
+7z x dist/beta1.7z -owork/nexus_page/debugging_tools 'OblivionRemastered\alpha92_test_optional'
+(cd work/nexus_page/debugging_tools && 7z a -t7z -mx=9 ../../../dist/nexus/OOORF_beta1_debugging_tools.7z OblivionRemastered)
+```
+
+Then compare the file list and the CRCs (`7z l -slt`) with `dist/<tag>.7z`, and run `7z t` on both.
+
+## Rules
+
+- The upload, and every change to the live page, needs the user's word.
+- The page describes the current release. It does not list changes since the alphas; the release notes do that.
+- The AI statement at the end is the user's own text. Change it only on their word.

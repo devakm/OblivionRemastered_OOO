@@ -13,6 +13,7 @@
 *.yml    text eol=lf
 *.toml   text eol=lf
 *.xml    text eol=lf
+*.bbcode text eol=lf
 
 # No LFS routing here — binaries do not enter the repo. They are produced as
 # dist/<tag>.7z by ingest_release.py and uploaded as GitHub Release assets.
