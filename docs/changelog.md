@@ -20,9 +20,10 @@ git diff alpha75..alpha90 -- manifests/
 
 The full list lives at [`per-release/`](per-release/). Open any specific release's diff:
 
-- Latest stable: see [`per-release/alpha93.md`](per-release/alpha93.md)
-- Previous: see [`per-release/alpha92.1.md`](per-release/alpha92.1.md) (patch over alpha92: two minor visual fixes, delta-only archive)
-- Before that: see [`per-release/alpha92.md`](per-release/alpha92.md)
+- Latest: see [`per-release/beta1.md`](per-release/beta1.md) (the first beta)
+- Previous: see [`per-release/alpha93.md`](per-release/alpha93.md)
+- Before that: see [`per-release/alpha92.1.md`](per-release/alpha92.1.md) (patch over alpha92: two minor visual fixes, delta-only archive)
+- And: see [`per-release/alpha92.md`](per-release/alpha92.md)
 - … and so on, back to [`per-release/alpha00-premerge.md`](per-release/alpha00-premerge.md)
 
 ### Variants

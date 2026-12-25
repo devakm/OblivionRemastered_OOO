@@ -8,7 +8,8 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 
 - **New creature looks** for thirteen groups that borrowed a vanilla creature, from Snow
   Leopards, Gargoyles and Hell Hounds to ten kinds of golem, the Shivering Isles wisps and
-  the Dead Citizens of Passwall.
+  the Dead Citizens of Passwall. The Seducer, a winged daedra from classic OOO that alpha93
+  did not have, is in the game too.
 - **Eight armor and weapon sets** with their own look: Heaven's Fury, Ancient Mithril,
   Shadowscale, Worn Iron, Durable Iron, Worn Dwemer, the Goblin Tribal Shields and Valen.
 - **A new hidden quest** that leads to the Shadowscale armor and weapons.
@@ -18,7 +19,7 @@ continuous refinement (there were 93 alpha versions) it took to get here.
 - **A changed landscape at ten camps.** The ground is raised or leveled where a camp needs
   it, soil or snow replaces the grass under the tents, campfires burn, and the tents in the
   Jerall Mountains are covered in snow. The ground is also raised at the entrances of
-  Cehani and Rosulas.
+  Cehani, Rosulas, Narind and Deep Cover Cave.
 - **New NPC navigation** for the map cells that OOO changes, across Tamriel and in the
   dungeons and caves, checked in game. NPCs walk around OOO's tents, furniture and clutter,
   and follow a corrected road network.
@@ -72,6 +73,11 @@ groups are new in beta1:
 - **Dead Citizens of Passwall**: all ten (human, Argonian and Orc) get zombie skin
   in the classic style, in three grey variants, and their classic placements and
   names are back.
+
+**The Seducer,** a winged daedra from classic OOO that alpha93 did not have, is in the
+game, with new art. She can appear in Kvatch, in the planes of Oblivion, near open
+Oblivion gates, and with conjurers in dungeons. If you do not want to meet her, enable
+the new optional plugin `OOO_NoSeducers.esp`.
 
 Blood Golems are now named **Blood Golem**; they showed as Flesh Golem. Some Giant
 Wolves showed only the letter "o" as their name; they now show Giant Wolf.
@@ -150,10 +156,10 @@ both on by default:
   The fix covers one body slot at a time. An outfit that covers several, such as a robe,
   could still replace a cuirass, so OOO's Sylvan enemies no longer carry such outfits.
   To turn the fix off, use `{ "slot_fix": false }` in the same file.
-- **Log settings in the options folder:** beta1 ships two ready-made sets for RAX and
-  Begone, `light` and `heavy`, in `OblivionRemastered\alpha92_test_optional\logging\`.
-  Copy one file into the installed `Mods\RAX\` or `Mods\Begone\` folder to turn that log
-  on: `light` for a normal play session, `heavy` only when a developer asks. As in
+- **Log settings in the options folder:** beta1 ships two ready-made sets for RAX,
+  Begone and OOO_REFRFix, `light` and `heavy`, in
+  `OblivionRemastered\alpha92_test_optional\logging\`. Copy one file into the installed
+  folder of that mod under `Mods\` to turn that log on: `light` for a normal play session, `heavy` only when a developer asks. As in
   alpha93, the default install has no RAX config file, so every fix is on and every debug
   log is off. The README documents each file and every key. **The game may crash more often
   while a log is on,** so turn one on only for a test, and off again directly after it.
@@ -162,6 +168,9 @@ both on by default:
   the game's map-streaming list, to trace a crash in map streaming.
 - **Begone (optional test mod)** no longer logs every spell cast. It logs casts only when a
   `settings.json` turns that on.
+- **OOO_REFRFix (optional, for saves started on an older alpha)** writes no log unless a
+  `settings.json` turns it on. The alphas logged every spell cast. It also no longer moves
+  you to the wrong door inside Narind and Blood Clot Cave.
 
 RAX still needs **"UE4SS new" (v3.0.1-1164)**.
 
@@ -203,7 +212,10 @@ fits the OOO camps to the Remastered ground:
 - **Seran Camp:** soil and no grass under the OOO tents and bedrolls, the plants
   that grew inside a tent are gone, and a floating rock sits on the ground. The
   slave guards' bedroll, sack and stool move off the steep hillside to the other
-  side of the slave pen, and NPCs no longer walk into the cliff beside the pen.
+  side of the slave pen, and NPCs no longer walk into the cliff beside the pen. The
+  Argonian prisoners now stay inside the pen. Before, they could stand outside the fence
+  when you arrived. Once you free them, they now reach Deep Cover Cave and go inside.
+  Before, they got stuck on the rocks at the entrance.
 
 ### Dungeons
 
@@ -220,6 +232,11 @@ All 17 OOO dungeons are rebuilt:
 - **Cehani:** the ground meets the paving at the entrance, so the Bosmer rangers of the
   Smoke Hole camp no longer get stuck there, and they go inside to fight. The treasury
   chest sits on its shelf.
+- **Narind:** the ground under the entrance is raised, so the enemies there no longer end
+  up under the floor. A boulder no longer stands in the arch, and a rock no longer comes
+  up through the stairs.
+- **Yeleri:** two plants that were buried in a rock stand clear, and five floating rocks
+  sit in the ground.
 - **Arondar and Barastas:** the Sylvan enemies start inside the ruins. Many started far
   above them, outside the walls.
 - **Gloom Way Cave:** a missing campfire burns, an oversized bonfire is now a glowing
@@ -230,7 +247,8 @@ All 17 OOO dungeons are rebuilt:
   now low fires.
 - **Drowned Hopes Cave:** two leftover base-game traps, whose planks penned in the
   Argonians, are gone.
-- **Deep Cover Cave:** two bedrolls move out of the mud and the rock.
+- **Deep Cover Cave:** two bedrolls move out of the mud and the rock, and the ground at the
+  cave mouth is raised, so NPCs can reach the door.
 - **Red Gill Cave:** the campfire burns you from both sides, not only from the east.
 
 ### NPC navigation

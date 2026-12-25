@@ -28,6 +28,7 @@ A release is a directory tree the user merges into their `Oblivion Remastered\` 
 | `OptionalPatches/OOO_OOMC_Compatibility_Patch.esp` | Compatibility for **OOMC** ([Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992)). |
 | `OptionalPatches/OOO_UORP.esp` | Compatibility for the Unofficial Oblivion Remaster Patch. |
 | `OptionalPatches/OOO_UnlimitedRingsReduxPatch.esp` | Compatibility for the Unlimited Rings Redux mod. |
+| `OptionalPatches/OOO_NoSeducers.esp` | Keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Load it below `Oscuro's_Oblivion_Overhaul.esp`. |
 | `OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini` | SyncMap copy for Deluxe-edition users. The alphas pointed some sets at Deluxe Edition models here; from beta1 those sets have their own models and the file is the same as the standard one. |
 | `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json` | Per-record-type JSON exports (ACTI, ALCH, AMMO, ARMO, BOOK, CELL, CELLMAP, CLAS, CLOT, CONT, CREA, DIAL, DOOR, ENCH, FACT, INGR, KEY, MISC, NPC_, QUST, SCPT, SGST, SLGM, SPELL, WEAP). Consumed by **MagicLoader** at game launch. |
 | `SyncMap/Oscuro's_Oblivion_Overhaul.ini` | TES4 FormID → UE5 SoftObjectPath mappings consumed by **TesSyncMapInjector** at load time. |
@@ -57,8 +58,8 @@ From alpha92, these are **not installed by default**. They ship under `alpha92_t
 | Mod | What it does |
 |-----|--------------|
 | `Begone/` | Test recording and debugging. It hides nothing now (the map paks carry that), and it logs a spell cast only when a `settings.json` turns that on. |
-| `OOO_REFRFix/` | Fixes spawn / placement deltas for OOO references (`Scripts/spawn_deltas.lua`). |
-| `logging/light/`, `logging/heavy/` (settings files only, outside `Binaries/`) | Two ready-made sets of log settings for RAX (`spawnlog.json`, `streamwatch.json`, and in `heavy/` also `equipwatch.json`) and Begone (`settings.json`). Copy one file into the installed `Mods/RAX/` or `Mods/Begone/` to turn that log on: `light/` for a normal play session, `heavy/` only when a developer asks. |
+| `OOO_REFRFix/` | Fixes spawn / placement deltas for OOO references (`Scripts/spawn_deltas.lua`). It writes a log only when a `settings.json` turns that on. |
+| `logging/light/`, `logging/heavy/` (settings files only, outside `Binaries/`) | Two ready-made sets of log settings for RAX (`spawnlog.json`, `streamwatch.json`, and in `heavy/` also `equipwatch.json`), Begone and OOO_REFRFix (`settings.json` each). Copy one file into the installed folder of that mod under `Mods/` to turn that log on: `light/` for a normal play session, `heavy/` only when a developer asks. |
 
 The game may crash more often while a log is on: `READ-FIRST-logging-warning.txt` in the folder says how to use them safely.
 

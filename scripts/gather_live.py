@@ -58,6 +58,9 @@ States in the plan:
     orphan             release ~mods/ pak NOT in ship-list and with no live source
                        (e.g. renamed-away BGlass*/RGlass*) -- deletion candidate
     missing-from-live  ship-list entry the tracker promises but live ~mods/ lacks
+    not-staged         optional plugin that is installed but not in release/ yet:
+                       copied only when --only names the file (it can be a test
+                       version)
     skipped-managed    the non-Deluxe SyncMap ini (owned by sync_syncmap.py)
 
 SyncMap redirect (the one exception to same-path sourcing):
@@ -171,11 +174,17 @@ REDIRECTS = {
     f"{_OPT}/OOO_UnlimitedRingsReduxPatch.esp":
         f"{_DATA}/OOO_UnlimitedRingsReduxPatch.esp",
     f"{_OPT}/OOO_UORP.esp": f"{_DATA}/OOO_UORP.esp",
+    f"{_OPT}/OOO_NoSeducers.esp": f"{_DATA}/OOO_NoSeducers.esp",
     # Begone config: live uses a version-stamped filename; repo keeps the plain
     # name. Track the current (v3) live file.
     f"{_BEGONE_CFG}/OscurosOblivionOverhaul.json":
         f"{_BEGONE_CFG}/OscurosOblivionOverhaul.v3.json",
 }
+
+# Optional plugins of the release. One that is installed but not in release/ yet
+# can be a test version, so it is only reported (state not-staged) until --only
+# names the file.
+OPTIONAL_PLUGINS = {r for r in REDIRECTS if r.startswith(f"{_OPT}/") and r.endswith(".esp")}
 
 # Optional, manually deployed mods ship under release/OblivionRemastered/
 # alphaNN_test_optional/ with their install tree intact beneath it. A file there is
@@ -526,6 +535,7 @@ def gather(game_root: Path, apply: bool, shiplist: dict,
         "missing-from-live": 0,
         "skipped-managed": 0,
         "held-back": 0,
+        "not-staged": 0,
     }
     shiplist_stems = set(shiplist.values())
     release_rels: set[str] = set()
@@ -601,7 +611,19 @@ def gather(game_root: Path, apply: bool, shiplist: dict,
             counts["stale-mtime"] += 1
         entries.append(entry)
 
-    # Pass 2: ship-list paks not yet present in release/ (additions / alarms).
+    # A new optional plugin joins the additions only when --only names it exactly.
+    named = {g.lower() for g in only or ()}
+    for rel_str in sorted(OPTIONAL_PLUGINS - release_rels):
+        name = rel_str.rsplit("/", 1)[1]
+        if not source_for(PurePosixPath(rel_str), game_root).is_file():
+            continue
+        if named & {name.lower(), rel_str.lower()}:
+            shiplist = {**shiplist, rel_str: name}
+        else:
+            counts["not-staged"] += 1
+            entries.append({"rel": rel_str, "state": "not-staged"})
+
+    # Pass 2: ship-list files not yet present in release/ (additions / alarms).
     for rel_str in sorted(set(shiplist) - release_rels):
         rel = PurePosixPath(rel_str)
         src = source_for(rel, game_root)
@@ -649,8 +671,8 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           f"{len(provenance['creature'])} creature paks")
     print(f"{'STATE':<18} {'PATH'}")
     print("-" * 72)
-    order = {"added": 0, "updated": 1, "missing-from-live": 2, "orphan": 3,
-             "stale-mtime": 4, "no-source": 5, "skipped-managed": 6}
+    order = {"added": 0, "updated": 1, "not-staged": 2, "missing-from-live": 3,
+             "orphan": 4, "stale-mtime": 5, "no-source": 6, "skipped-managed": 7}
     for e in sorted(entries, key=lambda x: (order.get(x["state"], 9), x["rel"])):
         if e["state"] == "up-to-date":
             continue
@@ -662,6 +684,9 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
         elif e["state"] in ("updated", "stale-mtime"):
             line += (f"\n{'':<18} {human(e['old_size'])} -> {human(e['new_size'])}"
                      f"   ({e['old_mtime']} -> {e['new_mtime']})")
+        elif e["state"] == "not-staged":
+            line += (f"\n{'':<18} installed, not in release/. When this version is final: "
+                     f"--apply --only {e['rel'].rsplit('/', 1)[1]}")
         elif e["state"] == "orphan" and e.get("cofile"):
             line += f"\n{'':<18} + co-file {e['cofile']}"
         print(line)
@@ -677,7 +702,8 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           f"missing-from-live: {counts['missing-from-live']}   "
           f"no-source: {counts['no-source']}   "
           f"skipped-managed: {counts['skipped-managed']}"
-          + (f"   held-back: {counts['held-back']}" if counts["held-back"] else ""))
+          + (f"   held-back: {counts['held-back']}" if counts["held-back"] else "")
+          + (f"   not-staged: {counts['not-staged']}" if counts["not-staged"] else ""))
 
     if counts["missing-from-live"]:
         print("\nALARM: ship-list paks the tracker promises but live ~mods/ lacks "

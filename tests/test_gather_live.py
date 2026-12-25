@@ -1,7 +1,10 @@
 """gather_live.py ship-list sources and default tag."""
 import importlib.util
 import json
+import os
 from pathlib import Path
+
+import pytest
 
 _SPEC = importlib.util.spec_from_file_location(
     "gather_live", Path(__file__).resolve().parent.parent / "scripts" / "gather_live.py")
@@ -93,6 +96,74 @@ def test_stale_creature_tracker_falls_back_when_collect_fails(tmp_path, monkeypa
     stems = gather_live.parse_creature_pak_stems(_write(tmp_path, TRACKER))
     assert stems == {"SnowLeopardCreature", "GolemCreatures"}
     assert "no collector" in capsys.readouterr().err
+
+
+@pytest.fixture
+def trees(tmp_path, monkeypatch):
+    """Empty release and game trees, and a writer for files in them."""
+    release, game = tmp_path / "release", tmp_path / "game"
+    release.mkdir()
+    game.mkdir()
+    monkeypatch.setattr(gather_live, "RELEASE_ROOT", release)
+
+    def put(root, rel, text, age=0):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+        os.utime(p, (1_800_000_000 - age, 1_800_000_000 - age))
+        return p
+    return release, game, put
+
+
+NOSED = "Content/Dev/ObvData/Data/OptionalPatches/OOO_NoSeducers.esp"
+NOSED_LIVE = "Content/Dev/ObvData/Data/OOO_NoSeducers.esp"
+
+
+def test_optional_plugin_that_does_not_exist_yet_is_silent(trees):
+    _, game, _ = trees
+    entries, counts = gather_live.gather(game, apply=False, shiplist={})
+    assert entries == [] and not any(counts.values())
+
+
+def test_new_optional_plugin_is_reported_but_not_copied(trees):
+    """An installed plugin can be a test version, so a plain --apply leaves it out."""
+    release, game, put = trees
+    put(game, NOSED_LIVE, "test version")
+    for only in (None, ["*.esp"]):
+        entries, counts = gather_live.gather(game, apply=True, shiplist={}, only=only)
+        assert [(e["rel"], e["state"]) for e in entries] == [(NOSED, "not-staged")]
+        assert counts["not-staged"] == 1 and counts["added"] == 0
+    assert not (release / NOSED).exists()
+
+
+def test_new_optional_plugin_is_staged_when_named(trees):
+    release, game, put = trees
+    put(game, NOSED_LIVE, "final")
+    _, counts = gather_live.gather(game, apply=True, shiplist={}, only=["ooo_noseducers.esp"])
+    assert counts["added"] == 1 and counts["not-staged"] == 0
+    assert (release / NOSED).read_text(encoding="utf-8") == "final"
+
+
+def test_staged_optional_plugin_is_refreshed_like_the_others(trees):
+    release, game, put = trees
+    put(release, NOSED, "final 1", age=60)
+    put(game, NOSED_LIVE, "final 2")
+    _, counts = gather_live.gather(game, apply=True, shiplist={})
+    assert counts["updated"] == 1 and (release / NOSED).read_text(encoding="utf-8") == "final 2"
+
+
+def test_report_names_a_new_optional_plugin_and_how_to_stage_it(trees, capsys):
+    _, game, put = trees
+    prov = {k: set() for k in ("item", "map", "exterior", "creature")}
+
+    def report():
+        entries, counts = gather_live.gather(game, apply=False, shiplist={})
+        gather_live.print_report(entries, counts, False, prov, [])
+        return capsys.readouterr().out
+    assert "not-staged" not in report()
+    put(game, NOSED_LIVE, "x")
+    out = report()
+    assert "not-staged: 1" in out and "--only OOO_NoSeducers.esp" in out
 
 
 CAMPS = {"_comment": "x", "WestKvatch": {"paint": {}}, "Marlek": {"landscape_ops": []},

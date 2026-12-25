@@ -38,7 +38,14 @@ Pipeline for each set (under ``work/pakset/<name>/``):
               (c) package-store entry of every package (``retoc list --store``) equal;
               (d) ``retoc unpack`` of the merged set equals the union of the
                   inputs' unpacks, file for file, byte for byte (skip: --quick);
-              (e) ``retoc verify``.
+              (e) ``retoc verify``;
+              (f) one container ID in all three places: the .utoc header, the
+                  header chunk's ID and the header chunk's body. The engine takes
+                  the ID from the .utoc and looks up the header chunk under it. When
+                  they differ it mounts the set with an empty header and logs no
+                  error; in game the ground was wrong and it crashed (2026-12-24).
+                  retoc does not compare the IDs, so (a) to (e) all passed on those
+                  sets. ``problems()`` repeats (f) on the built files.
 Then across the sets: no chunk in two sets, and together they hold every chunk of
 every release container.
 
@@ -107,6 +114,10 @@ GROUPS = {
     "OOO_Items_P": re.compile(r"(Items|Materials|Activators)$|^OOOWallNotices$"),
     "OOO_Creatures_P": re.compile(r"Creatures?$|^OOOWispColours$"),
 }
+# Item sets that ItemClone renamed (2026-06-12): old name -> the set that replaced it.
+# ItemClone dist/ still holds the old paks, and their names fit the items rule, so
+# one in release/ stops the build (user, 2026-12-24: "Don't pack both").
+REPLACED = {"BGlass": "BlueGlass", "RGlass": "Drakefired"}
 OLD_PAKS = "old_pak_files.txt"      # archive root: loose paks an upgrade deletes
 UNPACK_JOBS = 4                    # retoc processes at a time for one set
 LIST_RE = re.compile(r"^(\S+)\s+([0-9a-f]{24})\s+(\S+)\s*(.*)$")
@@ -189,16 +200,101 @@ def build_header(cid: bytes, pids: list[bytes], entries: list[tuple[list[bytes],
             + b"".join(pids) + struct.pack("<i", len(store)) + store + HEADER_TAIL)
 
 
+def city_hash64(s: bytes) -> int:
+    """CityHash64 (Google CityHash 1.1, the version in Unreal) for 8 to 64 bytes."""
+    m64 = (1 << 64) - 1
+    k0, k1, k2 = 0xC3A5C85C97CB3127, 0xB492B66FBE98F273, 0x9AE16A3B2F90404F
+    n = len(s)
+    if not 8 <= n <= 64:
+        raise ValueError(f"{n} bytes")
+    mul = k2 + n * 2
+
+    def at(i: int) -> int:
+        return int.from_bytes(s[i:i + 8], "little")
+
+    def rot(v: int, r: int) -> int:
+        v &= m64
+        return (v >> r) | (v << (64 - r)) & m64
+
+    def mix(v: int) -> int:
+        v &= m64
+        return v ^ (v >> 47)
+
+    def swap(v: int) -> int:
+        return int.from_bytes((v & m64).to_bytes(8, "little"), "big")
+
+    def join(u: int, v: int) -> int:
+        a = mix(((u ^ v) & m64) * mul)
+        return mix(((v ^ a) & m64) * mul) * mul & m64
+
+    if n <= 16:
+        a, b = at(0) + k2, at(n - 8)
+        return join(rot(b, 37) * mul + a, (rot(a, 25) + b) * mul)
+    if n <= 32:
+        a, b, c, d = at(0) * k1, at(8), at(n - 8) * mul, at(n - 16) * k2
+        return join(rot(a + b, 43) + rot(c, 30) + d, a + rot(b + k2, 18) + c)
+    a, b, c, d = at(0) * k2, at(8), at(n - 24), at(n - 32)
+    e, f, g, h = at(16) * k2, at(24) * 9, at(n - 8), at(n - 16) * mul
+    u = rot(a + g, 43) + (rot(b, 30) + c) * 9
+    v = ((a + g & m64) ^ d) + f + 1
+    w = swap((u + v) * mul) + h
+    x = rot(e + f, 42) + c
+    y = (swap((v + w) * mul) + g) * mul
+    z = e + f + c
+    a = swap((x + z) * mul + y) + b
+    return (mix((z + a) * mul + d + h) * mul + x) & m64
+
+
 def container_id(name: str) -> bytes:
-    """Stable 64-bit container ID for the merged set (any unique value works: the
-    engine reads it from the .utoc, and the header chunk is keyed by it)."""
-    return hashlib.sha1(f"OOO pak set {name}".encode()).digest()[:8]
+    """The container ID that ``retoc pack-raw`` writes in the header of ``<name>.utoc``:
+    CityHash64 of the lower-case file name in UTF-16LE, as Unreal's FIoContainerId.
+    retoc takes no ID as input, and the engine looks up the header chunk under the
+    .utoc's ID, so the merged header must carry this value and no other (gate f)."""
+    try:
+        return city_hash64(name.lower().encode("utf-16-le")).to_bytes(8, "little")
+    except ValueError:
+        sys.exit(f"{name}: a pak set name must have 4 to 32 characters")
+
+
+def id_fault(utoc: Path) -> str | None:
+    """Gate (f): why the engine cannot use this container's header, or None when the
+    .utoc, the header chunk's ID and the header chunk's body hold one container ID."""
+    try:
+        toc = utoc.read_bytes()
+        head, n = struct.unpack_from("<2I", toc, 20)
+        (block_size,) = struct.unpack_from("<I", toc, 44)
+        (toc_id,) = struct.unpack_from("8s", toc, 56)
+        seeds, _, overflow = struct.unpack_from("<IQI", toc, 84)
+        ids = [struct.unpack_from("12s", toc, head + 12 * i)[0] for i in range(n)]
+        found = [i for i, c in enumerate(ids) if c[11] == 6]
+        if len(found) != 1:
+            return f"{len(found)} container header chunks, expected 1"
+        spans = head + 12 * n                              # per chunk: 5-byte offset, 5-byte length
+        blocks = spans + 10 * n + 4 * (seeds + overflow)   # per block: file offset (5), sizes (3 + 3), method
+        offset = int.from_bytes(struct.unpack_from("5s", toc, spans + 10 * found[0])[0], "big")
+        (block,) = struct.unpack_from("12s", toc, blocks + 12 * (offset // block_size))
+        if block[11]:
+            return "the container header chunk is compressed, its ID cannot be read"
+        with open(utoc.with_suffix(".ucas"), "rb") as f:
+            f.seek(int.from_bytes(block[:5], "little") + offset % block_size)
+            sig, _, body_id = struct.unpack("<II8s", f.read(16))
+    except (OSError, struct.error) as e:
+        return f"container not readable ({e})"
+    if sig != HEADER_SIG:
+        return "no container header where the .utoc points"
+    if ids[found[0]] != toc_id + bytes.fromhex("00000006") or body_id != toc_id:
+        return (f"container IDs differ (.utoc {toc_id.hex()}, header chunk {ids[found[0]].hex()}, "
+                f"header body {body_id.hex()}): the engine would mount it with an empty header")
+    return None
 
 
 # ---------------------------------------------------------------------- steps
 
 def group_of(stem: str) -> str:
     """The pak set that holds this loose container."""
+    for old, new in REPLACED.items():
+        if stem.startswith(old):
+            sys.exit(f"{stem}: replaced by {new}{stem.removeprefix(old)}; delete its files from release/")
     hits = [name for name, rule in GROUPS.items() if rule.search(stem)]
     if len(hits) != 1:
         sys.exit(f"{stem}: matches {hits or 'no'} pak group; add a rule to GROUPS")
@@ -352,6 +448,10 @@ def gates(utocs: list[Path], merged_utoc: Path, root: Path, deep: bool, report: 
     ok &= verified
     report["gate_verify"] = {"passed": verified}
     print(f"  gate verify  {'PASS' if verified else 'FAIL'}")
+    fault = id_fault(merged_utoc)
+    ok &= fault is None
+    report["gate_ids"] = {"passed": fault is None, "fault": fault}
+    print(f"  gate ids     {'FAIL: ' + fault if fault else 'PASS'}")
     return ok
 
 
@@ -378,8 +478,10 @@ def cross_gate(report: dict) -> bool:
 # ------------------------------------------------------- player install tree
 
 def problems() -> list[str]:
-    """Why the built sets cannot ship: not built, gates not all passed, or a release
-    container changed since the build. Empty when they are current."""
+    """Why the built sets cannot ship: not built, gates not all passed, container IDs
+    that differ, or a release container changed since the build. Empty when they are
+    current. The IDs are read from the files: a report from before gate (f) says
+    "passed" for a set that fails it."""
     out = []
     for name in GROUPS:
         rep = WORK / name / "report.json"
@@ -389,6 +491,9 @@ def problems() -> list[str]:
         r = json.loads(rep.read_text(encoding="utf-8"))
         if not (r.get("passed") and r.get("deep")):
             out.append(f"{name}: its last build did not pass every gate")
+        fault = id_fault(WORK / name / "out" / f"{name}.utoc")
+        if fault:
+            out.append(f"{name}: {fault}")
         now, then = input_hashes(inputs(name)), r.get("input_sha256", {})
         changed = sorted({Path(f).stem for f in set(now) | set(then) if now.get(f) != then.get(f)})
         if changed:

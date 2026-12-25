@@ -3,15 +3,15 @@
 > **First time?** Install the [dependencies](dependencies.md) (Oblivion Remastered, UE4SS, MagicLoader, TesSyncMapInjector) before installing OOORF.
 
 > **Upgrading from alpha91 or earlier:** install "UE4SS new" (see
-> [dependencies](dependencies.md)) **before** you install alpha92. Install the
-> UE4SS update and the alpha92 archive together. The alpha92 `RAX` DLL is not
-> safe on the old UE4SS, and the old `RAX` DLL is not safe on the new UE4SS.
+> [dependencies](dependencies.md)) **before** you install beta1. Install the
+> UE4SS update and the beta1 archive together. The beta1 `RAX` DLL is not
+> safe on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
 >
 > alpha91 also installed `Begone` and `OOO_REFRFix` into `…\Binaries\Win64\ue4ss\Mods\`
-> by default. alpha92 does not: they are optional test mods under
-> `alpha92_test_optional\`. Installing over alpha91 does **not** remove the old
+> by default. Beta1 does not: they are optional test mods in the folder
+> `alpha92_test_optional\`, which keeps its old name. Installing over alpha91 does **not** remove the old
 > copies. Delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them; to
-> use them, copy the alpha92 versions in from `alpha92_test_optional\`.
+> use them, copy the beta1 versions in from `alpha92_test_optional\`.
 
 > **Upgrading from an alpha to beta1:** delete the old OOO paks from
 > `…\Content\Paks\~mods\` before you install. Beta1 has three pak sets
@@ -38,13 +38,15 @@ Download the latest `.7z` from the [GitHub Releases page](https://github.com/dev
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
-It also holds two ready-made sets of log settings for RAX and Begone, `logging\light\` and `logging\heavy\`. Neither mod needs them: copy one file from a set into the installed `…\Mods\RAX\` or `…\Mods\Begone\` only to turn that log on. Use `light\` for a normal play session, and `heavy\` only when a developer asks. What each file records, and the rules for a safe test: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
+It also holds two ready-made sets of log settings for RAX, Begone and OOO_REFRFix, `logging\light\` and `logging\heavy\`. No mod needs them: copy one file from a set into the installed folder of that mod under `…\Mods\` only to turn that log on. Use `light\` for a normal play session, and `heavy\` only when a developer asks. What each file records, and the rules for a safe test: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax).
 
 ### Optional patches
 
 To enable any OptionalPatch, **drag the relevant `.esp` from `…\Data\OptionalPatches\` up into `…\Data\`** so the engine sees it. Repeat for each you want.
 
 On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 there is no SyncMap file to swap: the one in `…\Data\OptionalPatches\SyncMap - DeluxeEdition\` is the same as the installed one.
+
+`OOO_NoSeducers.esp` keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
 
 ## Install — manual
 
