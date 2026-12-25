@@ -140,7 +140,7 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 
 ## 7. Next steps, in order
 
-**Steps 1 to 7 are done, except the date placeholders of the website. Step 8 is left.** The commands are in `docs/release-process.md`, "Phase 3 - publish". Do not run `release.py beta1` again: the tag exists. Commits after the tag sit on branch `docs/beta1-built`, so local `main` is exactly the release.
+**Steps 1 to 7 are done, except the date placeholders of the website. Step 8 is left.** The commands are in `docs/release-process.md`, "Phase 3 - publish". Do not run `release.py beta1` again: the tag exists. Commits after the tag sit on branch `docs/beta1-built`, so local `main` is exactly the release. **The final notes are on that branch, not in the tag** (`ed20421`: the 149 creatures paragraph; user, 2026-12-25: "add the 149 creatures text to the release notes"). Merge it into `main` before the push, and give `gh release create` that notes file. The website has the same words (devnull `beta1-pages` `60edac4`).
 
 1. Gather the Seran pen fix: `gather_live.py --tag beta1`, read it, then `--apply`. Check the Begone hash (section 5).
 2. Watch for 3b. When the user confirms it: gather, check the plugin, change the texts (3c).
