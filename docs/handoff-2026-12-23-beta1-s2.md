@@ -12,7 +12,7 @@ Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only f
 
 | Part | State |
 |---|---|
-| **The release** | **Built on this PC on 2026-12-24 at 23:52, nothing pushed or published.** User: "fix the texts, merge, and build the final beta1." Commit `06e2a8e`, tag `beta1` (local `main`), `dist/beta1.7z`: 1,423,627,598 bytes, 64 files, SHA-256 `14367685ea16a95416b48adb9f4d2ed079d3b42b300fd8ab199ef1a377e94292`. All 64 files are byte for byte those of the third test download that passed in game. Notes: `docs/per-release/beta1.md` (98,801 characters, under GitHub's limit of 125,000). Left: the website's date placeholders, then publishing on the user's word (section 7, step 8) |
+| **The release** | **Published on GitHub on 2026-12-25 at 01:11, marked as Latest.** User: "fixed your wording. commit and publish beta1". Tag `beta1` = `06e2a8e`, `main` pushed at `eed03aa`. Asset `beta1.7z`: 1,423,627,598 bytes, 64 files, SHA-256 `14367685ea16a95416b48adb9f4d2ed079d3b42b300fd8ab199ef1a377e94292`; GitHub reports the same checksum. All 64 files are byte for byte those of the third test download that passed in game. The release text is `docs/per-release/beta1.md` on `main`, which is newer than the copy in the tag |
 | Installed files gathered into `release/` | Done 2026-12-24 03:40, with the Seducer; the final main plugin and `OOO_NoSeducers.esp` at 10:20 (section 9). A re-check finds nothing to add or update |
 | SyncMap, two variants | **Done** 2026-12-24, the four Seducer rows are on, no drift (section 4) |
 | Pak sets `OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P` | Built 2026-12-24 from the full gather: Maps 49 containers, Items 94, Creatures 14 with the Seducer. All file checks pass. **The first build failed in game (2026-12-24 10:42); rebuilt at 11:03 with the fix `7549439`. Maps and items passed in game on 2026-12-24 (12:33 to 12:58); creatures (the Seducer) passed at 22:22.** Rebuilt at 15:35 with the fixed Gloom Way: only `OOO_Maps_P` changed, by one chunk. Out of date as soon as a pak file is gathered |
@@ -140,7 +140,7 @@ ROCKDOUBLE-T1: do three rocks that OOO moved show twice? Not tested. Steps: MapC
 
 ## 7. Next steps, in order
 
-**Steps 1 to 7 are done, except the date placeholders of the website. Step 8 is left.** The commands are in `docs/release-process.md`, "Phase 3 - publish". Do not run `release.py beta1` again: the tag exists. Commits after the tag sit on branch `docs/beta1-built`, so local `main` is exactly the release. **The final notes are on that branch, not in the tag** (`ed20421`: the 149 creatures paragraph; user, 2026-12-25: "add the 149 creatures text to the release notes"). The user then reworded the opening of the main changes, and the notes now name all three new RAX fixes: torso, slot, pairing (user: "You left out two of the three new RAX game fixes."). Edit the highlights file and the built notes together. Merge it into `main` before the push, and give `gh release create` that notes file. The website has the same words (devnull `beta1-pages` `60edac4`).
+**All steps are done but the last part of step 8: the Spawn Danger data.** Steps: devnull `docs/OOO/OBR/CONTRIBUTING.md`. Do not run `release.py beta1` again: the tag exists and is public. A fix after the release is a patch release (`docs/release-process.md`, "Patch releases").
 
 1. Gather the Seran pen fix: `gather_live.py --tag beta1`, read it, then `--apply`. Check the Begone hash (section 5).
 2. Watch for 3b. When the user confirms it: gather, check the plugin, change the texts (3c).
