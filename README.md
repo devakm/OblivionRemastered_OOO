@@ -6,6 +6,8 @@
 
 Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
 
+**Upgrading from an alpha to beta1:** delete the old OOO paks from `…\Content\Paks\~mods\` before you install. An old map pak left in place can win over the new one. The archive lists them in `old_pak_files.txt`, and [Upgrading from an alpha](docs/installation.md#upgrading-from-an-alpha) has the steps.
+
 Install steps: [`docs/installation.md`](docs/installation.md). What the archive contains: [`docs/overview.md`](docs/overview.md).
 
 ## Dependencies
@@ -28,7 +30,7 @@ These are the runtime components a player installs separately. **None of them ar
 #### Easy setup
 
 1. Install "UE4SS new" (see *Required* above).
-2. Install the OOORF archive. RAX is in it; there is nothing to copy and nothing to configure.
+2. Install the OOORF archive. From an alpha, delete the old OOO paks first (see *Downloading a release* above). RAX is in the archive; there is nothing to copy and nothing to configure.
 3. Start the game once and open `…\Binaries\Win64\ue4ss\UE4SS.log`. Look for these lines:
 
    ```text

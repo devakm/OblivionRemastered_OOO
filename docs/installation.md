@@ -3,15 +3,15 @@
 > **First time?** Install the [dependencies](dependencies.md) (Oblivion Remastered, UE4SS, MagicLoader, TesSyncMapInjector) before installing OOORF.
 
 > **Upgrading from alpha91 or earlier:** install "UE4SS new" (see
-> [dependencies](dependencies.md)) **before** you install alpha92. Install the
-> UE4SS update and the alpha92 archive together. The alpha92 `RAX` DLL is not
-> safe on the old UE4SS, and the old `RAX` DLL is not safe on the new UE4SS.
+> [dependencies](dependencies.md)) **before** you install beta1. Install the
+> UE4SS update and the beta1 archive together. The beta1 `RAX` DLL is not
+> safe on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
 >
 > alpha91 also installed `Begone` and `OOO_REFRFix` into `…\Binaries\Win64\ue4ss\Mods\`
-> by default. alpha92 does not: they are optional test mods under
-> `alpha92_test_optional\`. Installing over alpha91 does **not** remove the old
+> by default. Beta1 does not: they are optional test mods in the folder
+> `alpha92_test_optional\`, which keeps its old name. Installing over alpha91 does **not** remove the old
 > copies. Delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them; to
-> use them, copy the alpha92 versions in from `alpha92_test_optional\`.
+> use them, copy the beta1 versions in from `alpha92_test_optional\`.
 
 > **Upgrading from an alpha to beta1:** delete the old OOO paks from
 > `…\Content\Paks\~mods\` before you install. Beta1 has three pak sets
