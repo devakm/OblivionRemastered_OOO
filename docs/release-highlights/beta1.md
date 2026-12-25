@@ -61,11 +61,11 @@ New art for thirteen groups of OOO creatures that previously used vanilla art:
 - **Snow Leopards** get their own spotted white coat instead of borrowing the
   mountain lion's.
 - **Tundra Wolves** are real wolves with a white winter coat, no longer reskinned dogs.
-- **Arctic Bears** get a cream arctic coat instead of the brown bear's.
+- **Arctic Bears** get a cream arctic coat instead of the black bear's.
 - **Gargoyles** get horns, a stone hide, and eyes that turn to stone when they die.
 - **Hell Hounds** burn: an undead body wrapped in atronach fire, with flames in the
   eye sockets. The new **Greater Hell Hounds** get the same look.
-- **Golems** stop sharing one body: Blood, Ebony, Glass, Gold, Iron, Magma, Mithril,
+- **Golems** stop sharing one look: Blood, Ebony, Glass, Gold, Iron, Magma, Mithril,
   Mud, Silver and Water golems (summons included) each get their own.
 - **Bog Ogres** get their own swamp-worn look, in two variants.
 - **Jaguars** (with Ol' Lurker, Jephre's Shadow and Jephre's Jungle Guardian) get
