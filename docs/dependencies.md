@@ -41,7 +41,9 @@ Get it from <https://www.nexusmods.com/oblivionremastered/mods/32>, under
 installs over an existing UE4SS: overwrite the files.
 
 The **"UE4SS stable"** main file (3.0.1.a) is **not supported** from alpha92.
-OOO's `RAX` mod contains a native DLL built for one exact UE4SS version.
+OOO's `RAX` mod contains a native DLL built for one exact UE4SS version. On
+"stable" it cannot load, and without it the new dungeons do not load. To see
+which one you have, see *Check UE4SS first* in [installation](installation.md).
 
 - Required by **TesSyncMapInjector** (Lua) and by the bundled `RAX` mod (and by the optional `Begone` and `OOO_REFRFix` test mods, if you deploy them).
 

@@ -229,7 +229,12 @@ They are in [i]Data\OptionalPatches[/i]. To use one, move it up into [i]Data[/i]
 Delete the old OOO paks first and read the [url=https://devakm.github.io/devnull/OOO/OBR/install.html]install guide[/url]. A save that left the starter dungeon with an alpha keeps some old outdoor positions.
 
 [b]Is it working?[/b]
-Open [i]OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.log[/i] and look for a line that starts with [i][RAX] build[/i]. If it is missing, you have the wrong UE4SS.[/spoiler]
+Open [i]OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.log[/i] and look for these two lines:
+[list]
+[*][i]Git SHA #5e627997[/i], near the top
+[*][i][RAX] build[/i], further down
+[/list]
+If one is missing, you most likely have the wrong UE4SS. Install the file named [b]"UE4SS new"[/b] over it. Do not go by the version number: "stable" says v3.0.1 too.[/spoiler]
 
 [center][img]{{banner-issues}}[/img][/center]
 

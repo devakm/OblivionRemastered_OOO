@@ -4,8 +4,8 @@
 
 > **Upgrading from alpha91 or earlier:** install "UE4SS new" (see
 > [dependencies](dependencies.md)) **before** you install beta1. Install the
-> UE4SS update and the beta1 archive together. The beta1 `RAX` DLL is not
-> safe on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
+> UE4SS update and the beta1 archive together. The beta1 `RAX` DLL cannot
+> load on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
 >
 > alpha91 also installed `Begone` and `OOO_REFRFix` into `…\Binaries\Win64\ue4ss\Mods\`
 > by default. Beta1 does not: they are optional test mods in the folder
@@ -19,6 +19,18 @@
 > ones, and an old map pak left in place can win over the new one. See
 > *Upgrading from an alpha* below.
 
+## Check UE4SS first
+
+OOORF needs one exact UE4SS: the file **"UE4SS new" (v3.0.1-1164)**, under **Update files** on the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32). That page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load there, and without RAX the new dungeons do not load.
+
+Already have UE4SS? Start the game once, open `…\Binaries\Win64\ue4ss\UE4SS.log`, and look for this line near the top:
+
+```
+UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
+```
+
+Compare the **Git SHA**, not the version number: "stable" says v3.0.1 too. If the SHA is different, install "UE4SS new" over your UE4SS.
+
 ## Get the archive
 
 Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases) or from [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The main file on Nexus has the same game files, without the folder `alpha92_test_optional\` and without the installer picture; `Begone`, `OOO_REFRFix` and the log settings are a separate optional file there. Each release archive's contents mirror the structure of the game install — the `.7z` holds the folder `OblivionRemastered\` and two files that the game does not need: `OOOInstallerFloydian1.jpg` (the installer banner image) and `old_pak_files.txt` (the alpha paks to delete, see *Upgrading from an alpha*).
@@ -28,6 +40,11 @@ You need about 4 GB of free space. An existing save works. You do not need the D
 ## Install — Mod Organizer 2
 
 Mod managers such as Vortex and Mod Organizer 2 should work, but they are not tested and not required. The tested way is *Install — manual* below.
+
+> **Mod Organizer 2: use the main file from Nexus Mods, not the GitHub archive.** MO2 moves every `ue4ss\Mods` folder that it
+> finds in an archive into the `UE4SS\` folder of the mod. The GitHub archive also holds the optional test mods, so MO2 installs
+> `Begone` and `OOO_REFRFix` although you did not choose them. If you installed the GitHub archive with MO2, delete `UE4SS\Begone\`
+> from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old alpha.
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
 2. Select the OOORF `.7z` you downloaded.
@@ -124,7 +141,14 @@ UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
 [Lua] [BB's TesSyncMapInjector v0.1.8] Applying Oscuro's_Oblivion_Overhaul.ini...
 ```
 
-If the first line shows a different Git SHA, you have the wrong UE4SS. If there is no `[RAX] build` line, the RAX DLL did not load.
+If the log looks different:
+
+| What the log shows | What it means | What to do |
+|--------------------|---------------|------------|
+| Another Git SHA | Wrong UE4SS | Install "UE4SS new" over it (see *Check UE4SS first*). |
+| `Failed to load dll <…\RAX\dlls\main.dll> for mod RAX` | Wrong UE4SS: RAX cannot load, so the new dungeons do not load | The same. |
+| No `[RAX] build` line | RAX did not load | Check the Git SHA. If it is right, check that `Mods\RAX\` holds `enabled.txt` and `dlls\main.dll`. |
+| `[BEGONE] This UE4SS is too old`, or many `[BEGONE] ERR timer` lines | Wrong UE4SS. These lines are not the cause of a crash. | Install "UE4SS new" over it. You can also delete `Mods\Begone\`: it is a test tool that you do not need to play. |
 
 MagicLoader is a separate program that runs before the game. It writes its own log at `<game>\MagicLoader\Log.txt`, not the UE4SS log.
 
