@@ -164,9 +164,19 @@ Want the new balance without the new places, quests and people? That is [url=htt
 
 [center][img]{{banner-install}}[/img][/center]
 
+[size=5][color=#FF6B6B][b]Warning: OOORF does not work with "UE4SS stable"[/b][/color][/size]
+[size=3]You need the file named [b]"UE4SS new"[/b] (v3.0.1-1164), under [b]Update files[/b] on the [url=https://www.nexusmods.com/oblivionremastered/mods/32]UE4SS page[/url]. That page tells you to try "stable" first. Do not do that for OOORF: with "stable" the new dungeons do not load, and OOORF's bug fixes are off.
+
+[b]Already have UE4SS? Check it.[/b] The version number does not help, because "stable" says v3.0.1 too. Start the game once with OOORF installed, open [i]OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.log[/i] and look for these two lines:[/size]
+[list]
+[*][size=3][color=#7FD08A][b]Git SHA #5e627997[/b][/color], near the top[/size]
+[*][size=3][color=#7FD08A][b][RAX] build[/b][/color], further down[/size]
+[/list]
+[size=3]If one is missing, install "UE4SS new" over your UE4SS.[/size]
+
 [b]Install these first:[/b]
 [list]
-[*][url=https://www.nexusmods.com/oblivionremastered/mods/32]UE4SS[/url]: the file named [b]"UE4SS new"[/b] (v3.0.1-1164), under Update files. Install it alone or over an older UE4SS. That page tells you to try "stable" first, but OOORF needs this one.
+[*][url=https://www.nexusmods.com/oblivionremastered/mods/32]UE4SS[/url]: the file named [b]"UE4SS new"[/b], alone or over an older UE4SS (see the warning above)
 [*][url=https://www.nexusmods.com/oblivionremastered/mods/1966]MagicLoader[/url]
 [*][url=https://www.nexusmods.com/oblivionremastered/mods/1272]TesSyncMapInjector[/url]
 [/list]
@@ -175,6 +185,7 @@ Want the new balance without the new places, quests and people? That is [url=htt
 [*]Copy the [i]OblivionRemastered[/i] folder from the archive into your game folder and let it merge.
 [*]Open [i]Plugins.txt[/i] in [i]OblivionRemastered\Content\Dev\ObvData\Data[/i] and add this line at the end: [b]Oscuro's_Oblivion_Overhaul.esp[/b] (see the example load order below)
 [*]Run MagicLoader, then start the game.
+[*]Check [i]UE4SS.log[/i] for the two lines in the warning above.
 [/list]
 These steps assume a manual install. Mod managers such as Vortex should work too, but they are not tested and not required.
 
@@ -211,7 +222,7 @@ OOO_DeluxeEdition.esp
 
 The patches that start with OOO_ go last, below the main plugin and below the mod that each one is for.[/spoiler]
 
-[b]Optional plugins, how to install if you played an alpha version, and how to check that it works[/b]
+[b]Optional plugins, and how to install if you played an alpha version[/b]
 [spoiler][b]Optional plugins[/b]
 They are in [i]Data\OptionalPatches[/i]. To use one, move it up into [i]Data[/i] and add it to [i]Plugins.txt[/i] below the main plugin.
 [list]
@@ -226,20 +237,13 @@ They are in [i]Data\OptionalPatches[/i]. To use one, move it up into [i]Data[/i]
 [*][url=https://www.nexusmods.com/oblivionremastered/mods/1667]Shade's Saddlebags[/url]: You will need this to carry all the great loot you find if you survive.
 [/list]
 [b]Coming from an OOORF alpha?[/b]
-Delete the old OOO paks first and read the [url=https://devakm.github.io/devnull/OOO/OBR/install.html]install guide[/url]. A save that left the starter dungeon with an alpha keeps some old outdoor positions.
-
-[b]Is it working?[/b]
-Open [i]OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.log[/i] and look for these two lines:
-[list]
-[*][i]Git SHA #5e627997[/i], near the top
-[*][i][RAX] build[/i], further down
-[/list]
-If one is missing, you most likely have the wrong UE4SS. Install the file named [b]"UE4SS new"[/b] over it. Do not go by the version number: "stable" says v3.0.1 too.[/spoiler]
+Delete the old OOO paks first and read the [url=https://devakm.github.io/devnull/OOO/OBR/install.html]install guide[/url]. A save that left the starter dungeon with an alpha keeps some old outdoor positions.[/spoiler]
 
 [center][img]{{banner-issues}}[/img][/center]
 
 This is a beta. It is feature complete, but only a small group has played it so far, and your reports will help.
 [list]
+[*][b]Before you report a crash or a bug, check your UE4SS[/b] (see the red warning under Install), and send [i]UE4SS.log[/i] with the report.
 [*]The game can crash at the end of loading a save file, most often in the first few loads after you install, because UE4SS is rebuilding its cached changes. Keep trying and the issue will stop after a few attempts. As a general precaution for playing any mods, save often and always keep more than one save.
 [*]At the Strid River and West Kvatch camps, one or two rangers can float a little above their bedrolls. This will be fixed in the next version.
 [/list]
