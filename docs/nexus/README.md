@@ -4,15 +4,23 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 
 | File | Role |
 |------|------|
-| `page.bbcode` | The description. Pictures are written as `[img]{{name}}[/img]`; the upload step replaces each name by its address on Nexus. |
+| `page.bbcode` | The description, exactly as it goes into Nexus, with the real picture addresses. The only copy: edit this file. |
 | `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
 - `tools/prep_images.py` makes the page pictures, the banners and the gallery crops. Its tables name the original and the crop of each picture.
-- `tools/build_preview.py` checks the BBCode and writes `page/preview.html`, a self-contained preview. It reads the working copy in `work/nexus_page/page/`. Copy a change there and here.
-- `tools/build_preview.py --final urls.json` writes `page/page_final.bbcode` with the uploaded picture addresses. This is the text to paste into Nexus.
+- `tools/build_preview.py` checks the BBCode and writes `page/preview.html`, a self-contained preview. It reads the files in this folder.
+
+## Changing the description
+
+1. Edit `docs/nexus/page.bbcode`, for example in Notepad++.
+2. Optional: run `py -3 work/nexus_page/tools/build_preview.py` and open the preview.
+3. Select all, copy, and paste it over the description in the Nexus editor, in its BBCode (source) view. Save.
+
+A new picture: upload it on Nexus first, then put its address in the text and in `urls.json`. Until then, write it as
+`[img]{{name}}[/img]`; the preview tool says that the page is not ready to paste.
 
 ## Archives
 
