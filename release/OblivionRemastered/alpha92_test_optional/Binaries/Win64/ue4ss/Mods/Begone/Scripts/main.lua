@@ -4,7 +4,9 @@
 -- NEVER write, edit, copy, move, or patch any file under that path. Ever.
 -- Violations: 2026-03-14 (Copy-Item), 2026-03-22 (Set-Content in-place patch)
 -- ===========================================================================
--- Begone v1.6.1
+-- Begone v1.6.2
+-- v1.6.2 (2026-12-26): on a UE4SS without the game thread timers (older than December 2025), Begone writes one line that
+-- names the UE4SS to install, and stops. Before, it wrote eight ERR timer lines at each area load.
 -- v1.6.1 (2026-12-23): World.StreamingLevels is read on the game thread only, and never past its end (crash
 -- exe+331b38c). No LoopAsync. The passes after a cell load run one time each, as planned. Before, each one repeated for ever.
 -- v1.6.0 (2026-12-22): cast_hook is off by default, so a release with no settings.json writes no cast
@@ -52,6 +54,13 @@
 --   Add to mods.txt:  Begone : 1
 --   Drop plugin JSON files in  ue4ss\Mods\Begone\Config\  or in the Data path.
 -- -----------------------------------------------------------------------------
+
+-- Without these two functions nothing here can run. A beta1 player took the ERR timer lines for the cause of a crash.
+if not (LoopInGameThreadWithDelay and ExecuteInGameThreadWithDelay) then
+    print('\n[BEGONE] This UE4SS is too old, so Begone is off. Install the file named "UE4SS new" (v3.0.1-1164), under '
+        .. 'Update files on nexusmods.com/oblivionremastered/mods/32. The RAX mod of OOO needs it too.\n')
+    return
+end
 
 -- The In-Game hook and the log analyzers read this path. It is not a setting.
 local LOG_PATH = "C:/Temp/Begone.log"
@@ -317,7 +326,6 @@ local function timerError(err) print("\n[BEGONE] ERR timer: " .. tostring(err)) 
 
 -- Repeats fn on the game thread. fn returns true to stop.
 local function gameLoop(ms, fn)
-    if not LoopInGameThreadWithDelay then return timerError("no LoopInGameThreadWithDelay in this UE4SS, loop is off") end
     local handle
     local made, res = pcall(LoopInGameThreadWithDelay, ms, function()     -- it throws when UE4SS has no tick hook
         local ok, stop = pcall(fn)
@@ -329,7 +337,6 @@ end
 
 -- Runs fn one time on the game thread.
 local function gameOnce(ms, fn)
-    if not ExecuteInGameThreadWithDelay then return timerError("no ExecuteInGameThreadWithDelay in this UE4SS") end
     local made, res = pcall(ExecuteInGameThreadWithDelay, ms, function()
         local ok, err = pcall(fn)
         if not ok then timerError(err) end
@@ -1432,11 +1439,6 @@ local function navStart(reason)
     local gen = NT.gen
     -- Timer in the game thread (UE4SS LoopInGameThreadWithDelay), not LoopAsync: so NavTrace
     -- runs no Lua on the UE4SS async thread (second freeze, README section 9).
-    if not LoopInGameThreadWithDelay then
-        NT.on = false
-        navConsole("NAV ERR label=timer msg=no_LoopInGameThreadWithDelay_NavTrace_does_not_record")
-        return
-    end
     navtrace_recording = true
     NT.handle = LoopInGameThreadWithDelay(NAVTRACE_PERIOD_MS, function()
         if gen ~= NT.gen or not NT.on then return end   -- navStop also cancels the handle

@@ -29,7 +29,7 @@ These are the runtime components a player installs separately. **None of them ar
 
 #### Easy setup
 
-1. Install "UE4SS new" (see *Required* above).
+1. Install "UE4SS new" (see *Required* above). Near the top, its `UE4SS.log` must show `Git SHA #5e627997`. Do not go by the version number: "UE4SS stable" says v3.0.1 too.
 2. Install the OOORF archive. From an alpha, delete the old OOO paks first (see *Downloading a release* above). RAX is in the archive; there is nothing to copy and nothing to configure.
 3. Start the game once and open `…\Binaries\Win64\ue4ss\UE4SS.log`. Look for these lines:
 
@@ -193,6 +193,8 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
+- **UE4SS:** Begone needs "UE4SS new". On an older UE4SS it writes one `[BEGONE]` line to `UE4SS.log` that says so, and stops (from v1.6.2; v1.6.1, in the beta1 archive, wrote `ERR timer` lines at each area load instead).
+- **Mod Organizer 2:** MO2 installs Begone and `OOO_REFRFix` by itself from the GitHub archive, because it moves every `ue4ss\Mods` folder in an archive into the mod. Use the main file from Nexus Mods, or delete the two folders from the mod.
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
 - **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. Begone ships without one (ready-made files are in the `light\` and `heavy\` sets, see *Debug options* above), so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
 - **Defaults:** Installed without a `settings.json`, Begone still writes a small basic log: its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `RESTART` line when you change area, and a `PROBE` line when the loaded interior changes or you go in or out of the water in a water cave. No setting turns that off; delete `Mods\Begone\` after the test. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, use the `light\` set's `settings.json` (`{ "cast_hook": true }`).

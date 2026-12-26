@@ -37,6 +37,23 @@ cp dist/beta1.7z dist/nexus/OOORF_beta1.7z
 
 Then compare the file list and the CRCs (`7z l -slt`) with `dist/<tag>.7z`, and run `7z t` on both.
 
+### A new debugging tools file between two releases
+
+Begone and OOO_REFRFix can get a new version without a new OOORF release. This is the one archive that is not built from
+`dist/<tag>.7z` alone:
+
+1. Copy the new script from MapClone (`ue4ss_mods/`) into `release/OblivionRemastered/alpha92_test_optional/` and commit it, so the
+   next release ships it too.
+2. Copy `work/nexus_page/debugging_tools/` to `work/nexus_page/debugging_tools_<n>/`, replace only that script, and pack it as
+   `dist/nexus/OOORF_<tag>_debugging_tools_<n>.7z`. Never overwrite the file that is on Nexus.
+3. Compare the CRCs with the file it replaces: only the changed scripts may differ.
+
+| File | Change |
+|------|--------|
+| `OOORF_beta1_debugging_tools_2.7z` | Begone v1.6.2: one clear line on an old UE4SS |
+
+The beta1 archive on GitHub keeps Begone v1.6.1.
+
 ## Rules
 
 - The upload, and every change to the live page, needs the user's word.
