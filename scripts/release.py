@@ -24,12 +24,14 @@ For one tag this script does, in order:
      tag) → git tag <tag>.
   7. Build dist/<tag>.7z from the player install tree (work/pakset/install/):
      release/ without *.md and *.records/, with the three pak sets in place
-     of the loose ~mods containers.
+     of the loose ~mods containers. The options folder (Begone, OOO_REFRFix,
+     log settings) goes in dist/<tag>_debugging_tools.7z instead.
 
 If --for-real is passed, additionally:
   8. git push origin main
      git push origin <tag>
-     gh release create <tag> dist/<tag>.7z --title <tag> --notes-file
+     gh release create <tag> dist/<tag>.7z dist/<tag>_debugging_tools.7z
+                            --title <tag> --notes-file
                             docs/per-release/<tag>.md --latest|--prerelease
 
 Without --for-real every external side effect (git push, gh release) is
@@ -710,61 +712,63 @@ def step_commit_and_tag(tag: str, dry: bool) -> None:
     subprocess.run(cmd_tag, cwd=REPO_ROOT, check=True)
 
 
-def step_package(tag: str, dry: bool, only: list[str] | None = None) -> Path:
+def step_package(tag: str, dry: bool, only: list[str] | None = None) -> list[Path]:
     """Step 7 — build dist/<tag>.7z from the player install tree: release/ without
     co-files and .records/, with the merged pak sets in place of the loose
-    containers. With `only` (a --patch delta), the archive holds just those
-    files, at their install paths; a changed container brings its whole set."""
+    containers. The options folder goes in dist/<tag>_debugging_tools.7z.
+    With `only` (a --patch delta), the archive holds just those files, at their
+    install paths; a changed container brings its whole set, and a changed test
+    mod brings the whole debugging tools archive. Returns the archives."""
     print(f"[release] step 7: build dist/{tag}.7z", flush=True)
     install = build_pakset.WORK / "install"
+    tools = build_pakset.WORK / "debugging_tools"
+    with_tools = only is None or any(build_pakset.is_tool(rel) for rel in only)
     if not dry:
-        print(f"  install tree: {build_pakset.stage_install(install)} files", flush=True)
+        print(f"  install tree: {build_pakset.stage_install(install, tools)} files", flush=True)
     sevenz = shutil.which("7z") or shutil.which("7z.exe")
     if not sevenz:
         raise SystemExit("7z not on PATH")
     out = DIST_DIR / f"{tag}.7z"
-    if out.exists() and not dry:
-        out.unlink()
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        sevenz, "a", "-t7z", "-mx=9", "-m0=lzma2", "-ms=on", "-mmt=on",
-        str(out),
-        f"{install.as_posix()}/*",
-    ]
-    cwd = REPO_ROOT
+    what, cwd = f"{install.as_posix()}/*", REPO_ROOT
     if only is not None:
         # Patch: archive exactly the delta files, relative to the install tree so
         # the archive root is the same as a full release (OblivionRemastered/...).
-        only = build_pakset.to_sets(only)
+        only = [rel for rel in build_pakset.to_sets(only) if not build_pakset.is_tool(rel)]
         listfile = DIST_DIR / f"{tag}.filelist.txt"
-        cmd = cmd[:-1] + [f"@{listfile}"]
-        cwd = install
+        what, cwd = f"@{listfile}", install
         print(f"  patch archive: {len(only)} files", flush=True)
         for rel in only:
             print(f"    {rel}", flush=True)
         if not dry:
             listfile.write_text("\n".join(only) + "\n", encoding="utf-8")
-    if dry:
-        print(f"  DRY: {' '.join(cmd)}", flush=True)
-        return out
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-    if r.returncode != 0:
-        sys.stderr.write(r.stdout + r.stderr)
-        raise SystemExit(f"7z exited {r.returncode}")
-    print(f"  → {out} ({out.stat().st_size // (1024*1024)} MiB)", flush=True)
-    return out
+    jobs = [(out, what, cwd)]
+    if with_tools:
+        jobs.append((DIST_DIR / f"{tag}_debugging_tools.7z", f"{tools.as_posix()}/*", REPO_ROOT))
+    for archive, what, cwd in jobs:
+        cmd = [sevenz, "a", "-t7z", "-mx=9", "-m0=lzma2", "-ms=on", "-mmt=on", str(archive), what]
+        if dry:
+            print(f"  DRY: {' '.join(cmd)}", flush=True)
+            continue
+        archive.unlink(missing_ok=True)
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.stderr.write(r.stdout + r.stderr)
+            raise SystemExit(f"7z exited {r.returncode}")
+        print(f"  → {archive} ({archive.stat().st_size:,} bytes)", flush=True)
+    return [archive for archive, _, _ in jobs]
 
 
 def step_publish(tag: str, latest: bool, prerelease: bool,
-                 archive: Path, notes: Path, for_real: bool) -> None:
-    """Step 8 — push tag, create GitHub Release with the .7z attached."""
+                 archives: list[Path], notes: Path, for_real: bool) -> None:
+    """Step 8 — push tag, create GitHub Release with the archives attached."""
     print(f"[release] step 8: publish to GitHub", flush=True)
 
     # Push commit + tag.
     push_main = ["git", "push", "origin", "main"]
     push_tag = ["git", "push", "origin", tag]
     create_args = [
-        "gh", "release", "create", tag, str(archive),
+        "gh", "release", "create", tag, *map(str, archives),
         "--title", tag,
         "--notes-file", str(notes),
     ]
@@ -856,11 +860,11 @@ def main() -> int:
 
     step_commit_and_tag(args.tag, args.dry_run)
 
-    archive_path = step_package(args.tag, args.dry_run, only=delta)
+    archives = step_package(args.tag, args.dry_run, only=delta)
 
     if args.latest or args.prerelease:
         step_publish(args.tag, args.latest, args.prerelease,
-                     archive_path, notes_path, for_real=args.for_real)
+                     archives, notes_path, for_real=args.for_real)
     else:
         print("[release] step 8: skip publish (no --latest / --prerelease specified)",
               flush=True)

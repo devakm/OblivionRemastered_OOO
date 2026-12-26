@@ -94,8 +94,8 @@ When you run `py -3 scripts/release.py alphaNN --latest --for-real`, in order:
 | 4 | For every binary in `release/`, append (or replace) its row in the sibling `<binary>.md` co-file with this tag's SHA + size + GitHub URLs. The `★` marker on each row is recomputed pairwise so it stays correct. | `<binary>.md` updated. |
 | 5 | Diff vs the previous tag's manifest + `.records/` bundles. File-level changes (added / removed / changed paths) plus per-ESP content diff (added / removed / changed records, with leveled-list entry detail and cell ref-count deltas). | `docs/per-release/alphaNN.md` |
 | 6 | `git add -A release/ manifests/ docs/per-release/`, commit (subject = `alphaNN`), tag. | new commit on `main`, tag `alphaNN`. |
-| 7 | Build `dist/alphaNN.7z` from the player install tree `work/pakset/install/`: `release/` without `*.md` co-files and `*.records/`, with the three pak sets in place of the loose containers, plus `old_pak_files.txt`. | `dist/alphaNN.7z` |
-| 8 | (`--for-real` only) `git push origin main`, `git push origin alphaNN`, `gh release create alphaNN dist/alphaNN.7z --title alphaNN --notes-file docs/per-release/alphaNN.md --latest`. | New GitHub Release attached to `alphaNN`. |
+| 7 | Build `dist/alphaNN.7z` from the player install tree `work/pakset/install/`: `release/` without `*.md` co-files and `*.records/`, with the three pak sets in place of the loose containers, plus `old_pak_files.txt`. The options folder `alpha92_test_optional/` (Begone, OOO_REFRFix, log settings) goes in an archive of its own, from beta1.1: Mod Organizer 2 installs every `ue4ss\Mods` folder it finds in an archive. | `dist/alphaNN.7z`, `dist/alphaNN_debugging_tools.7z` |
+| 8 | (`--for-real` only) `git push origin main`, `git push origin alphaNN`, `gh release create alphaNN dist/alphaNN.7z dist/alphaNN_debugging_tools.7z --title alphaNN --notes-file docs/per-release/alphaNN.md --latest`. | New GitHub Release attached to `alphaNN`. |
 
 ## The three run modes — and where the `.7z` becomes inspectable
 
@@ -130,6 +130,7 @@ This commits + tags `alphaNN` and writes `dist/alphaNN.7z`. Nothing is pushed.
 7z l dist/alphaNN.7z                 # list contents — confirm expected paks/ESPs are IN
 7z l dist/alphaNN.7z | findstr /I ".md .records"   # should print NOTHING (metadata must be excluded)
 7z l dist/alphaNN.7z | findstr /I "~mods"          # the three OOO_*_P sets, 9 files, nothing else
+7z l dist/alphaNN.7z | findstr /I "test_optional Begone REFRFix"   # should print NOTHING (they are in _debugging_tools.7z)
 ```
 
 Also eyeball `docs/per-release/alphaNN.md` (the generated notes) and spot-check a couple of new `<binary>.md` co-files. Optionally extract a copy and drop it into a test install to smoke-test in-game.
@@ -141,7 +142,7 @@ The commit, tag, and `.7z` already exist, so the cleanest publish is to run step
 ```powershell
 git push origin main
 git push origin alphaNN
-gh release create alphaNN dist/alphaNN.7z --title alphaNN `
+gh release create alphaNN dist/alphaNN.7z dist/alphaNN_debugging_tools.7z --title alphaNN `
   --notes-file docs/per-release/alphaNN.md --latest
 ```
 

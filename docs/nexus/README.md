@@ -16,7 +16,9 @@ The pictures and the tools that make them are local, in `work/nexus_page/` (not 
 
 ## Archives
 
-Both are built from the published `dist/<tag>.7z`, never from `release/`, and go to `dist/nexus/` (not in git).
+Both are built from the published archives in `dist/`, never from `release/`, and go to `dist/nexus/` (not in git). From beta1.1,
+`release.py` makes the debugging tools archive itself: copy `dist/<tag>_debugging_tools.7z`, and take only the installer picture out
+of the main file. The commands below are for beta1.
 
 | Archive | Contents | Place on Nexus |
 |---------|----------|----------------|
@@ -52,7 +54,7 @@ Begone and OOO_REFRFix can get a new version without a new OOORF release. This i
 |------|--------|
 | `OOORF_beta1_debugging_tools_2.7z` | Begone v1.6.2: one clear line on an old UE4SS |
 
-The beta1 archive on GitHub keeps Begone v1.6.1.
+The beta1 archive on GitHub keeps Begone v1.6.1. beta1.1 has v1.6.2 in `beta1.1_debugging_tools.7z`, with the same files as `OOORF_beta1_debugging_tools_2.7z`.
 
 ## Rules
 

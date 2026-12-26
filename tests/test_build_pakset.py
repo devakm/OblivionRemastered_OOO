@@ -238,7 +238,7 @@ def _tree(tmp_path, monkeypatch):
 def test_stage_install_swaps_loose_containers_for_sets(tmp_path, monkeypatch):
     _tree(tmp_path, monkeypatch)
     dest = tmp_path / "install"
-    bp.stage_install(dest)
+    bp.stage_install(dest, tmp_path / "tools")
     got = {p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file()}
     assert got == {f"{MODS}/{n}{e}" for n in bp.GROUPS for e in bp.PAK_EXTS} | {
         "OblivionRemastered/Content/Dev/ObvData/Data/O.esp", "old_pak_files.txt"}
@@ -254,7 +254,7 @@ def test_changed_input_makes_a_set_stale(tmp_path, monkeypatch):
     (release / MODS / "WargCreature.ucas").write_bytes(b"rebuilt")
     assert [p for p in bp.problems() if "OOO_Creatures_P" in p and "WargCreature" in p]
     with pytest.raises(SystemExit, match="OOO_Creatures_P"):
-        bp.stage_install(tmp_path / "install")
+        bp.stage_install(tmp_path / "install", tmp_path / "tools")
 
 
 def test_new_input_and_failed_or_quick_gates_block_the_install(tmp_path, monkeypatch):
@@ -281,7 +281,7 @@ def test_a_set_built_before_the_id_gate_cannot_ship(tmp_path, monkeypatch):
     (found,) = bp.problems()
     assert found.startswith("OOO_Maps_P: ") and OTHER.hex() in found
     with pytest.raises(SystemExit, match="OOO_Maps_P"):
-        bp.stage_install(tmp_path / "install")
+        bp.stage_install(tmp_path / "install", tmp_path / "tools")
 
 
 def test_patch_files_name_the_whole_set_once():
