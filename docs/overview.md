@@ -49,7 +49,7 @@ Three IoStore pak sets, each a `.pak`, `.ucas` and `.utoc` (nine files):
 
 | Mod | What it does |
 |-----|--------------|
-| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, placed-actor pairing (no second copy of an object that has its own cooked actor), the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap), and the slot fix (an NPC shows the item it wears). Built for "UE4SS new" v3.0.1-1164 only. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
+| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, placed-actor pairing (no second copy of an object that has its own cooked actor), the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap), and the slot fix (an NPC shows the item it wears). Built for "UE4SS new" v3.0.1-1164; it works with UE4SS v4.0.0 too. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ### Optional test mods (separate download)
 
