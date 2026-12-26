@@ -20,7 +20,8 @@ git diff alpha75..alpha90 -- manifests/
 
 The full list lives at [`per-release/`](per-release/). Open any specific release's diff:
 
-- Latest: see [`per-release/beta1.md`](per-release/beta1.md) (the first beta)
+- Latest: see [`per-release/beta1.1.md`](per-release/beta1.1.md) (the game files of beta1; the test mods are a separate download)
+- Before that: see [`per-release/beta1.md`](per-release/beta1.md) (the first beta)
 - Previous: see [`per-release/alpha93.md`](per-release/alpha93.md)
 - Before that: see [`per-release/alpha92.1.md`](per-release/alpha92.1.md) (patch over alpha92: two minor visual fixes, delta-only archive)
 - And: see [`per-release/alpha92.md`](per-release/alpha92.md)
@@ -36,6 +37,7 @@ The full list lives at [`per-release/`](per-release/). Open any specific release
 |---------|---------|---------|
 | `alphaNN` | `alpha37` | Main-line alpha. One per source folder `..._alphaNN`. |
 | `alphaNN.M` | `alpha92.1` | Patch release over `alphaNN`. Its `.7z` holds only the files changed since the previous tag; see *Patch releases* in [`release-process.md`](release-process.md). |
+| `beta1.1` | `beta1.1` | A full install, not a patch: beta1 without the test mods in the main archive. |
 | `alpha00-premerge` | `alpha00-premerge` | The pre-merge snapshot (multiple legacy ESPs side-by-side). Tagged from source folder `..._alpha00_preMerge`. |
 | `alphaNNxxx` | `alpha32nex` | Variant of `alphaNN`. Lives on a `variants/<name>` branch off the parent tag. |
 

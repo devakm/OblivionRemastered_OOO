@@ -66,7 +66,7 @@ Usage:
   py -3 scripts/build_pakset.py --group OOO_Maps_P   # build one set
   py -3 scripts/build_pakset.py --quick              # skip gate (d); not releasable
   py -3 scripts/build_pakset.py --gates-only         # re-run the gates on existing builds
-  py -3 scripts/build_pakset.py --stage              # only make work/pakset/install/
+  py -3 scripts/build_pakset.py --stage              # only make work/pakset/install/ and debugging_tools/
 """
 from __future__ import annotations
 
@@ -119,6 +119,9 @@ GROUPS = {
 # one in release/ stops the build (user, 2026-12-24: "Don't pack both").
 REPLACED = {"BGlass": "BlueGlass", "RGlass": "Drakefired"}
 OLD_PAKS = "old_pak_files.txt"      # archive root: loose paks an upgrade deletes
+# The options folder (Begone, OOO_REFRFix, log settings) ships as an archive of its own from beta1.1. Mod Organizer 2
+# moves every ue4ss/Mods folder in an archive into the mod, so players of beta1 got the test mods without choosing them.
+TOOLS_RE = re.compile(r"^OblivionRemastered/alpha\d+_test_optional/")
 UNPACK_JOBS = 4                    # retoc processes at a time for one set
 LIST_RE = re.compile(r"^(\S+)\s+([0-9a-f]{24})\s+(\S+)\s*(.*)$")
 
@@ -518,26 +521,35 @@ def to_sets(rels: list[str]) -> list[str]:
     return sorted(out)
 
 
-def stage_install(dest: Path) -> int:
-    """Make the tree a player installs: release/ without repo metadata, with the
-    three sets (hard links) in place of the loose containers."""
+def is_tool(rel: str) -> bool:
+    """A file of the options folder: it goes in the debugging tools archive."""
+    return bool(TOOLS_RE.match(rel))
+
+
+def stage_install(dest: Path, tools: Path) -> int:
+    """Make the two trees that ship. dest: what a player installs, release/ without
+    repo metadata and test mods, with the three sets (hard links) in place of the
+    loose containers. tools: the options folder. Returns the file count of dest."""
     bad = problems()
     if bad:
         sys.exit("pak sets are not current, run scripts/build_pakset.py:\n  " + "\n  ".join(bad))
-    if dest.exists():
-        shutil.rmtree(dest)
+    for d in (dest, tools):
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
     n = 0
     files = [(p, p.relative_to(RELEASE).as_posix()) for p in RELEASE.rglob("*") if p.is_file()]
     todo = [(p, rel) for p, rel in files
             if p.suffix != ".md" and p.name != ".gitkeep" and ".records/" not in rel and not is_loose_pak(rel)]
     todo += [(p, f"{MODS_REL}/{p.name}") for name in GROUPS for p in sorted((WORK / name / "out").iterdir())]
     for p, rel in todo:
-        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        out = (tools if is_tool(rel) else dest) / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
         if is_loose_pak(rel):
-            os.link(p, dest / rel)          # the sets are GBs, and only work/ holds them
+            os.link(p, out)                 # the sets are GBs, and only work/ holds them
         else:
-            shutil.copy2(p, dest / rel)     # a link would let an edit here change release/
-        n += 1
+            shutil.copy2(p, out)            # a link would let an edit here change release/
+        n += not is_tool(rel)
     (dest / OLD_PAKS).write_text("\n".join(old_pak_files()) + "\n", encoding="utf-8")
     return n + 1
 
@@ -633,8 +645,8 @@ def main() -> int:
     if a.quick:
         print("--quick: gate (d) skipped, install tree not made")
         return 0
-    n = stage_install(WORK / "install")
-    print(f"install tree: {n} files in {WORK / 'install'}")
+    n = stage_install(WORK / "install", WORK / "debugging_tools")
+    print(f"install tree: {n} files in {WORK / 'install'}; test mods in {WORK / 'debugging_tools'}")
     return 0
 
 

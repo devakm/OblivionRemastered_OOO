@@ -51,9 +51,9 @@ Three IoStore pak sets, each a `.pak`, `.ucas` and `.utoc` (nine files):
 |-----|--------------|
 | `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, placed-actor pairing (no second copy of an object that has its own cooked actor), the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap), and the slot fix (an NPC shows the item it wears). Built for "UE4SS new" v3.0.1-1164 only. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
-### Optional test mods (`OblivionRemastered/alpha92_test_optional/`)
+### Optional test mods (separate download)
 
-From alpha92, these are **not installed by default**. They ship under `alpha92_test_optional/` with their install tree intact (`Binaries/Win64/ue4ss/Mods/...`), so you can deploy them by hand. alpha91 and earlier installed them by default.
+From alpha92, these are **not installed by default**. From beta1.1 they are not in the release archive: they ship in `<release>_debugging_tools.7z`, under `OblivionRemastered/alpha92_test_optional/`, with their install tree intact (`Binaries/Win64/ue4ss/Mods/...`), so you can deploy them by hand. alpha91 and earlier installed them by default.
 
 | Mod | What it does |
 |-----|--------------|

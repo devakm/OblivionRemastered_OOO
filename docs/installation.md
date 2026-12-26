@@ -8,10 +8,10 @@
 > load on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
 >
 > alpha91 also installed `Begone` and `OOO_REFRFix` into `…\Binaries\Win64\ue4ss\Mods\`
-> by default. Beta1 does not: they are optional test mods in the folder
-> `alpha92_test_optional\`, which keeps its old name. Installing over alpha91 does **not** remove the old
+> by default. Beta1 does not: they are optional test mods, from beta1.1 in
+> a separate download (see *Optional test mods*). Installing over alpha91 does **not** remove the old
 > copies. Delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them; to
-> use them, copy the beta1 versions in from `alpha92_test_optional\`.
+> use them, copy in the new versions from that download.
 
 > **Upgrading from an alpha to beta1:** delete the old OOO paks from
 > `…\Content\Paks\~mods\` before you install. Beta1 has three pak sets
@@ -33,7 +33,7 @@ Compare the **Git SHA**, not the version number: "stable" says v3.0.1 too. If th
 
 ## Get the archive
 
-Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases) or from [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The main file on Nexus has the same game files, without the folder `alpha92_test_optional\` and without the installer picture; `Begone`, `OOO_REFRFix` and the log settings are a separate optional file there. Each release archive's contents mirror the structure of the game install — the `.7z` holds the folder `OblivionRemastered\` and two files that the game does not need: `OOOInstallerFloydian1.jpg` (the installer banner image) and `old_pak_files.txt` (the alpha paks to delete, see *Upgrading from an alpha*).
+Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases) or from [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). Both have the same game files; the GitHub archive also holds the installer picture. The test mods `Begone` and `OOO_REFRFix` and the log settings are a separate download in both places. You do not need them to play. Each release archive's contents mirror the structure of the game install — the `.7z` holds the folder `OblivionRemastered\` and two files that the game does not need: `OOOInstallerFloydian1.jpg` (the installer banner image) and `old_pak_files.txt` (the alpha paks to delete, see *Upgrading from an alpha*).
 
 You need about 4 GB of free space. An existing save works. You do not need the Deluxe Edition.
 
@@ -41,10 +41,10 @@ You need about 4 GB of free space. An existing save works. You do not need the D
 
 Mod managers such as Vortex and Mod Organizer 2 should work, but they are not tested and not required. The tested way is *Install — manual* below.
 
-> **Mod Organizer 2: use the main file from Nexus Mods, not the GitHub archive.** MO2 moves every `ue4ss\Mods` folder that it
-> finds in an archive into the `UE4SS\` folder of the mod. The GitHub archive also holds the optional test mods, so MO2 installs
-> `Begone` and `OOO_REFRFix` although you did not choose them. If you installed the GitHub archive with MO2, delete `UE4SS\Begone\`
-> from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old alpha.
+> **Mod Organizer 2 and beta1 from GitHub:** beta1 held the optional test mods in the main archive, and MO2 installed them although you
+> did not choose them, because it moves every `ue4ss\Mods` folder that it finds in an archive into the mod. beta1.1 fixes this: replace
+> beta1 with it. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
+> alpha.
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
 2. Select the OOORF `.7z` you downloaded.
@@ -55,7 +55,7 @@ Mod managers such as Vortex and Mod Organizer 2 should work, but they are not te
 
 ### Optional test mods
 
-`OblivionRemastered\alpha92_test_optional\` holds UE4SS mods that are not installed by default (`Begone`, `OOO_REFRFix`). Their install tree is intact: to enable one, copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `…\Binaries\Win64\ue4ss\Mods\`.
+`Begone` and `OOO_REFRFix` are UE4SS mods for testing. You do not need them to play. From beta1.1 they are a separate download: `<release>_debugging_tools.7z` on GitHub, "OOORF Debugging Tools" on Nexus Mods. Do not install that archive with a mod manager: extract it somewhere, and to enable one mod, copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `…\Binaries\Win64\ue4ss\Mods\`.
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
@@ -74,10 +74,9 @@ On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 t
 1. Open the `.7z` in 7-Zip.
 2. Drag the contents of `OblivionRemastered\` into your `…\Oblivion Remastered\OblivionRemastered\` folder, accepting overwrites.
 3. (Optional) For each patch you want active, move its ESP from `…\Data\OptionalPatches\` up one level into `…\Data\`.
-4. (Optional) To enable a test mod, copy its folder from `…\alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `…\Binaries\Win64\ue4ss\Mods\`.
-5. Open `Plugins.txt` in `OblivionRemastered\Content\Dev\ObvData\Data` and add this line at the end: `Oscuro's_Oblivion_Overhaul.esp` (see *Example load order*). Add each optional patch you moved, below it.
-6. Run MagicLoader, then start the game.
-7. Check the logs after this first launch (see *Verifying the install*).
+4. Open `Plugins.txt` in `OblivionRemastered\Content\Dev\ObvData\Data` and add this line at the end: `Oscuro's_Oblivion_Overhaul.esp` (see *Example load order*). Add each optional patch you moved, below it.
+5. Run MagicLoader, then start the game.
+6. Check the logs after this first launch (see *Verifying the install*).
 
 ### Example load order
 

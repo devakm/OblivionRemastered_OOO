@@ -22,6 +22,8 @@ bp = _load("build_pakset")
 release = _load("release")
 fetch = _load("fetch_binary")
 MODS = "OblivionRemastered/Content/Paks/~mods"
+OPT = "OblivionRemastered/alpha92_test_optional"
+BEGONE = f"{OPT}/Binaries/Win64/ue4ss/Mods/Begone/Scripts/main.lua"
 
 
 @pytest.fixture
@@ -41,7 +43,7 @@ def seven(monkeypatch):
 def staged(monkeypatch, tmp_path):
     monkeypatch.setattr(release, "DIST_DIR", tmp_path / "dist")
     monkeypatch.setattr(bp, "WORK", tmp_path / "pakset")
-    monkeypatch.setattr(bp, "stage_install", lambda dest: dest.mkdir(parents=True) or 5)
+    monkeypatch.setattr(bp, "stage_install", lambda dest, tools: (dest.mkdir(parents=True), tools.mkdir(parents=True), 5)[-1])
     return tmp_path
 
 
@@ -49,7 +51,49 @@ def test_full_archive_packs_the_install_tree(staged, seven):
     out = release.step_package("beta1", dry=False)
     cmd, _ = seven[0]
     assert cmd[-1] == f"{(staged / 'pakset/install').as_posix()}/*"
-    assert out == staged / "dist/beta1.7z"
+    assert out[0] == staged / "dist/beta1.7z"
+
+
+def test_the_test_mods_get_an_archive_of_their_own(staged, seven):
+    out = release.step_package("beta1.1", dry=False)
+    assert out == [staged / "dist/beta1.1.7z", staged / "dist/beta1.1_debugging_tools.7z"]
+    assert seven[1][0][-1] == f"{(staged / 'pakset/debugging_tools').as_posix()}/*"
+
+
+def test_install_tree_holds_no_test_mod(monkeypatch, tmp_path):
+    """Mod Organizer 2 installs every ue4ss/Mods folder it finds in an archive (beta1, Begone)."""
+    rel = tmp_path / "release"
+    rax = "OblivionRemastered/Binaries/Win64/ue4ss/Mods/RAX/enabled.txt"
+    settings = f"{OPT}/logging/light/Mods/RAX/spawnlog.json"
+    for f in (rax, BEGONE, settings):
+        (rel / f).parent.mkdir(parents=True)
+        (rel / f).write_text("x", encoding="utf-8")
+    monkeypatch.setattr(bp, "RELEASE", rel)
+    monkeypatch.setattr(bp, "GROUPS", {})
+    monkeypatch.setattr(bp, "problems", lambda: [])
+    monkeypatch.setattr(bp, "old_pak_files", lambda: [])
+    main, tools = tmp_path / "install", tmp_path / "tools"
+    bp.stage_install(main, tools)
+
+    def tree(d):
+        return sorted(p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file())
+    assert tree(main) == [rax, bp.OLD_PAKS]
+    assert tree(tools) == sorted([BEGONE, settings])
+
+
+def test_patch_keeps_the_test_mods_out_of_the_main_archive(staged, seven):
+    out = release.step_package("beta1.2", dry=False, only=["OblivionRemastered/a.ini", BEGONE])
+    assert (staged / "dist/beta1.2.filelist.txt").read_text(encoding="utf-8") == "OblivionRemastered/a.ini\n"
+    assert out[1:] == [staged / "dist/beta1.2_debugging_tools.7z"]
+
+
+def test_patch_without_a_test_mod_change_has_one_archive(staged, seven):
+    assert len(release.step_package("beta1.2", dry=False, only=["OblivionRemastered/a.ini"])) == 1
+
+
+def test_publish_attaches_every_archive(capsys):
+    release.step_publish("beta1.1", True, False, [Path("a.7z"), Path("b.7z")], Path("n.md"), for_real=False)
+    assert "gh release create beta1.1 a.7z b.7z --title beta1.1" in capsys.readouterr().out
 
 
 def test_patch_archive_lists_whole_sets(staged, seven):

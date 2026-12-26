@@ -4,7 +4,7 @@
 
 ## Downloading a release
 
-Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. beta1 is also on [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
+Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. The game files of beta1.1 are those of beta1, which is also on [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
 
 **Upgrading from an alpha to beta1:** delete the old OOO paks from `…\Content\Paks\~mods\` before you install. An old map pak left in place can win over the new one. The archive lists them in `old_pak_files.txt`, and [Upgrading from an alpha](docs/installation.md#upgrading-from-an-alpha) has the steps.
 
@@ -93,7 +93,7 @@ With no config file RAX writes no files of its own. It writes these lines to `UE
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
-The debug settings are **not** in the default install. They ship in the options folder as two ready-made sets, `OblivionRemastered\alpha92_test_optional\logging\light\` and `OblivionRemastered\alpha92_test_optional\logging\heavy\`, each laid out like the UE4SS `Mods` folder. To turn a log on, close the game, copy its `.json` file from `light\Mods\RAX\` or `heavy\Mods\RAX\` into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. The `Mods\Begone\settings.json` and the `Mods\OOO_REFRFix\settings.json` of a set go into the installed folder of that mod the same way, and need that mod installed. Copy only the file you want; to turn the log off, delete it. The tables below explain every key.
+The debug settings are **not** in the default install. From beta1.1 they ship in a separate download, `<release>_debugging_tools.7z` ("OOORF Debugging Tools" on Nexus Mods), as two ready-made sets, `OblivionRemastered\alpha92_test_optional\logging\light\` and `OblivionRemastered\alpha92_test_optional\logging\heavy\`, each laid out like the UE4SS `Mods` folder. To turn a log on, close the game, copy its `.json` file from `light\Mods\RAX\` or `heavy\Mods\RAX\` into `…\Binaries\Win64\ue4ss\Mods\RAX\` (next to `dlls\` and `enabled.txt`), then start the game. The `Mods\Begone\settings.json` and the `Mods\OOO_REFRFix\settings.json` of a set go into the installed folder of that mod the same way, and need that mod installed. Copy only the file you want; to turn the log off, delete it. The tables below explain every key.
 
 **Which log for which question**
 
@@ -182,7 +182,7 @@ ESPs under `…\Data\OptionalPatches\`; move one up into `…\Data\` to enable i
 
 ### Optional test UE4SS mods (manual deploy)
 
-Not required for normal play; they support the alpha-testing workflow. From alpha92 they ship under `OblivionRemastered\alpha92_test_optional\` with their install tree intact. To use one, copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `OblivionRemastered\Binaries\Win64\ue4ss\Mods\`. Installing alpha92 over alpha91 does not remove the alpha91 copies; delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them.
+Not required for normal play; they support the alpha-testing workflow. From beta1.1 they are a separate download, `<release>_debugging_tools.7z` ("OOORF Debugging Tools" on Nexus Mods), with their install tree intact under `OblivionRemastered\alpha92_test_optional\`. To use one, extract the download somewhere and copy its folder from `alpha92_test_optional\Binaries\Win64\ue4ss\Mods\` into `OblivionRemastered\Binaries\Win64\ue4ss\Mods\`. Installing alpha92 over alpha91 does not remove the alpha91 copies; delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them.
 
 | Mod | Role |
 |-----|------|
@@ -194,7 +194,7 @@ Not required for normal play; they support the alpha-testing workflow. From alph
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
 - **UE4SS:** Begone needs "UE4SS new". On an older UE4SS it writes one `[BEGONE]` line to `UE4SS.log` that says so, and stops (from v1.6.2; v1.6.1, in the beta1 archive, wrote `ERR timer` lines at each area load instead).
-- **Mod Organizer 2:** MO2 installs Begone and `OOO_REFRFix` by itself from the GitHub archive, because it moves every `ue4ss\Mods` folder in an archive into the mod. Use the main file from Nexus Mods, or delete the two folders from the mod.
+- **Mod Organizer 2:** MO2 installed Begone and `OOO_REFRFix` by itself from the beta1 archive on GitHub, because it moves every `ue4ss\Mods` folder in an archive into the mod. beta1.1 does not hold them: replace beta1 with it, or delete the two folders from the mod.
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
 - **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. Begone ships without one (ready-made files are in the `light\` and `heavy\` sets, see *Debug options* above), so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
 - **Defaults:** Installed without a `settings.json`, Begone still writes a small basic log: its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `RESTART` line when you change area, and a `PROBE` line when the loaded interior changes or you go in or out of the water in a water cave. No setting turns that off; delete `Mods\Begone\` after the test. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, use the `light\` set's `settings.json` (`{ "cast_hook": true }`).
