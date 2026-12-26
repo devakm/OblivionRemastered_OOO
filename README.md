@@ -21,15 +21,15 @@ These are the runtime components a player installs separately. **None of them ar
 | **Oblivion Remastered** | The base game (Unreal Engine 5.3), Steam version. Game Pass is not supported. |
 | **[MagicLoader](https://www.nexusmods.com/oblivionremastered/mods/1966)** | OOORF ships its plugin in two complementary forms: `Oscuro's_Oblivion_Overhaul.esp` plus a per-record-type JSON family under `…\ObvData\Data\MagicLoader\` that carries localization strings and map-loading instructions. MagicLoader reads those JSONs at game start and merges them into the live record set. Required for the custom dungeons to load and for localized strings (books, creature, item, spell and location names, quest dialogue). Non-English speakers can swap the strings for their own language. |
 | **[TesSyncMapInjector](https://www.nexusmods.com/oblivionremastered/mods/1272)** (UE4SS Lua mod) | Reads `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` (`<TES4 FormID>=<UE5 SoftObjectPath>` lines) at load time and binds each FormID to its UE5 asset. Required to avoid invisible or missing assets and crashes when NPCs and creatures spawn, and for every new item set. |
-| **UE4SS — "UE4SS new", v3.0.1-1164** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for one exact UE4SS version (the alpha92 DLL is not safe on the old UE4SS, and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with "UE4SS new". |
+| **UE4SS — "UE4SS new", v3.0.1-1164** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. **UE4SS v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) works too (tested with beta1.1); later versions are not tested. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for "UE4SS new" and cannot load there (and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with both. |
 
 ### Bundled UE4SS mod: RAX
 
-`RAX` (Remastered Adjustments & eXtensions, under `…\Binaries\Win64\ue4ss\Mods\RAX\`) ships inside the OOORF archive. It is a native DLL (`dlls\main.dll`) built for "UE4SS new" v3.0.1-1164; do not use it with any other UE4SS version.
+`RAX` (Remastered Adjustments & eXtensions, under `…\Binaries\Win64\ue4ss\Mods\RAX\`) ships inside the OOORF archive. It is a native DLL (`dlls\main.dll`) built for "UE4SS new" v3.0.1-1164, and it works with UE4SS v4.0.0 too. Do not use it with any other UE4SS version.
 
 #### Easy setup
 
-1. Install "UE4SS new" (see *Required* above). Near the top, its `UE4SS.log` must show `Git SHA #5e627997`. Do not go by the version number: "UE4SS stable" says v3.0.1 too.
+1. Install "UE4SS new" (see *Required* above). Near the top, its `UE4SS.log` must show `Git SHA #5e627997` (or `#30afe5ff` if you use UE4SS v4.0.0). Do not go by the version number: "UE4SS stable" says v3.0.1 too.
 2. Install the OOORF archive. From an alpha, delete the old OOO paks first (see *Downloading a release* above). RAX is in the archive; there is nothing to copy and nothing to configure.
 3. Start the game once and open `…\Binaries\Win64\ue4ss\UE4SS.log`. Look for these lines:
 
@@ -193,7 +193,7 @@ Not required for normal play; they support the alpha-testing workflow. From beta
 
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
-- **UE4SS:** Begone needs "UE4SS new". On an older UE4SS it writes one `[BEGONE]` line to `UE4SS.log` that says so, and stops (from v1.6.2; v1.6.1, in the beta1 archive, wrote `ERR timer` lines at each area load instead).
+- **UE4SS:** Begone needs "UE4SS new". On an older UE4SS it writes one `[BEGONE]` line to `UE4SS.log` that says so, and stops (from v1.6.2; v1.6.1, in the beta1 archive, wrote `ERR timer` lines at each area load instead). UE4SS v4.0.0 has the same Lua functions, but Begone is not tested there.
 - **Mod Organizer 2:** MO2 installed Begone and `OOO_REFRFix` by itself from the beta1 archive on GitHub, because it moves every `ue4ss\Mods` folder in an archive into the mod. beta1.1 does not hold them: replace beta1 with it, or delete the two folders from the mod.
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
 - **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. Begone ships without one (ready-made files are in the `light\` and `heavy\` sets, see *Debug options* above), so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.

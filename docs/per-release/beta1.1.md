@@ -26,7 +26,10 @@ OOORF needs the UE4SS file named **"UE4SS new" (v3.0.1-1164)**, under *Update fi
 [UE4SS page](https://www.nexusmods.com/oblivionremastered/mods/32). "UE4SS stable" does not
 work: RAX cannot load there, and without RAX the new dungeons do not load. Open `UE4SS.log`
 and look for `Git SHA #5e627997` near the top. Do not go by the version number, because
-"stable" says v3.0.1 too. The
+"stable" says v3.0.1 too.
+
+UE4SS **v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0)
+works too (tested in game on 26 December 2026). Its line says `Git SHA #30afe5ff`. The
 [install guide](https://devakm.github.io/devnull/OOO/OBR/install.html) has the details.
 
 ### In the debugging tools

@@ -21,15 +21,23 @@
 
 ## Check UE4SS first
 
-OOORF needs one exact UE4SS: the file **"UE4SS new" (v3.0.1-1164)**, under **Update files** on the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32). That page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load there, and without RAX the new dungeons do not load.
+OOORF works with two versions of UE4SS. You need one of them:
 
-Already have UE4SS? Start the game once, open `…\Binaries\Win64\ue4ss\UE4SS.log`, and look for this line near the top:
+| UE4SS | Where to get it | Git SHA |
+|-------|-----------------|---------|
+| **"UE4SS new" (v3.0.1-1164)**, recommended | [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files** | `5e627997` |
+| **v4.0.0** | [UE4SS on GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0), the file `UE4SS_v4.0.0.zip` | `30afe5ff` |
+
+Later versions are not tested. The Nexus page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load there, and without RAX the new dungeons do not load.
+
+Already have UE4SS? Start the game once, open `…\Binaries\Win64\ue4ss\UE4SS.log`, and look for one of these lines near the top:
 
 ```
 UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
+UE4SS - v4.0.0 - Git SHA #30afe5ff
 ```
 
-Compare the **Git SHA**, not the version number: "stable" says v3.0.1 too. If the SHA is different, install "UE4SS new" over your UE4SS.
+Compare the **Git SHA**, not the version number: "stable" says v3.0.1 too. If you see another SHA, install "UE4SS new" over your UE4SS.
 
 ## Get the archive
 
@@ -140,13 +148,15 @@ UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
 [Lua] [BB's TesSyncMapInjector v0.1.8] Applying Oscuro's_Oblivion_Overhaul.ini...
 ```
 
+With UE4SS v4.0.0, the first line is `UE4SS - v4.0.0 - Git SHA #30afe5ff`.
+
 If the log looks different:
 
 | What the log shows | What it means | What to do |
 |--------------------|---------------|------------|
-| Another Git SHA | Wrong UE4SS | Install "UE4SS new" over it (see *Check UE4SS first*). |
+| A Git SHA other than `5e627997` or `30afe5ff` | Wrong UE4SS | Install "UE4SS new" over it (see *Check UE4SS first*). |
 | `Failed to load dll <…\RAX\dlls\main.dll> for mod RAX` | Wrong UE4SS: RAX cannot load, so the new dungeons do not load | The same. |
-| No `[RAX] build` line | RAX did not load | Check the Git SHA. If it is right, check that `Mods\RAX\` holds `enabled.txt` and `dlls\main.dll`. |
+| No `[RAX] build` line | RAX did not load | Check the Git SHA. If it is one of the two, check that `Mods\RAX\` holds `enabled.txt` and `dlls\main.dll`. |
 | `[BEGONE] This UE4SS is too old`, or many `[BEGONE] ERR timer` lines | Wrong UE4SS. These lines are not the cause of a crash. | Install "UE4SS new" over it. You can also delete `Mods\Begone\`: it is a test tool that you do not need to play. |
 
 MagicLoader is a separate program that runs before the game. It writes its own log at `<game>\MagicLoader\Log.txt`, not the UE4SS log.

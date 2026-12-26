@@ -40,8 +40,12 @@ Get it from <https://www.nexusmods.com/oblivionremastered/mods/32>, under
 **Update files**, the file named **"UE4SS new"** (uploaded 10 Oct 2026). It
 installs over an existing UE4SS: overwrite the files.
 
+**UE4SS v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0)
+(`UE4SS_v4.0.0.zip`) works too: it was tested in game with beta1.1 on
+26 December 2026. If you have it, keep it. Later versions are not tested.
+
 The **"UE4SS stable"** main file (3.0.1.a) is **not supported** from alpha92.
-OOO's `RAX` mod contains a native DLL built for one exact UE4SS version. On
+OOO's `RAX` mod contains a native DLL built for "UE4SS new". On
 "stable" it cannot load, and without it the new dungeons do not load. To see
 which one you have, see *Check UE4SS first* in [installation](installation.md).
 
@@ -66,7 +70,7 @@ These ride along *inside* the OOORF archive — don't install separately, but th
 
 | Mod (under `…\Binaries\Win64\ue4ss\Mods\`) | Role |
 |--------------|------|
-| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band, creatures that share a UE5 model, placed objects that have their own cooked actor (pairfix), NPCs left without a cuirass after an outfit-to-armor swap (torso fix), and NPCs that show a different item than the one they wear (slot fix). Nothing to configure. Its debug settings are not installed by default: they ship in the separate debugging tools download, in two ready-made sets, `logging\light\` and `logging\heavy\`; copy a file into `Mods\RAX\` to turn that log on. The game may crash more often while a log is on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
+| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164; it works with UE4SS v4.0.0 too. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band, creatures that share a UE5 model, placed objects that have their own cooked actor (pairfix), NPCs left without a cuirass after an outfit-to-armor swap (torso fix), and NPCs that show a different item than the one they wear (slot fix). Nothing to configure. Its debug settings are not installed by default: they ship in the separate debugging tools download, in two ready-made sets, `logging\light\` and `logging\heavy\`; copy a file into `Mods\RAX\` to turn that log on. The game may crash more often while a log is on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ## Optional test UE4SS mods (manual deploy)
 
