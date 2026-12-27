@@ -96,6 +96,12 @@ for the Nexus page, [`nexus/README.md`](nexus/README.md). All times are US Centr
 - **Nexus page:** the permissions say that the author "has not specified" if the mod uses assets of others. Only the user can answer it.
   The main file shows version "1"; the page shows beta1.
 - **Website:** drop the link on the Flame Atronach credit, or keep it. User, 2026-12-26: "maybe later".
+- **Glass katanas on bandits:** no ordinary bandit can hold glass or daedric armor (0 of 264 records). But 88 of these records can draw
+  from the list `OOOWeaponKatana100Leveled` (`01DA4F`), which has the Glass Katana and the Glass Dai-Katana from level 23. The user has
+  not decided whether that is wanted. The Nexus page speaks of armor only, so its text is right either way.
+- **`build_pakset.py`, gap in the last check:** `problems()`, which `release.py` asks before it packs, checks each set alone. It does not
+  read the result of the cross gate (no chunk in two sets, none missing), and `--group` skips that gate. After a failed cross gate or a
+  rebuild of one set, run the full `build_pakset.py --gates-only` and see "cross gate PASS" before `release.py`. beta1 passed it.
 
 ## Where the evidence is
 
