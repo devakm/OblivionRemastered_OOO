@@ -1,5 +1,8 @@
 # Beta1 test plan
 
+> **Closed. beta1 is released** (2026-12-25) and so is beta1.1 (2026-12-26). Start with
+> [beta1-release-record.md](beta1-release-record.md). All tests passed before the release.
+
 Last update: 2026-12-24, 23:40. A new test is added only when the user agrees to it.
 
 ## Open

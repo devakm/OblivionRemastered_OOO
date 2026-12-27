@@ -1,8 +1,9 @@
 # Handoff: beta1 release staging, 2026-12-23
 
-> **Replaced by [handoff-2026-12-23-beta1-s2.md](handoff-2026-12-23-beta1-s2.md).** Read this one only for history.
+> **Closed. beta1 is released** (2026-12-25) and so is beta1.1 (2026-12-26). Start with
+> [beta1-release-record.md](beta1-release-record.md). This file is history.
 
-Start here. Read `docs/release-process.md` (the runbook) next. Beta1 is not released: no tag, no archive.
+The state on 2026-12-23, before the release. Read `docs/release-process.md` (the runbook) next. Beta1 is not released: no tag, no archive.
 OOO = this repo. The user deploys and tests in game; you never write to the game install.
 
 ## 0. Update, 2026-12-23, second session (it replaces sections 2 and 3 where they differ)

@@ -1,6 +1,8 @@
 # Release process
 
-End-to-end procedure for publishing a new alpha — or re-publishing an existing one. This is the v2 runbook (current architecture). For the architecture rationale see [`v2-design.md`](v2-design.md).
+End-to-end procedure for publishing a new release — or re-publishing an existing one. This is the v2 runbook (current architecture). For the architecture rationale see [`v2-design.md`](v2-design.md).
+
+`alphaNN` in the commands stands for any tag, for example `beta2`. How beta1 went, with its problems: [`beta1-release-record.md`](beta1-release-record.md).
 
 ## TL;DR
 
@@ -17,6 +19,9 @@ py -3 scripts/release.py alphaNN --latest --for-real
 # 3. Update the GitHub Pages site BY HAND. Every OBR page in devnull is marked
 #    DO-NOT-REGENERATE, so sync_pages.py --apply writes nothing.
 #    See "Updating the GitHub Pages site" below.
+
+# 4. Nexus Mods: two archives, the page text and the requirements.
+#    See docs/nexus/README.md.
 ```
 
 ---
@@ -33,12 +38,13 @@ safe to repeat, and the working tree keeps what you staged between sessions.
 | 3. Gather copy | `py -3 scripts/gather_live.py --apply [--only GLOB ...]` | yes |
 | 4. Hand edits | edit text files in `release/` directly; resolve any `stale-mtime` rows | yes |
 | 5. Removals | delete `orphan` paks the gather reports (it never deletes) | once |
-| 6. SyncMap | 3-gate workflow: `diff-show` → `sync-content` → `apply-swap` | after the **last** gather `--apply` |
-| 7. Highlights | write `docs/release-highlights/alphaNN.md` (hand-written headline notes; optional) | yes |
-| 8. Pak sets | `py -3 scripts/build_pakset.py` (about a minute): merges the staged containers into `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P`, all gates | after the **last** gather `--apply` |
-| 9. Install test | `release.py beta1 --test-archive` builds `dist/beta1-test.7z` (no commit, tag or notes). Install it the way a player does and test in game | yes |
-| 10. Build | `release.py alphaNN --dry-run`, then `release.py alphaNN`, then inspect | see below |
-| 11. Publish | push + `gh release create`, then hand-update the devnull pages + commit | once |
+| 6. Audit | compare the staged files with the projects' own builds, see *Audit before the pak sets* below | after the **last** gather `--apply` |
+| 7. SyncMap | 3-gate workflow: `diff-show` → `sync-content` → `apply-swap` | after the **last** gather `--apply` |
+| 8. Highlights | write `docs/release-highlights/alphaNN.md` (hand-written headline notes; optional). The user reads them before stage 11 | yes |
+| 9. Pak sets | `py -3 scripts/build_pakset.py` (about a minute): merges the staged containers into `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P`, all gates | after the **last** gather `--apply` |
+| 10. Install test | `release.py beta1 --test-archive` builds `dist/beta1-test.7z` (no commit, tag or notes). See *The install test* below | yes |
+| 11. Build | `release.py alphaNN --dry-run`, then `release.py alphaNN`, then inspect | see below |
+| 12. Publish | push + `gh release create`, then hand-update the devnull pages + commit, then Nexus ([`nexus/README.md`](nexus/README.md)) | once |
 
 Rules that keep staging safe:
 
@@ -78,6 +84,39 @@ Rules that keep staging safe:
   need to know first (new requirements, install changes, headline features) in
   `docs/release-highlights/<tag>.md`; step 5 places it under `## Highlights` at the
   top of `docs/per-release/<tag>.md`, which is also the GitHub release body.
+
+### Audit before the pak sets
+
+`gather_live.py` compares `release/` with the live install, never with the projects' `dist/`
+folders. A finished build that nobody installed is invisible to it: beta1 had an older Light of
+Dawn and a faulty Blue Glass pack staged until the audit found them.
+
+1. Compare the hash of each staged container with the same file in the `dist/` folder of ItemClone,
+   MapClone and SpawnClone. A difference is a question, not a fault: `dist/` can also hold a build
+   in test, or an old set that another one replaced.
+2. When the newer build is the approved one, the user installs it and looks at it in game. Then
+   gather it. The one exception is a build that was tested under another name, such as a `_1_P`
+   file: copy that from `dist/`.
+3. Compare the main plugin with the last release: no record lost that was not removed on purpose,
+   and every approved patch plugin merged.
+4. Look for texts that no longer match: the highlights, the README, `docs/`, the website.
+
+### The install test
+
+The checks of `build_pakset.py` compare files. They do not replace the game: the first beta1
+sets passed every check and crashed.
+
+- **Install as a player does:** delete the old loose paks (`old_pak_files.txt`), no `.json` file in
+  `Mods\RAX\`, no `Begone`, no `OOO_REFRFix`.
+- **At least one place or item from each set:** maps, items, creatures. For beta1: Seran Camp and
+  Marsh-Punk, Blue Glass and Light of Dawn, the Seducer in Darkfathom Cave.
+- **One clean run**, then read `UE4SS.log`: the RAX start lines that the README lists, no error, a normal exit.
+- **A fix for one map** is tested beside the installed set as a small set `<Name>_1_P`, which wins over
+  `OOO_Maps_P`. When it passes, stage the file from MapClone's `dist/`, where it has its real name, and
+  rebuild the sets. The user then deletes the `_1_P` files.
+- **Check a test item for scripts first.** Light of Dawn changes to the version for the quest
+  progress; only `00DE98` to `00DE9B` stay as they are.
+- **The list of tests is the one the user agreed to.** Do not add cases on your own.
 
 ---
 
@@ -147,6 +186,21 @@ gh release create alphaNN dist/alphaNN.7z dist/alphaNN_debugging_tools.7z --titl
 ```
 
 (Use `--prerelease` instead of `--latest` for backfills/variants — see [Latest vs Pre-release](#latest-vs-pre-release).)
+
+Afterwards compare the size and SHA-256 that GitHub reports with the local archive
+(`gh release view alphaNN --json assets`). Do not run `release.py` again for a public tag.
+
+### Correcting the notes after the release
+
+The tag keeps the old text; `main` and the GitHub page get the new one.
+
+1. Change `docs/release-highlights/alphaNN.md` and the same lines in `docs/per-release/alphaNN.md` on a
+   branch, and commit.
+2. `gh release edit alphaNN --notes-file docs/per-release/alphaNN.md`
+3. Change the same words on the website and in `docs/nexus/page.bbcode`.
+
+A line that exists only on GitHub is lost at the next `gh release edit`, so write it into
+`docs/per-release/` too.
 
 > **Caveat — backing out a local build.** Unlike `--dry-run`, the local run is a real mutation: it creates the `alphaNN` commit and tag. If inspection turns up a problem, undo before re-running:
 >
@@ -228,6 +282,26 @@ players an archive that is not a full install.
 
 ---
 
+## A full install without new game files (`beta1.1`)
+
+When the archive itself was wrong and the game files are right. `--patch` cannot do this: it
+aborts when files are removed, and a patch is not a full install for new players.
+
+1. Work on a branch, `claude/<tag>`. Check that `release/` differs from the last release only where
+   you mean it: `git diff <last tag> -- release/`, and the hashes in the manifest. For beta1.1 git had
+   changed the line endings of one JSON file, so its original bytes were put back first.
+2. Write `docs/release-highlights/<tag>.md`. Say first that the game files are the same, and who
+   needs the new download.
+3. `py -3 scripts/release.py <tag>` commits and tags on the branch.
+4. Compare the archive with the last one, file by file (`7z l -slt`, CRC). Only the intended files may differ.
+5. On the user's word: merge the branch (no fast-forward), push `main` and the tag, `gh release create`
+   with both archives and `--latest`.
+6. Put a line at the top of the older release that points to the new one, on GitHub and in its
+   `docs/per-release/` file. Do not remove the old download.
+7. Website as for any release. Nexus only if the main file there had the fault too.
+
+---
+
 ## Variants (`alpha32nex`-style branches)
 
 Variants live on `variants/<tag>` branches off their parent tag. To ingest a new variant:
@@ -287,7 +361,7 @@ It never commits or pushes devnull.
 | `changelog.html` | New `alphaNN` entry at the top (take the headlines from `docs/release-highlights/alphaNN.md` and the summary in `docs/per-release/alphaNN.md`). |
 | `install.html` / `dependencies.html` / `overview.html` | Carry over any change made to `docs/installation.md`, `docs/dependencies.md`, `docs/overview.md` this release (`git diff <prevtag>..alphaNN -- docs/*.md`). |
 | `devlog.html` | The `id="alphaNN"` section (hand-written; usually drafted in `devnull/notes/`). |
-| `spawn-danger/` | The release's map data: build RAX's heatmap with the release installed, then run devnull's `scripts/add_spawn_danger_release.py` (steps in `docs/OOO/OBR/CONTRIBUTING.md`). Until then the page shows the previous release as latest. |
+| `spawn-danger/` | The release's map data: build RAX's heatmap with the release installed, then run devnull's `scripts/add_spawn_danger_release.py` (steps in `docs/OOO/OBR/CONTRIBUTING.md`; it needs the heatmap tool of RAX commit `54dc5ec`, a later one writes another format). Until then the page shows the previous release as latest. |
 | `docs/index.html` (site home) | The announcement line: tag and date. |
 
 Then `git grep -n TODO- -- docs` in devnull must print nothing for this release.
@@ -340,5 +414,7 @@ The `.7z` is cached at `work/_release_cache/<tag>.7z` so multiple fetches per ta
 | Built `dist/<tag>.7z` from the wrong release/ contents | Manifest SHAs won't match the archive bytes | release.py builds atomically from current release/; always run as a single command, don't manually splice |
 | Marked an old backfill as `--latest` instead of `--prerelease` | GitHub now shows an old build as "Latest" | `gh release edit <tag> --prerelease` to demote, then re-run release.py for the actual current with `--latest` |
 | Pushed devnull pages before pushing the OOORS repo's tag | Pages links to a tag that doesn't exist on origin yet | Always: push the tag + create the GitHub Release → THEN update and push the devnull pages |
+| Trusted the gather's "nothing new" | An older item build ships, because the newer one was never installed | Do the audit stage: compare with the projects' `dist/` folders |
+| Built the final archive after the file checks only | A pak set can pass every check and still crash the game | Test the `--test-archive` download in game first |
 | Expected `sync_pages.py` to update the site | Nothing changes in devnull: the default is diff-only, and every OBR page is `DO-NOT-REGENERATE` | Update the pages by hand (see *Updating the GitHub Pages site*) |
 | Ran the SyncMap gates while the OOO_SyncGen source was behind the live ini | `sync-content` writes the older source over the reviewed Deluxe copy, reverting remappings | Before gate 2, confirm the SyncGen source, the live `Data\SyncMap\` ini and the staged Deluxe copy are identical |
