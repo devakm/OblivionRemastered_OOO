@@ -8,6 +8,10 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 
+**State on 2026-12-27:** the page is live and its text equals `page.bbcode`. Main file `OOORF_beta1.7z`, optional file
+`OOORF_beta1_debugging_tools_2.7z` (checksums in [`../beta1-release-record.md`](../beta1-release-record.md)). The game files equal
+beta1.1, so there is no beta1.1 file on Nexus.
+
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
 - `tools/prep_images.py` makes the page pictures, the banners and the gallery crops. Its tables name the original and the crop of each picture.
@@ -22,11 +26,40 @@ The pictures and the tools that make them are local, in `work/nexus_page/` (not 
 A new picture: upload it on Nexus first, then put its address in the text and in `urls.json`. Until then, write it as
 `[img]{{name}}[/img]`; the preview tool says that the page is not ready to paste.
 
+## A new release on Nexus
+
+The user signs in, uploads the main file and publishes. An agent can do the rest in the user's Chrome.
+
+1. Build the two archives (next section) and check them.
+2. **Main file:** the user adds it on the page's *Files* step, category Main, display name `OOORF <tag>`, **version `<tag>`**. The
+   browser tools of an agent stop at 10 MB, so an agent cannot upload it. The beta1 upload was saved as version "1", and
+   Nexus copied that to the page: check the page version after each upload.
+3. **Debugging tools:** optional file, with "not needed to play" in the name. Move the old file to *Old files*.
+4. **Requirements of the main file:** UE4SS (the file "UE4SS new"), MagicLoader 2, and the **Steam** file of TesSyncMapInjector. Never the Game Pass file.
+5. **Description:** first compare the live text with `page.bbcode`. The user sometimes corrects a word on Nexus directly; copy that into the file
+   before you paste. Paste in the BBCode view.
+6. Set `version` in `meta.json`.
+7. Look at the page signed out: text, pictures, requirements, version, virus scan.
+
+**Settled by the user, do not ask again:** "AI Assisted" is ticked for the mod, "AI-Generated" under Media stays unticked. The Seducer is
+not adult content. The Frost Titan is the header picture. Mod managers should work but are not tested and not required.
+
+**Signing in:** the built-in browser cannot pass the Nexus sign-in check. Use the user's Chrome. The public page, its files and its bug
+reports can be read in the built-in browser without signing in.
+
+## Changing the gallery
+
+1. Add the picture to the CROPS table in `tools/prep_images.py` and run it with the picture's name. Gallery pictures are 16:9, 1920 x 1080. Add the
+   name to `gallery` in `meta.json`, at its place.
+2. Open `https://www.nexusmods.com/games/oblivionremastered/mods/5928/edit/media` in the user's Chrome and add the file. A new picture lands at the end.
+3. Drag it to its place. Hover over the picture first, or the drag does nothing. It moves about two rows per drag. Then save.
+4. Compare the order on the public page with `meta.json`.
+
+Pictures in the description are separate: they are uploaded as hidden images, and their addresses go into `page.bbcode` and `urls.json`.
+
 ## Archives
 
-Both are built from the published archives in `dist/`, never from `release/`, and go to `dist/nexus/` (not in git). From beta1.1,
-`release.py` makes the debugging tools archive itself: copy `dist/<tag>_debugging_tools.7z`, and take only the installer picture out
-of the main file. The commands below are for beta1.
+Both are built from the published archives in `dist/`, never from `release/`, and go to `dist/nexus/` (not in git).
 
 | Archive | Contents | Place on Nexus |
 |---------|----------|----------------|
@@ -35,7 +68,16 @@ of the main file. The commands below are for beta1.
 
 `old_pak_files.txt` stays in the main file: the install guide tells players who upgrade from an alpha to use it.
 
-In a Bash shell, from the repo root:
+From beta1.1 on, `release.py` makes the debugging tools archive itself, so only the installer picture is taken out of the main file. In a Bash
+shell, from the repo root:
+
+```bash
+cp dist/<tag>.7z dist/nexus/OOORF_<tag>.7z
+7z d dist/nexus/OOORF_<tag>.7z -mx=9 -m0=lzma2 -ms=on 'OOOInstallerFloydian1.jpg'
+cp dist/<tag>_debugging_tools.7z dist/nexus/OOORF_<tag>_debugging_tools.7z
+```
+
+beta1 still had the test mods in its archive, so its commands were:
 
 ```bash
 cp dist/beta1.7z dist/nexus/OOORF_beta1.7z

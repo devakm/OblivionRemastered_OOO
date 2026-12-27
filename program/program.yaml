@@ -1,5 +1,5 @@
 goal: "Oscuro's Oblivion Overhaul Remastered FULL — through the alpha series to beta, then general availability"
-current_focus: "alpha92: Amelion tier sets (Noble template) + Gloom Way / Red Gill cave validation"
+current_focus: "beta1.1 is out; bug reports and fixes for the next release (docs/beta1-release-record.md)"
 
 # The CURRENT and NEXT version are NOT declared here -- releases.collect()
 # derives them from the tags, manifests and dist archives that actually exist.
@@ -22,7 +22,7 @@ milestones:
 
   - name: alpha92
     after: alpha91
-    status: in_progress
+    status: done
     criteria:
       - id: alpha92-devlog
         claim: "alpha92 devlog section is published"
@@ -41,14 +41,14 @@ milestones:
 
   - name: beta
     after: alpha92
-    status: not_started
+    status: done
     criteria:
       - id: beta-tagged
-        claim: "beta is tagged"
-        check: {kind: tag_exists, tag: beta}
+        claim: "beta1 is tagged"
+        check: {kind: tag_exists, tag: beta1}
       - id: beta-manifest
-        claim: "beta has an integrity manifest"
-        check: {kind: manifest_exists, tag: beta}
+        claim: "beta1 has an integrity manifest"
+        check: {kind: manifest_exists, tag: beta1}
 
   - name: ga
     after: beta

@@ -1,3 +1,5 @@
+> **Use [beta1.1](https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta1.1) instead.** It has the same game files, without the optional test mods `Begone` and `OOO_REFRFix`, which Mod Organizer 2 installs by itself from the archive below. If you already use beta1 and do not see `Begone` in your mod folder, you do not need to change anything.
+
 # beta1 — release notes
 
 _Compared against `alpha93`._

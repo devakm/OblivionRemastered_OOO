@@ -1,12 +1,14 @@
 # Handoff: beta1 release, 2026-12-23, 09:10 (second orchestrator session)
 
-Start here. It replaces `docs/handoff-2026-12-23-beta1.md`; read that one only for history. Then read
-`docs/release-process.md` (the runbook).
+> **Closed. beta1 is released** (2026-12-25) and so is beta1.1 (2026-12-26). Start with
+> [beta1-release-record.md](beta1-release-record.md). This file is history; section 9 still has the
+> user's rulings on the Seducer. Do not use the prompt in section 11.
 
-- **Beta1 is not released:** no tag, no archive, not even a test archive.
+It replaces `docs/handoff-2026-12-23-beta1.md`. The state on 2026-12-23, before the release:
+
 - OOO = this repo (`X:\dev\OblivionRemastered_OOO`). OOORF = the mod. The user deploys and tests in game; you never write
   to the game install.
-- **One thing holds the release:** the incoming Seran and Deep Cover work from MapClone (section 3).
+- **One thing held the release:** the incoming Seran and Deep Cover work from MapClone (section 3).
 
 ## 1. Where everything stands
 
