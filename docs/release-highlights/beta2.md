@@ -9,15 +9,13 @@ quests. It is a full install, for new players and for everyone who has beta1 or 
   open crashed the game. This is a bug of the base game, and RAX now prevents it.
 - **Cehani: a closed gate is gone.** It stood in a hall where OOO has no gate, with six chests
   behind it.
-- **Chests stand on the floor.** 47 chests, barrels and other containers in 10 dungeons hung
-  in the air, leaned or were sunk into the floor.
-- **Objects that OOO removed are gone.** More than 70 objects of the base game still stood in
-  the OOO dungeons.
-- **The torch works as intended** when you draw a two-handed weapon, or a weapon with a shield.
-- **Script messages and menus show without the `[NL]` tag,** for example after the death of Eregor.
+- **More chests sit flat on solid surfaces.** After recent build process changes, 47 chests, barrels and other containers in 10 dungeons hung in the air, leaned or were sunk into the floor. These are fixed now.
+- **Objects that OOO removed are actually gone again.** Recent build process changes caused removed items to reappear. More than 70 objects are now removed again in the OOO dungeons.
+- **The droppable torch works as intended** when you draw a two-handed weapon, or a weapon with a shield. When you pick the torch up again with your weapon sheathed, you automatically start carrying it again. Message spam from the process is suppressed.
+- **More script messages and menus show without the `[NL]` tag,** for example after the death of Eregor. More also show variable values now, such as your current gem count during grinding and the amount of gem dust you received.
 - **OOO's special effects have their own names and icons in the menus.** Before, many of them were
-  just called "Script Effect", and they all had the same icon.
-- **145 weapons, staves, robes and other items have a model and an icon now.** Most of them are
+  just called "Script Effect", and they all had the same icon. These are fixed now using an extensible system in RAX that works much like SyncMap to define the script effect icons for any mod. 
+- **168 weapons, staves, robes and other items have a model and an icon now.** Most of them are
   from the Shivering Isles. OOO already gave them to its enemies and chests.
 
 ### Installing over beta1 or beta1.1
@@ -78,12 +76,14 @@ the icon of a base-game item that looks like them. The name, damage and enchantm
 
 - **Shivering Isles:** weapons of the Golden Saints and Dark Seducers, 57 staves, the robes and
   masks of the Priests of Order, and the weapons and robes of heretics and zealots.
+- **Amber and Madness matrices:** the 14 that OOO adds have a model, an icon and a name. 22 of the
+  base game have their own icon back.
 - **Golden Saints** always carry a one-handed weapon now. OOO could also give them a two-handed
   one, and the base game has no model that fits it.
 - **The dagger that Priests of Order conjure** has a model, and its spell has its name and icon.
 - **The ten shards of the Gargoyles** look like gems, as their icons do.
 - **Cyrodiil:** a few single pieces, for example the Hestarius Family Crest Shield and the Boots of
-  the Void. The base game has no capes, so the Crimson Cape and two cloaks show as a hood.
+  the Void. The base game has no capes, so OOO's capes and cloaks show as a hood.
 
 ### Names and icons for OOO's special effects
 
@@ -103,6 +103,9 @@ next to the `SyncMap` folder.
   Jephre, the mortar and pestle, the Arcane Theft Shard, the Elemental Shard and a locked cupboard.
 - The choices in two menus have no `[NL]` tag either: the weather menu of the Elemental Shard, and
   the menu for grinding with the mortar and pestle.
+- More than 40 items have their name in the text files now, for example Long Fang's Pelt and the
+  Luminary Shoes. Before, it was missing there.
+- Nine books and five creatures of Lipsand Tarn show letters like the "ë" in "Tulwë" correctly.
 - The golem that vampires summon is named Blood Golem, not Flesh Golem.
 - The notices in Anvil have corrected wording and say "Countess Umbranox".
 
