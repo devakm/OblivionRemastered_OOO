@@ -43,7 +43,7 @@ Compare the **Git SHA**, not the version number: "stable" says v3.0.1 too. If yo
 
 Download the latest `.7z` from the [GitHub Releases page](https://github.com/devakm/OblivionRemastered_OOO/releases) or from [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). Both have the same game files; the GitHub archive also holds the installer picture. The test mods `Begone` and `OOO_REFRFix` and the log settings are a separate download in both places. You do not need them to play. Each release archive's contents mirror the structure of the game install — the `.7z` holds the folder `OblivionRemastered\` and two files that the game does not need: `OOOInstallerFloydian1.jpg` (the installer banner image) and `old_pak_files.txt` (the alpha paks to delete, see *Upgrading from an alpha*).
 
-You need about 4 GB of free space. An existing save works. You do not need the Deluxe Edition.
+You need about 4 GB of free space. An existing save works. You do not need the Deluxe Edition, but on the Standard Edition one line in `Plugins.txt` must change: see [Standard Edition: switch off AltarDeluxe.esp](#standard-edition-switch-off-altardeluxeesp).
 
 ## Install — Mod Organizer 2
 
@@ -60,6 +60,7 @@ Mod managers such as Vortex and Mod Organizer 2 should work, but they are not te
 4. Activate the mod (check it in the left pane).
 5. In the right-pane plugin list, ensure `Oscuro's_Oblivion_Overhaul.esp` is checked. Optionally check any of the OptionalPatches that match your other mods.
 6. Sort load order with LOOT (or your preferred tool).
+7. **Standard Edition only:** uncheck `AltarDeluxe.esp`. If MO2 does not let you, move it below OOORF and all other mods (see [why](#standard-edition-switch-off-altardeluxeesp)).
 
 ### Optional test mods
 
@@ -83,38 +84,55 @@ On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 t
 2. Drag the contents of `OblivionRemastered\` into your `…\Oblivion Remastered\OblivionRemastered\` folder, accepting overwrites.
 3. (Optional) For each patch you want active, move its ESP from `…\Data\OptionalPatches\` up one level into `…\Data\`.
 4. Open `Plugins.txt` in `OblivionRemastered\Content\Dev\ObvData\Data` and add this line at the end: `Oscuro's_Oblivion_Overhaul.esp` (see *Example load order*). Add each optional patch you moved, below it.
-5. Run MagicLoader, then start the game.
-6. Check the logs after this first launch (see *Verifying the install*).
+5. **Standard Edition only:** in the same file, change the line `AltarDeluxe.esp` to `#AltarDeluxe.esp` (see the next section).
+6. Run MagicLoader, then start the game.
+7. Check the logs after this first launch (see *Verifying the install*).
+
+### Standard Edition: switch off AltarDeluxe.esp
+
+If you do not own the Deluxe Edition, change the line `AltarDeluxe.esp` in `Plugins.txt` to this:
+
+```
+#AltarDeluxe.esp
+```
+
+Steam installs this file with the Standard Edition too, but the game does not load it. TesSyncMapInjector still counts it. Every plugin below it then gets the wrong number, and OOORF's creatures and items do not get their models. The game can crash when the first OOORF creature appears, for example as soon as you leave the starter dungeon.
+
+- If your mod manager changes the line back, move `AltarDeluxe.esp` to the end of the list, below OOORF and all other mods.
+- You can do this with an existing save.
+- If you own the Deluxe Edition, leave the line as it is.
 
 ### Example load order
 
 This is `Plugins.txt` with the game's own files first, then the Unofficial Patch, then OOORF, then other mods. Leave out every line that you have no file for.
 
-```
-Oblivion.esm
-DLCBattlehornCastle.esp
-DLCFrostcrag.esp
-DLCHorseArmor.esp
-DLCMehrunesRazor.esp
-DLCOrrery.esp
-DLCShiveringIsles.esp
-DLCSpellTomes.esp
-DLCThievesDen.esp
-DLCVileLair.esp
-Knights.esp
-AltarESPMain.esp
-AltarDeluxe.esp
-Unofficial Oblivion Remastered Patch.esp
-Unofficial Oblivion Remastered Patch - Deluxe.esp
-Oscuro's_Oblivion_Overhaul.esp
-Shades_Simple_Saddlebags.esp
-UnlimitedRingsRedux.esp
-OOMC_ImperialCityMages.esp
-OOO_OOMC_Compatibility_Patch.esp
-OOO_UnlimitedRingsReduxPatch.esp
-OOO_DeluxeEdition.esp
-OOO_UORP.esp
-```
+> **AltarDeluxe.esp, Standard Edition:** write `#AltarDeluxe.esp` instead, and leave out the two other lines with "Deluxe" in the name (see [why](#standard-edition-switch-off-altardeluxeesp)). On the Deluxe Edition, keep the line as it is.
+>
+> Linked lines are mods we recommend. They are optional. Click a name to open its page.
+>
+> Oblivion.esm\
+> DLCBattlehornCastle.esp\
+> DLCFrostcrag.esp\
+> DLCHorseArmor.esp\
+> DLCMehrunesRazor.esp\
+> DLCOrrery.esp\
+> DLCShiveringIsles.esp\
+> DLCSpellTomes.esp\
+> DLCThievesDen.esp\
+> DLCVileLair.esp\
+> Knights.esp\
+> AltarESPMain.esp\
+> **AltarDeluxe.esp**\
+> [Unofficial Oblivion Remastered Patch.esp](https://www.nexusmods.com/oblivionremastered/mods/477)\
+> [Unofficial Oblivion Remastered Patch - Deluxe.esp](https://www.nexusmods.com/oblivionremastered/mods/477)\
+> **Oscuro's_Oblivion_Overhaul.esp**\
+> [Shades_Simple_Saddlebags.esp](https://www.nexusmods.com/oblivionremastered/mods/1667)\
+> [UnlimitedRingsRedux.esp](https://www.nexusmods.com/oblivionremastered/mods/2457)\
+> [OOMC_ImperialCityMages.esp](https://www.nexusmods.com/oblivionremastered/mods/4992)\
+> OOO_OOMC_Compatibility_Patch.esp\
+> OOO_UnlimitedRingsReduxPatch.esp\
+> OOO_DeluxeEdition.esp\
+> OOO_UORP.esp
 
 The patches that start with `OOO_` go last, below the main plugin and below the mod that each one is for.
 
@@ -130,6 +148,8 @@ These mods in the list are recommended, not required:
 ## Known issue: crash after loading a save
 
 The game can crash at the end of loading a save file, most often in the first few loads after you install, because UE4SS is rebuilding its cached changes. Keep trying and the issue will stop after a few attempts. As a general precaution for playing any mods, save often and always keep more than one save.
+
+If the game crashes every time at the same place, for example each time you leave the starter dungeon, and you have the Standard Edition, check the line `AltarDeluxe.esp` in `Plugins.txt` (see [Standard Edition](#standard-edition-switch-off-altardeluxeesp)).
 
 ## Verifying the install
 
@@ -157,6 +177,7 @@ If the log looks different:
 | A Git SHA other than `5e627997` or `30afe5ff` | Wrong UE4SS | Install "UE4SS new" over it (see *Check UE4SS first*). |
 | `Failed to load dll <…\RAX\dlls\main.dll> for mod RAX` | Wrong UE4SS: RAX cannot load, so the new dungeons do not load | The same. |
 | No `[RAX] build` line | RAX did not load | Check the Git SHA. If it is one of the two, check that `Mods\RAX\` holds `enabled.txt` and `dlls\main.dll`. |
+| Standard Edition: `AltarDeluxe.esp skipped! No ini or json found.` above the line `Oscuro's_Oblivion_Overhaul.esp loaded with plugin id` | TesSyncMapInjector counts a plugin that the game does not load, so OOORF's creatures and items do not get their models. The game can crash when an OOORF creature appears. | Write `#AltarDeluxe.esp` in `Plugins.txt` (see [Standard Edition](#standard-edition-switch-off-altardeluxeesp)). The log then says `#AltarDeluxe.esp skipped! No esp found.` On the Deluxe Edition, the line is correct as it is. |
 | `[BEGONE] This UE4SS is too old`, or many `[BEGONE] ERR timer` lines | Wrong UE4SS. These lines are not the cause of a crash. | Install "UE4SS new" over it. You can also delete `Mods\Begone\`: it is a test tool that you do not need to play. |
 
 MagicLoader is a separate program that runs before the game. It writes its own log at `<game>\MagicLoader\Log.txt`, not the UE4SS log.

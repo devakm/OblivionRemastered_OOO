@@ -186,6 +186,7 @@ Want the new balance without the new places, quests and people? That is [url=htt
 [list=1]
 [*]Copy the [i]OblivionRemastered[/i] folder from the archive into your game folder and let it merge.
 [*]Open [i]Plugins.txt[/i] in [i]OblivionRemastered\Content\Dev\ObvData\Data[/i] and add this line at the end: [b]Oscuro's_Oblivion_Overhaul.esp[/b] (see the example load order below)
+[*][b]Standard Edition only:[/b] in the same file, change the line [b]AltarDeluxe.esp[/b] to [b]#AltarDeluxe.esp[/b]. Without this, the game can crash as soon as you leave the starter dungeon (see below)
 [*]Run MagicLoader, then start the game.
 [*]Check [i]UE4SS.log[/i] for the two lines in the warning above.
 [/list]
@@ -193,10 +194,14 @@ These steps assume a manual install. Mod managers such as Vortex should work too
 
 You need the Steam version of the game (Game Pass is not supported) and about 4 GB of free space. An existing save works. You do not need the Deluxe Edition.
 
+[b]Why the Standard Edition needs #AltarDeluxe.esp:[/b] Steam installs that file with the Standard Edition too, but the game does not load it. TesSyncMapInjector still counts it, and then OOORF's creatures and items do not get their models. If your mod manager changes the line back, move it to the end of the list, below OOORF and all other mods. You can do this with an existing save. If you own the Deluxe Edition, leave the line as it is.
+
 [b]Example load order[/b]
 [spoiler]This is [i]Plugins.txt[/i] with the game's own files first, then the Unofficial Patch, then OOORF, then other mods. Leave out every line that you have no file for.
 
-Colored lines are mods we recommend. They are optional. Click a name to open its page. The OOO patch for a mod has the same color as the mod.
+[color=#FF6B6B][b]Red line, Standard Edition:[/b][/color] write [b]#AltarDeluxe.esp[/b] instead of AltarDeluxe.esp, and leave out the two other lines with "Deluxe" in the name. On the Deluxe Edition, keep the line as it is.
+
+The other colored lines are mods we recommend. They are optional. Click a name to open its page. The OOO patch for a mod has the same color as the mod.
 
 Oblivion.esm
 DLCBattlehornCastle.esp
@@ -210,7 +215,7 @@ DLCThievesDen.esp
 DLCVileLair.esp
 Knights.esp
 AltarESPMain.esp
-AltarDeluxe.esp
+[color=#FF6B6B]AltarDeluxe.esp[/color]
 [url=https://www.nexusmods.com/oblivionremastered/mods/477][color=#7FD08A]Unofficial Oblivion Remastered Patch.esp[/color][/url]
 [url=https://www.nexusmods.com/oblivionremastered/mods/477][color=#7FD08A]Unofficial Oblivion Remastered Patch - Deluxe.esp[/color][/url]
 [b]Oscuro's_Oblivion_Overhaul.esp[/b]
@@ -247,6 +252,7 @@ This is a beta. It is feature complete, but only a small group has played it so 
 [list]
 [*][b]Before you report a crash or a bug, check your UE4SS[/b] (see the red warning under Install), and send [i]UE4SS.log[/i] with the report.
 [*]The game can crash at the end of loading a save file, most often in the first few loads after you install, because UE4SS is rebuilding its cached changes. Keep trying and the issue will stop after a few attempts. As a general precaution for playing any mods, save often and always keep more than one save.
+[*]If the game crashes every time you leave the starter dungeon and you have the Standard Edition, check the line [i]AltarDeluxe.esp[/i] in [i]Plugins.txt[/i] (see Install).
 [*]At the Strid River and West Kvatch camps, one or two rangers can float a little above their bedrolls. This will be fixed in the next version.
 [/list]
 
