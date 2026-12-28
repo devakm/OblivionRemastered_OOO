@@ -8,10 +8,11 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 
-**State on 2026-12-27:** the page is live and its text equals `page.bbcode`, with the Standard Edition instructions
-(`#AltarDeluxe.esp`). Main file `OOORF_beta1.7z`, optional file
+**State on 2026-12-28:** the page is live with beta1: main file `OOORF_beta1.7z`, optional file
 `OOORF_beta1_debugging_tools_2.7z` (checksums in [`../beta1-release-record.md`](../beta1-release-record.md)). The game files equal
-beta1.1, so there is no beta1.1 file on Nexus.
+beta1.1, so there is no beta1.1 file on Nexus. `page.bbcode` and `meta.json` are ready for beta2 and ahead of the live page in three
+places: the patch for Balanced Unleveled Rewards, the RAX line (effect icons, console crash), and the floating rangers ("in a later
+version"). Paste the text when the beta2 files are on Nexus.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 

@@ -3,18 +3,18 @@
 > **First time?** Install the [dependencies](dependencies.md) (Oblivion Remastered, UE4SS, MagicLoader, TesSyncMapInjector) before installing OOORF.
 
 > **Upgrading from alpha91 or earlier:** install "UE4SS new" (see
-> [dependencies](dependencies.md)) **before** you install beta1. Install the
-> UE4SS update and the beta1 archive together. The beta1 `RAX` DLL cannot
+> [dependencies](dependencies.md)) **before** you install OOORF. Install the
+> UE4SS update and the OOORF archive together. The new `RAX` DLL cannot
 > load on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
 >
 > alpha91 also installed `Begone` and `OOO_REFRFix` into `…\Binaries\Win64\ue4ss\Mods\`
-> by default. Beta1 does not: they are optional test mods, from beta1.1 in
+> by default. The betas do not: they are optional test mods, from beta1.1 in
 > a separate download (see *Optional test mods*). Installing over alpha91 does **not** remove the old
 > copies. Delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them; to
 > use them, copy in the new versions from that download.
 
-> **Upgrading from an alpha to beta1:** delete the old OOO paks from
-> `…\Content\Paks\~mods\` before you install. Beta1 has three pak sets
+> **Upgrading from an alpha to a beta:** delete the old OOO paks from
+> `…\Content\Paks\~mods\` before you install. The betas have three pak sets
 > (`OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P`) instead of up to a hundred loose
 > ones, and an old map pak left in place can win over the new one. See
 > *Upgrading from an alpha* below.
@@ -50,8 +50,8 @@ You need about 4 GB of free space. An existing save works. You do not need the D
 Mod managers such as Vortex and Mod Organizer 2 should work, but they are not tested and not required. The tested way is *Install — manual* below.
 
 > **Mod Organizer 2 and beta1 from GitHub:** beta1 held the optional test mods in the main archive, and MO2 installed them although you
-> did not choose them, because it moves every `ue4ss\Mods` folder that it finds in an archive into the mod. beta1.1 fixes this: replace
-> beta1 with it. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
+> did not choose them, because it moves every `ue4ss\Mods` folder that it finds in an archive into the mod. beta1.1 and later releases do
+> not have this fault: replace beta1 with the current release. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
 > alpha.
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
@@ -194,12 +194,12 @@ In-game smoke test: spawn into the world (any new game or existing save). Encoun
 
 ## Upgrading from an alpha
 
-**Mod Organizer 2:** install the beta1 archive as a new mod and disable or remove the
+**Mod Organizer 2:** install the new archive as a new mod and disable or remove the
 old OOO mod. Do not merge them.
 
 **Manual:** `old_pak_files.txt` in the archive lists every loose pak file an OOO alpha
 installed. Delete the ones you have from `…\Content\Paks\~mods\`, then install
-beta1. To do it in one step, open PowerShell in the `~mods` folder, with
+the new release. To do it in one step, open PowerShell in the `~mods` folder, with
 `old_pak_files.txt` copied into it. This shows what it would delete:
 
 ```powershell

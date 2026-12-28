@@ -41,8 +41,8 @@ Get it from <https://www.nexusmods.com/oblivionremastered/mods/32>, under
 installs over an existing UE4SS: overwrite the files.
 
 **UE4SS v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0)
-(`UE4SS_v4.0.0.zip`) works too: it was tested in game with beta1.1 on
-26 December 2026. If you have it, keep it. Later versions are not tested.
+(`UE4SS_v4.0.0.zip`) works too: it was tested in game with beta1.1 and
+beta2 in December 2026. If you have it, keep it. Later versions are not tested.
 
 The **"UE4SS stable"** main file (3.0.1.a) is **not supported** from alpha92.
 OOO's `RAX` mod contains a native DLL built for "UE4SS new". On

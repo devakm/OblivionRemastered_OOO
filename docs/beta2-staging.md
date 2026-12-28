@@ -71,10 +71,10 @@ All other item and creature containers are equal to `dist/` of their project.
 
 ## After that
 
-1. The install test. `dist/beta2-test.7z` is built (2026-12-28, 1,423,496,254 bytes, SHA-256 `139d5485224a9ca2`, 49 files, each one equal to the staged file).
-   The user removes the nine `_1_P` files first. Open: the maps of the merged `OOO_Maps_P`, at Yeleri. The user starts at the outer
-   door, `player.moveto 11002ACA`, *"so I can check the grass"*, and goes in by that door.
-2. Texts that still say beta1 or beta1.1: README, `installation.md`, `changelog.md`, `nexus/`, the website. The icons and the
-   console fix are already in README, `overview.md`, `dependencies.md`, `installation.md` and the notes, not yet in `nexus/` and on the website.
-   The BUR patch is in all of them and in `nexus/page.bbcode`, so that file is ahead of the live Nexus page. It is not on the website.
-3. `release.py beta2`, then publish on the user's word.
+1. **Done: the install test passed, 2026-12-28.** User: *"Yeleri grass and map both look right"* (outer door, `player.moveto 11002ACA`).
+   `dist/beta2-test.7z` (1,423,496,254 bytes, SHA-256 `139d5485224a9ca2`): all 40 game files in the install equal it, and no `_1_P`
+   pack was left. The run of 17:06 to 17:25 with UE4SS v4.0.0: RAX build `55dfd55`, no error line, a normal exit.
+2. **Done: the version texts,** README, `installation.md`, `dependencies.md`, `changelog.md` and `nexus/`. `nexus/page.bbcode` is ahead of the
+   live Nexus page. The website has its beta2 pages on devnull `claude/beta2-site`.
+3. `release.py beta2` on this branch, then publish on the user's word: merge (no fast-forward), push `main` and the tag, the GitHub
+   release, the website, Nexus.
