@@ -180,6 +180,7 @@ ESPs under `…\Data\OptionalPatches\`; move one up into `…\Data\` to enable i
 | `OOO_OOMC_Compatibility_Patch.esp` | [Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992) |
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477) |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457) |
+| `OOO_BUR_compatibility.esp` | [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157), from beta2. Load that mod below OOORF, and the patch last. |
 
 `OOO_NoSeducers.esp` in the same folder needs no other mod. It keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
 

@@ -17,8 +17,8 @@ quests. It is a full install, for new players and for everyone who has beta1 or 
 - **Script messages and menus show without the `[NL]` tag,** for example after the death of Eregor.
 - **OOO's special effects have their own names and icons in the menus.** Before, many of them were
   just called "Script Effect", and they all had the same icon.
-- **About 140 weapons, staves, robes and other items have a model and an icon now.** Most of them
-  are from the Shivering Isles. OOO already gave them to its enemies and chests.
+- **145 weapons, staves, robes and other items have a model and an icon now.** Most of them are
+  from the Shivering Isles. OOO already gave them to its enemies and chests.
 
 ### Installing over beta1 or beta1.1
 
@@ -82,7 +82,8 @@ the icon of a base-game item that looks like them. The name, damage and enchantm
   one, and the base game has no model that fits it.
 - **The dagger that Priests of Order conjure** has a model, and its spell has its name and icon.
 - **The ten shards of the Gargoyles** look like gems, as their icons do.
-- **Cyrodiil:** a few single pieces, for example the Scorpion Shield and the Eboron boots.
+- **Cyrodiil:** a few single pieces, for example the Scorpion Shield and the Eboron boots. The base
+  game has no capes, so the Crimson Cape and two cloaks show as a hood.
 
 ### Names and icons for OOO's special effects
 
@@ -112,6 +113,19 @@ next to the `SyncMap` folder.
 - **Bone arrows** do 17 or 18 damage at every level, depending on the type. Before, it was 11 to
   19, depending on your level.
 - **The Bound Bow** does 20 damage, not 15, as in the Unofficial Oblivion Remastered Patch.
+
+### New optional patch: Balanced Unleveled Rewards
+
+[Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157) gives quest
+rewards the same values at every level. It can load after OOORF now, with the new optional plugin
+`OOO_BUR_compatibility.esp`:
+
+- Load `Balanced Unleveled Rewards.esp` below OOORF, and the patch at the end of the list.
+- Rewards that OOO changes keep OOO's values. All other rewards get the values of that mod.
+- There are two exceptions. With the patch, the Diadem of Euphoria and the Thorn Shield have the
+  same values at every level. In OOO alone, they depend on your level.
+
+The patch is in `Data/OptionalPatches`. You do not need it if you do not use that mod.
 
 ### Known issues
 

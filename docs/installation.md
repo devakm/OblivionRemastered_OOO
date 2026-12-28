@@ -78,6 +78,12 @@ On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 t
 
 `OOO_NoSeducers.esp` keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
 
+`OOO_BUR_compatibility.esp` (from beta2) is for [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157). Without the patch, that mod puts its own values over many quest rewards that OOO changes. Load the three plugins in this order, the patch at the end of the list:
+
+> Oscuro's_Oblivion_Overhaul.esp\
+> Balanced Unleveled Rewards.esp\
+> OOO_BUR_compatibility.esp
+
 ## Install — manual
 
 1. Open the `.7z` in 7-Zip.

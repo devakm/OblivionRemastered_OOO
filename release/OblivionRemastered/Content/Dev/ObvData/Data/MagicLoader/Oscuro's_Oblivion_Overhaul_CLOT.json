@@ -106,6 +106,15 @@
     "LOC_FN_zOOODBSignet": "Dragonborne Ring",
     "LOC_FN_zOOODBAmuletReward": "Dragonborne Amulet",
     "LOC_FN_zOOODBSignetAlain": "Dragonborne Ring",
-    "LOC_FN_zOOODBAmuletAlain": "Dragonborne Amulet"
+    "LOC_FN_zOOODBAmuletAlain": "Dragonborne Amulet",
+	"LOC_FN_BlackandRedCloakOOO": "Black and Red Cloak",
+	"LOC_FN_CrimsonCapeOOO": "Crimson Cape",
+	"LOC_FN_CrimsonCloakOOO": "Crimson Cloak",
+	"LOC_FN_OOOSEHereticHood3": "Heretic Crusader Hood",
+    "LOC_FN_OOOSEHereticHood5": "Heretic Transformed Hood",
+    "LOC_FN_OOOSEHereticRobe1": "Heretic Novice Robe",
+    "LOC_FN_OOOSEHereticRobe3": "Heretic Crusader Robe",
+    "LOC_FN_OOOSEZealotHood3": "Zealot Proselytizer Hood",
+    "LOC_FN_OOOSEZealotRobe3": "Zealot Proselytizer Robe"
   }
 }

@@ -180,6 +180,7 @@ REDIRECTS = {
         f"{_DATA}/OOO_UnlimitedRingsReduxPatch.esp",
     f"{_OPT}/OOO_UORP.esp": f"{_DATA}/OOO_UORP.esp",
     f"{_OPT}/OOO_NoSeducers.esp": f"{_DATA}/OOO_NoSeducers.esp",
+    f"{_OPT}/OOO_BUR_compatibility.esp": f"{_DATA}/OOO_BUR_compatibility.esp",
     # Begone config: live uses a version-stamped filename; repo keeps the plain
     # name. Track the current (v3) live file.
     f"{_BEGONE_CFG}/OscurosOblivionOverhaul.json":
