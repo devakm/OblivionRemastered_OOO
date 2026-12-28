@@ -30,40 +30,7 @@ models. The game can then crash as soon as you leave the starter dungeon. The ch
 an existing save. The [install guide](https://devakm.github.io/devnull/OOO/OBR/install.html) has the
 details.
 
-### Dungeons
-
-- **Yeleri, entrance:** grass no longer grows through the stone floor.
-- **Yeleri, Eregor's room:** two sarcophagi that OOO removed are gone. One of them stood around a
-  brazier, so the brazier is free now. The statue and its six candles hung in the air above another
-  sarcophagus. They stand on it now.
-- **Cehani:** a closed gate stood in a hall where OOO has no gate. Six chests were behind the gate.
-  The gate is gone. Ten chests that hung in the air or were sunk into the stone now stand on the
-  stone.
-- **Arondar:** in Arondar Arestenia, a base-game chest stood on a pedestal, and OOO's armory chest
-  was hidden inside the pedestal. The base-game chest is gone. The armory chest stands on the
-  pedestal now.
-- **Deep Cover Cave:** OOO removed two campfires and two traps, but some parts of them still showed.
-  The stone rings of the campfires are gone. The maces and the pressure plates of the traps are gone
-  too.
-- **Drowned Hopes Cave:** the stone ring of a campfire that OOO removed is gone.
-- **Red Gill Cave:** OOO moved four trap planks, a candle and a bowl, but copies of them still stood
-  at the old places. These copies are gone. A chest that hung in the air now stands on the floor.
-- **Broken crates and barrels** that OOO removed are gone from Deep Cover Cave, Drowned Hopes Cave,
-  Grave Ground Cave and Red Gill Cave.
-- **Thundering Steps Cave:** there were two copies of the exit ladder. Now there is one ladder.
-- **Varastal:** OOO removed a door, but the glow of the door still hung in the empty arch. The glow
-  is gone.
-- **Narind:** the spikes of a trap that OOO removed are gone. Nine chests that hung in the air or
-  were sunk into the floor now stand on the floor.
-- **Barastas:** a chest that was sunk deep into the floor now stands on the floor.
-- **Blood Clot Cave:** two barrels next to a fire were sunk into the ground. They stand on the ground
-  now.
-- **Local map:** in 12 dungeons, north on the local map pointed in the wrong direction. It is correct
-  now in these dungeons: Blood Clot Cave, Broken Tooth Cave, Dostares, Drowned Hopes Cave, Gloom Way
-  Cave, Grave Ground Cave, Lipsand Tarn Sacred Halls, Narind, Red Gill Cave, Rosulas, Varastal and
-  Yeleri.
-
-### Torches
+### Drop Lit Torches
 
 If you hold a torch and draw a two-handed weapon, a staff or a bow, OOO makes you drop the torch.
 beta2 fixes four problems:
@@ -75,39 +42,6 @@ beta2 fixes four problems:
 - OOO shows far fewer messages when you drop a torch or pick up a torch.
 
 If you draw a one-handed weapon and carry no shield, you keep the torch in your hand.
-
-### Two custom lights replaced
-
-A custom light in a plugin can crash Oblivion Remastered. OOO still had two custom lights: the
-lantern in Ocato's chambers in the Imperial City, and the light of a dropped torch. beta2 replaces
-both with base-game lights. We have no report of a crash from these two lights.
-
-### Items that had no model
-
-Most of these items used classic OOO art that does not exist in Oblivion Remastered. Each item now
-has the model and the icon of a similar item. The items keep the damage and the enchantments that OOO
-gave them.
-
-- **Golden Saints:** the one-handed Aureal weapons and the Lustrous Aureal Arrow. Golden
-  Saints now always carry a one-handed weapon. OOO could also give them a two-handed weapon, but
-  Oblivion Remastered has no two-handed model for Golden Saints.
-- **Dark Seducers:** the Mazken bows, daggers and staves, and the Beguiling Mazken Arrow.
-- **Priests of Order:** the robes, the masks, and the dagger that the priests conjure. The spell that
-  conjures the dagger has its name and icon now.
-- **Heretics and zealots:** the axes, blades, robes and hoods.
-- **Staves:** 57 staves that Grummites and heretics can carry, for example the Welkynd Staff of Frost.
-- **Ghostly weapons:** the longsword, war axe, battle axe, mace and warhammer.
-- **Amber and Madness matrices:** the 14 matrices that OOO adds have a model, an icon and a name. OOO
-  gave 22 base-game matrices an icon that does not exist in Oblivion Remastered. These matrices have
-  the base-game icon again.
-- **Gargoyle shards:** the ten shards that Gargoyles can carry, for example the Windfist Shard, now
-  have a gem as their model. Their icons already showed gems.
-- **Single items in the Shivering Isles:** Bregor's Helmet, the Baliwog Mace, the Obelisk Shard and
-  the Dark Crystals.
-- **Single items in Cyrodiil:** the Hestarius Family Crest Shield, the Boots of the Void, the Valen
-  Hood, and the Imperial Watch, Imperial Elite and Unfinished Blackwood Cuirasses.
-- **Capes and cloaks:** the base game has no capes. OOO's capes and cloaks, for example the Crimson
-  Cape, show as a hood.
 
 ### Names and icons for OOO's script effects
 
@@ -142,6 +76,72 @@ The game shows the tag `[NL]` in front of a text that it does not find in its te
 - **Blood Golem:** the golem that vampires summon is now called Blood Golem. Before, it was called
   Flesh Golem.
 - **Notices in Anvil:** the notices now say "Countess Umbranox", and we corrected the spelling.
+
+### Dungeons
+
+- **Yeleri, entrance:** grass no longer grows through the stone floor.
+- **Yeleri, Eregor's room:** two sarcophagi that OOO removed are gone. One of them stood around a
+  brazier, so the brazier is free now. The statue and its six candles hung in the air above another
+  sarcophagus. They stand on it now.
+- **Cehani:** a closed gate stood in a hall where OOO has no gate. Six chests were behind the gate.
+  The gate is gone. Ten chests that hung in the air or were sunk into the stone now stand on the
+  stone.
+- **Arondar:** in Arondar Arestenia, a base-game chest stood on a pedestal, and OOO's armory chest
+  was hidden inside the pedestal. The base-game chest is gone. The armory chest stands on the
+  pedestal now.
+- **Deep Cover Cave:** OOO removed two campfires and two traps, but some parts of them still showed.
+  The stone rings of the campfires are gone. The maces and the pressure plates of the traps are gone
+  too.
+- **Drowned Hopes Cave:** the stone ring of a campfire that OOO removed is gone.
+- **Red Gill Cave:** OOO moved four trap planks, a candle and a bowl, but copies of them still stood
+  at the old places. These copies are gone. A chest that hung in the air now stands on the floor.
+- **Broken crates and barrels** that OOO removed are gone from Deep Cover Cave, Drowned Hopes Cave,
+  Grave Ground Cave and Red Gill Cave.
+- **Thundering Steps Cave:** there were two copies of the exit ladder. Now there is one ladder.
+- **Varastal:** OOO removed a door, but the glow of the door still hung in the empty arch. The glow
+  is gone.
+- **Narind:** the spikes of a trap that OOO removed are gone. Nine chests that hung in the air or
+  were sunk into the floor now stand on the floor.
+- **Barastas:** a chest that was sunk deep into the floor now stands on the floor.
+- **Blood Clot Cave:** two barrels next to a fire were sunk into the ground. They stand on the ground
+  now.
+- **Local map:** in 12 dungeons, north on the local map pointed in the wrong direction. It is correct
+  now in these dungeons: Blood Clot Cave, Broken Tooth Cave, Dostares, Drowned Hopes Cave, Gloom Way
+  Cave, Grave Ground Cave, Lipsand Tarn Sacred Halls, Narind, Red Gill Cave, Rosulas, Varastal and
+  Yeleri.
+
+### Two custom lights replaced
+
+A custom light in a plugin can crash Oblivion Remastered. OOO still had two custom lights: the
+lantern in Ocato's chambers in the Imperial City, and the light of a dropped torch. beta2 replaces
+both with base-game lights. We have no report of a crash from these two lights.
+
+### Items that had no model
+
+Most of these items used classic OOO art that does not exist in Oblivion Remastered. Each item now
+has the model and the icon of a similar item. The items keep the damage and the enchantments that OOO
+gave them.
+
+- **Golden Saints:** the one-handed Aureal weapons and the Lustrous Aureal Arrow. Golden
+  Saints now always carry a one-handed weapon. OOO could also give them a two-handed weapon, but
+  Oblivion Remastered has no two-handed model for Golden Saints.
+- **Dark Seducers:** the Mazken bows, daggers and staves, and the Beguiling Mazken Arrow.
+- **Priests of Order:** the robes, the masks, and the dagger that the priests conjure. The spell that
+  conjures the dagger has its name and icon now.
+- **Heretics and zealots:** the axes, blades, robes and hoods.
+- **Staves:** 57 staves that Grummites and heretics can carry, for example the Welkynd Staff of Frost.
+- **Ghostly weapons:** the longsword, war axe, battle axe, mace and warhammer.
+- **Amber and Madness matrices:** the 14 matrices that OOO adds have a model, an icon and a name. OOO
+  gave 22 base-game matrices an icon that does not exist in Oblivion Remastered. These matrices have
+  the base-game icon again.
+- **Gargoyle shards:** the ten shards that Gargoyles can carry, for example the Windfist Shard, now
+  have a gem as their model. Their icons already showed gems.
+- **Single items in the Shivering Isles:** Bregor's Helmet, the Baliwog Mace, the Obelisk Shard and
+  the Dark Crystals.
+- **Single items in Cyrodiil:** the Hestarius Family Crest Shield, the Boots of the Void, the Valen
+  Hood, and the Imperial Watch, Imperial Elite and Unfinished Blackwood Cuirasses.
+- **Capes and cloaks:** the base game has no capes. OOO's capes and cloaks, for example the Crimson
+  Cape, show as a hood (for now).
 
 ### Changed item values
 
