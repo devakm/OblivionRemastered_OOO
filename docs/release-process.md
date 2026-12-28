@@ -58,6 +58,14 @@ Rules that keep staging safe:
   `~mods` folder with `release/` when a release adds new content. A creature
   tracker generated on a SpawnClone branch behind `main` misses main's newer
   creatures; the gather then warns and reads main's registry itself.
+- **A new data file is staged only if the item tracker names it.** A data file is a config file that a mod
+  reads and that is neither a pak nor a plugin, for example `Data/EffectIcons/Oscuro's_Oblivion_Overhaul.ini`,
+  the icons of OOO's script effects for RAX. ItemClone lists such a file in the table *Release data files* of
+  its item tracker, with its SHA-256 and what it needs. The gather then shows it as `added`, and after
+  that it refreshes the file like the others. Stage it together with what it needs: the icon file needs RAX
+  build `55dfd55` or later, and that RAX shows no icons without the file. The gather reads the tracker of
+  ItemClone `main`, so an entry on a branch is not seen. The first release with a new kind of file also
+  needs it in the player texts: `README.md`, `overview.md`, `dependencies.md`, `installation.md`.
 - **A new optional plugin is staged by name.** An installed plugin such as
   `OOO_NoSeducers.esp` can be a test version. While it is not in `release/`, the
   gather only reports it (`not-staged`). When the version is final, run
