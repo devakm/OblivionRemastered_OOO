@@ -8,7 +8,8 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 
-**State on 2026-12-27:** the page is live and its text equals `page.bbcode`. Main file `OOORF_beta1.7z`, optional file
+**State on 2026-12-27:** the page is live. `page.bbcode` is newer than the live text: the Standard Edition instructions
+(`#AltarDeluxe.esp`) are not pasted yet. Main file `OOORF_beta1.7z`, optional file
 `OOORF_beta1_debugging_tools_2.7z` (checksums in [`../beta1-release-record.md`](../beta1-release-record.md)). The game files equal
 beta1.1, so there is no beta1.1 file on Nexus.
 
