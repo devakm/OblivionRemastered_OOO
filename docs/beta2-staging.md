@@ -54,8 +54,8 @@ three `_1_P` test packs are in `OOO_Maps_P`. Log: `work/pakset_beta2_build.txt`.
 - `gather_live.py` finds nothing more to add or update.
 - `OOO_BUR_compatibility.esp` still fits the plugin (393 of its records are equal, 13 are the user's own values).
 
-**Not tested in game:** the rest of NLTEXT-T1, the locked cupboard (`player.moveto 00081365`) and the messages after the death of
-Eregor. The weather question passed with NLTEXT-T2.
+**Script messages, all passed in game:** the weather question with NLTEXT-T2. User, 2026-12-28, on the locked cupboard
+(`player.moveto 00081365`): *"no [NL] tag"*. On the messages after the death of Eregor: *"was already tested and verified"*.
 
 **When OOO's quest rewards change again,** build `OOO_BUR_compatibility.esp` again: it holds copies of OOO's records.
 
@@ -72,7 +72,8 @@ All other item and creature containers are equal to `dist/` of their project.
 ## After that
 
 1. The install test. `dist/beta2-test.7z` is built (2026-12-28, 1,423,496,254 bytes, SHA-256 `139d5485224a9ca2`, 49 files, each one equal to the staged file).
-   The user removes the nine `_1_P` files first.
+   The user removes the nine `_1_P` files first. Open: the maps of the merged `OOO_Maps_P`, at Yeleri. The user starts at the outer
+   door, `player.moveto 11002ACA`, *"so I can check the grass"*, and goes in by that door.
 2. Texts that still say beta1 or beta1.1: README, `installation.md`, `changelog.md`, `nexus/`, the website. The icons and the
    console fix are already in README, `overview.md`, `dependencies.md`, `installation.md` and the notes, not yet in `nexus/` and on the website.
    The BUR patch is in all of them and in `nexus/page.bbcode`, so that file is ahead of the live Nexus page. It is not on the website.
