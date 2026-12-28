@@ -15,6 +15,7 @@ Scope, user 2026-12-27: *"I want a fast release to fix more critical issues."* T
 
 The 99 records: 68 placed objects, 11 scripts, 6 records of Cirion's Helmet, 14 bone arrows. MapClone's guide counts 90,
 because it leaves out nine objects of `OOO_LeftoverFix.esp` where only the flag "Initially Disabled" changed.
+The helmet and the arrows are the user's own edit in the plugin (user, 2026-12-28). The notes have a section on them.
 
 The files from before (beta1.1) are in `work/beta1.1_before_beta2/` (not in git).
 
@@ -27,7 +28,6 @@ The files from before (beta1.1) are in `work/beta1.1_before_beta2/` (not in git)
    The line "Local map" in the notes counts 12 dungeons and is right only after this step. Without it, the number is 2.
 2. **NLTEXT-T1.** The messages without `[NL]` are in the staged plugin and not tested in game. Quick test in MapClone
    `docs/open-test-asks.md`, number 30. All 21 text keys have a sentence in `release/`.
-3. **Cirion's Helmet and the bone arrows.** No project has a record of this change. The notes have a section on it. The user confirms it.
 
 ## Not in beta2, unless the user says so
 
