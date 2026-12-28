@@ -32,7 +32,7 @@
   {
     "edid": "Torchkeyold",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00651E",
-    "full": "Old Torch Key",
+    "full": "LOC_FN_Torchkeyold",
     "modl": "Lights\\Torch02.NIF"
   },
   {

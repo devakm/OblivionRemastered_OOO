@@ -166,6 +166,55 @@ def test_report_names_a_new_optional_plugin_and_how_to_stage_it(trees, capsys):
     assert "not-staged: 1" in out and "--only OOO_NoSeducers.esp" in out
 
 
+ICONS = "Content/Dev/ObvData/Data/EffectIcons/Oscuro's_Oblivion_Overhaul.ini"
+ITEM_TRACKER = """<h2>Set summary</h2><span class=pill>NobleItems.pak</span>
+<h2 id="release-data-files">Release data files</h2><table>
+<tr><td><code class="release-file">%s</code></td><td>sha256 <code>52a090ab</code></td></tr></table>
+<h2>Set detail</h2>"""
+
+
+def _item_tracker(tmp_path, rel):
+    p = tmp_path / "item-tracker.html"
+    p.write_text(ITEM_TRACKER % rel, encoding="utf-8")
+    return p
+
+
+def test_data_files_are_read_from_the_item_tracker(tmp_path):
+    p = _item_tracker(tmp_path, ICONS)
+    assert gather_live.parse_item_data_files(p) == {ICONS}
+    assert gather_live.parse_item_data_files(_item_tracker(tmp_path, ICONS.replace("'", "&#x27;"))) == {ICONS}
+    assert gather_live.parse_item_pak_stems(p) == {"NobleItems"}
+    assert gather_live.parse_item_data_files(tmp_path / "missing.html") == set()
+
+
+@pytest.mark.parametrize("rel", ["../Oblivion.ini", "C:/x.ini", "/x.ini", "EffectIcons/x.ini",
+                                 "Content/Paks/~mods/X.pak", "Content/../../x.ini"])
+def test_a_data_file_outside_the_data_folder_stops_the_gather(tmp_path, rel):
+    with pytest.raises(SystemExit):
+        gather_live.parse_item_data_files(_item_tracker(tmp_path, rel))
+
+
+def test_a_new_data_file_is_staged_and_later_refreshed(trees, tmp_path):
+    release, game, put = trees
+    missing = tmp_path / "missing"
+    shiplist, prov = gather_live.build_shiplist(_item_tracker(tmp_path, ICONS), missing, missing, missing)
+    assert prov["data"] == {ICONS}
+    shiplist = {k: v for k, v in shiplist.items() if not k.startswith("Content/Paks/")}
+
+    entries, counts = gather_live.gather(game, apply=True, shiplist=shiplist)
+    assert [(e["rel"], e["state"]) for e in entries] == [(ICONS, "missing-from-live")]
+
+    put(game, ICONS, "[Icons]", age=60)
+    gather_live.gather(game, apply=False, shiplist=shiplist)
+    assert not (release / ICONS).exists()
+    _, counts = gather_live.gather(game, apply=True, shiplist=shiplist)
+    assert counts["added"] == 1 and (release / ICONS).read_text(encoding="utf-8") == "[Icons]"
+
+    put(game, ICONS, "[Icons]\n0015CD=a.dds")
+    _, counts = gather_live.gather(game, apply=True, shiplist=shiplist)
+    assert counts["updated"] == 1 and "0015CD" in (release / ICONS).read_text(encoding="utf-8")
+
+
 CAMPS = {"_comment": "x", "WestKvatch": {"paint": {}}, "Marlek": {"landscape_ops": []},
          "Vyka": {"add_refs": []}}
 

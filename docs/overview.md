@@ -28,10 +28,12 @@ A release is a directory tree the user merges into their `Oblivion Remastered\` 
 | `OptionalPatches/OOO_OOMC_Compatibility_Patch.esp` | Compatibility for **OOMC** ([Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992)). |
 | `OptionalPatches/OOO_UORP.esp` | Compatibility for the Unofficial Oblivion Remaster Patch. |
 | `OptionalPatches/OOO_UnlimitedRingsReduxPatch.esp` | Compatibility for the Unlimited Rings Redux mod. |
+| `OptionalPatches/OOO_BUR_compatibility.esp` | Compatibility for [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157), from beta2. Quest rewards that OOO changes keep OOO's values. |
 | `OptionalPatches/OOO_NoSeducers.esp` | Keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Load it below `Oscuro's_Oblivion_Overhaul.esp`. |
 | `OptionalPatches/SyncMap - DeluxeEdition/Oscuro's_Oblivion_Overhaul.ini` | SyncMap copy for Deluxe-edition users. The alphas pointed some sets at Deluxe Edition models here; from beta1 those sets have their own models and the file is the same as the standard one. |
 | `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json` | Per-record-type JSON exports (ACTI, ALCH, AMMO, ARMO, BOOK, CELL, CELLMAP, CLAS, CLOT, CONT, CREA, DIAL, DOOR, ENCH, FACT, INGR, KEY, MISC, NPC_, QUST, SCPT, SGST, SLGM, SPELL, WEAP). Consumed by **MagicLoader** at game launch. |
 | `SyncMap/Oscuro's_Oblivion_Overhaul.ini` | TES4 FormID → UE5 SoftObjectPath mappings consumed by **TesSyncMapInjector** at load time. |
+| `EffectIcons/Oscuro's_Oblivion_Overhaul.ini` | Menu icons of OOO's script effects (`<FormID>=<icon path>`), read by the bundled `RAX` mod at game start. From beta2. |
 
 ### Engine overlay (`OblivionRemastered/Content/Paks/~mods/`)
 
@@ -49,7 +51,7 @@ Three IoStore pak sets, each a `.pak`, `.ucas` and `.utoc` (nine files):
 
 | Mod | What it does |
 |-----|--------------|
-| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, placed-actor pairing (no second copy of an object that has its own cooked actor), the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap), and the slot fix (an NPC shows the item it wears). Built for "UE4SS new" v3.0.1-1164; it works with UE4SS v4.0.0 too. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
+| `RAX/` | Native DLL (`dlls/main.dll`): custom map loading, the leveled-spell fix, the classic leveled-list level band, one form object per creature that shares a UE5 model, placed-actor pairing (no second copy of an object that has its own cooked actor), the torso fix (puts back a cuirass the game drops in an outfit-to-armor swap), the slot fix (an NPC shows the item it wears), the fix for a game crash when you click some chests and doors in the console, and the icons of OOO's script effects (from the file in `Data/EffectIcons/`). Built for "UE4SS new" v3.0.1-1164; it works with UE4SS v4.0.0 too. The only UE4SS mod installed by default, with no config file (all debug options off). Setup and options: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ### Optional test mods (separate download)
 

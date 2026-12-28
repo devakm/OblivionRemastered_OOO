@@ -37,7 +37,7 @@ safe to repeat, and the working tree keeps what you staged between sessions.
 | 2. Gather plan | `py -3 scripts/gather_live.py` (dry run; tag defaults to the next tag in the newest series, e.g. `beta2` after `beta1`; pass `--tag` to start a series) | yes |
 | 3. Gather copy | `py -3 scripts/gather_live.py --apply [--only GLOB ...]` | yes |
 | 4. Hand edits | edit text files in `release/` directly; resolve any `stale-mtime` rows | yes |
-| 5. Removals | delete `orphan` paks the gather reports (it never deletes) | once |
+| 5. Removals | delete `orphan` paks the gather reports (it never deletes), but first read *The live install holds pak sets* below | once |
 | 6. Audit | compare the staged files with the projects' own builds, see *Audit before the pak sets* below | after the **last** gather `--apply` |
 | 7. SyncMap | 3-gate workflow: `diff-show` → `sync-content` → `apply-swap` | after the **last** gather `--apply` |
 | 8. Highlights | write `docs/release-highlights/alphaNN.md` (hand-written headline notes; optional). The user reads them before stage 11 | yes |
@@ -58,6 +58,14 @@ Rules that keep staging safe:
   `~mods` folder with `release/` when a release adds new content. A creature
   tracker generated on a SpawnClone branch behind `main` misses main's newer
   creatures; the gather then warns and reads main's registry itself.
+- **A new data file is staged only if the item tracker names it.** A data file is a config file that a mod
+  reads and that is neither a pak nor a plugin, for example `Data/EffectIcons/Oscuro's_Oblivion_Overhaul.ini`,
+  the icons of OOO's script effects for RAX. ItemClone lists such a file in the table *Release data files* of
+  its item tracker, with its SHA-256 and what it needs. The gather then shows it as `added`, and after
+  that it refreshes the file like the others. Stage it together with what it needs: the icon file needs RAX
+  build `55dfd55` or later, and that RAX shows no icons without the file. The gather reads the tracker of
+  ItemClone `main`, so an entry on a branch is not seen. The first release with a new kind of file also
+  needs it in the player texts: `README.md`, `overview.md`, `dependencies.md`, `installation.md`.
 - **A new optional plugin is staged by name.** An installed plugin such as
   `OOO_NoSeducers.esp` can be a test version. While it is not in `release/`, the
   gather only reports it (`not-staged`). When the version is final, run
@@ -84,6 +92,20 @@ Rules that keep staging safe:
   need to know first (new requirements, install changes, headline features) in
   `docs/release-highlights/<tag>.md`; step 5 places it under `## Highlights` at the
   top of `docs/per-release/<tag>.md`, which is also the GitHub release body.
+
+### The live install holds pak sets
+
+Since beta1 the game folder holds `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P`, not the loose
+containers. `gather_live.py` compares loose containers, so for the paks its report is not the to-do list:
+
+- **A rebuilt container shows as `no-source`,** the same as one that did not change. For maps, use MapClone's
+  hand-over: `X:\dev\OblivionRemastered_MapClone\docs\ooo-release-handoff.md`. For items and creatures, compare
+  with `dist/` (next section).
+- **`orphan` can be wrong.** The four water maps (`L_OOOR1waterCave_Map`, `L_OOOR2waterCave02_Map`,
+  `L_OOORCastleInterior_Map`, `L_OscuroWaterCellCHMGWell0_Map`) are in no ship-list, but they ship in `OOO_Maps_P`.
+  Do not delete them. Before you delete an orphan, look for it in `manifests/paksets/<last tag>.json`.
+- **A loose container in the game folder can be a test build.** `--apply` without `--only` stages it. Name the
+  files with `--only`.
 
 ### Audit before the pak sets
 

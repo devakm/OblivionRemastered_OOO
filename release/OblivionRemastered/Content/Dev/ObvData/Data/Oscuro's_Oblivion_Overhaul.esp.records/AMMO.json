@@ -962,7 +962,7 @@
   {
     "edid": "OOOSEGoldenSaintArrow9",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:045B0D",
-    "full": "Lustrous Aureal Arrow",
+    "full": "LOC_FN_OOOSEGoldenSaintArrow9",
     "modl": "OOOSE\\Weap\\FemSaint\\arrow.nif"
   },
   {
@@ -1028,7 +1028,7 @@
   {
     "edid": "OOOSEDarkSeducerArrow9",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0A6F57",
-    "full": "Beguiling Mazken Arrow",
+    "full": "LOC_FN_OOOSEDarkSeducerArrow9",
     "modl": "OOOSE\\Weap\\FemDark\\arrow.nif"
   }
 ]

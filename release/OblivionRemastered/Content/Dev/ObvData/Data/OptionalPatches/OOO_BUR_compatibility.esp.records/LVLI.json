@@ -1,0 +1,48 @@
+[
+  {
+    "edid": "SE02LLBoneArrows",
+    "entries": [
+      {
+        "count": 1,
+        "level": 1,
+        "ref_formid": "Oblivion.esm:0135A6"
+      },
+      {
+        "count": 1,
+        "level": 10,
+        "ref_formid": "Oblivion.esm:0788DF"
+      },
+      {
+        "count": 1,
+        "level": 14,
+        "ref_formid": "Oblivion.esm:0788E0"
+      },
+      {
+        "count": 1,
+        "level": 18,
+        "ref_formid": "Oblivion.esm:0788E1"
+      },
+      {
+        "count": 1,
+        "level": 22,
+        "ref_formid": "Oblivion.esm:0788E2"
+      },
+      {
+        "count": 1,
+        "level": 26,
+        "ref_formid": "Oblivion.esm:0788E3"
+      },
+      {
+        "count": 1,
+        "level": 30,
+        "ref_formid": "Oblivion.esm:0788EE"
+      },
+      {
+        "count": 1,
+        "level": 34,
+        "ref_formid": "Oblivion.esm:0788EF"
+      }
+    ],
+    "formid": "Oblivion.esm:0788F0"
+  }
+]

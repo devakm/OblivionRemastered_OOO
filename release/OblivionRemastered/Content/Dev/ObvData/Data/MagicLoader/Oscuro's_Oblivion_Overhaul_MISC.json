@@ -177,6 +177,25 @@
     "LOC_FN_Gem7OpalFlawless": "Flawless Opal",
     "LOC_FN_Gem1PearlPerfect": "Perfect Pearl",
     "LOC_FN_Gem1PearlBlack": "Black Pearl",
-    "LOC_FN_Gem10AmethystPerfect": "Perfect Amethyst"
+    "LOC_FN_Gem10AmethystPerfect": "Perfect Amethyst",
+    "LOC_FN_OOOSE30AmberBattleAxeMatrix": "Amber Battle Axe Matrix",
+    "LOC_FN_OOOSE30AmberClaymoreMatrix": "Amber Claymore Matrix",
+    "LOC_FN_OOOSE30AmberDaggerMatrix": "Amber Dagger Matrix",
+    "LOC_FN_OOOSE30AmberLongbowMatrix": "Amber Composite Bow Matrix",
+    "LOC_FN_OOOSE30AmberShortswordMatrix": "Amber Shortsword Matrix",
+    "LOC_FN_OOOSE30AmberStaffMatrix": "Amber Staff Matrix",
+    "LOC_FN_OOOSE30AmberWarAxeMatrix": "Amber War Axe Matrix",
+    "LOC_FN_OOOSE30MadnessBattleAxeMatrix": "Madness Battle Axe Matrix",
+    "LOC_FN_OOOSE30MadnessDaggerMatrix": "Madness Dagger Matrix",
+    "LOC_FN_OOOSE30MadnessHelmetOpenMatrix": "Madness Open Helmet Matrix",
+    "LOC_FN_OOOSE30MadnessMaceMatrix": "Madness Mace Matrix",
+    "LOC_FN_OOOSE30MadnessShortswordMatrix": "Madness Shortsword Matrix",
+    "LOC_FN_OOOSE30MadnessStaffMatrix": "Madness Staff Matrix",
+    "LOC_FN_OOOSE30MadnessWarhammerMatrix": "Madness Warhammer Matrix",
+    "LOC_FN_OOOSEJayredBone": "Bone",
+    "LOC_FN_OOOSEObeliskShard": "Obelisk Shard",
+    "LOC_FN_OOOSheepWool": "Wool",
+    "LOC_FN_Torchkeyold": "Old Torch Key",
+    "LOC_FN_WolfPeltWargGiant": "Long Fang's Pelt"
   }
 }

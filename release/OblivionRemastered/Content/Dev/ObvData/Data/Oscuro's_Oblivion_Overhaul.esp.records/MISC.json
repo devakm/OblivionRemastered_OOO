@@ -1352,13 +1352,13 @@
   {
     "edid": "OOOSE30AmberShortswordMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:000F08",
-    "full": "Amber Shortsword Matrix",
+    "full": "LOC_FN_OOOSE30AmberShortswordMatrix",
     "modl": "OOOSE\\Matrix\\AmberShortsword.nif"
   },
   {
     "edid": "OOOSE30AmberClaymoreMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:000F09",
-    "full": "Amber Claymore Matrix",
+    "full": "LOC_FN_OOOSE30AmberClaymoreMatrix",
     "modl": "OOOSE\\Matrix\\AmberClaymore.nif"
   },
   {
@@ -1676,25 +1676,25 @@
   {
     "edid": "OOOSE30AmberDaggerMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:003F24",
-    "full": "Amber Dagger Matrix",
+    "full": "LOC_FN_OOOSE30AmberDaggerMatrix",
     "modl": "OOOSE\\Matrix\\AmberDagger.nif"
   },
   {
     "edid": "OOOSE30AmberWarAxeMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:003F25",
-    "full": "Amber War Axe Matrix",
+    "full": "LOC_FN_OOOSE30AmberWarAxeMatrix",
     "modl": "OOOSE\\Matrix\\AmberWarAxe.nif"
   },
   {
     "edid": "OOOSE30AmberBattleAxeMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:003F26",
-    "full": "Amber Battle Axe Matrix",
+    "full": "LOC_FN_OOOSE30AmberBattleAxeMatrix",
     "modl": "OOOSE\\Matrix\\AmberBattleAxe.nif"
   },
   {
     "edid": "OOOSE30AmberStaffMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:003F27",
-    "full": "Amber Staff Matrix",
+    "full": "LOC_FN_OOOSE30AmberStaffMatrix",
     "modl": "OOOSE\\Matrix\\AmberStaff.nif"
   },
   {
@@ -2198,37 +2198,37 @@
   {
     "edid": "OOOSE30MadnessBattleAxeMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00AD1E",
-    "full": "Madness Battle Axe Matrix",
+    "full": "LOC_FN_OOOSE30MadnessBattleAxeMatrix",
     "modl": "OOOSE\\Matrix\\MadnessBattleAxe.nif"
   },
   {
     "edid": "OOOSE30MadnessStaffMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00AD1F",
-    "full": "Madness Staff Matrix",
+    "full": "LOC_FN_OOOSE30MadnessStaffMatrix",
     "modl": "OOOSE\\Matrix\\MadnessStaff.nif"
   },
   {
     "edid": "OOOSE30MadnessDaggerMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00AD20",
-    "full": "Madness Dagger Matrix",
+    "full": "LOC_FN_OOOSE30MadnessDaggerMatrix",
     "modl": "OOOSE\\Matrix\\MadnessDagger.nif"
   },
   {
     "edid": "OOOSE30MadnessShortswordMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00AD21",
-    "full": "Madness Shortsword Matrix",
+    "full": "LOC_FN_OOOSE30MadnessShortswordMatrix",
     "modl": "OOOSE\\Matrix\\MadnessShortsword.nif"
   },
   {
     "edid": "OOOSE30MadnessWarhammerMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00AD22",
-    "full": "Madness Warhammer Matrix",
+    "full": "LOC_FN_OOOSE30MadnessWarhammerMatrix",
     "modl": "OOOSE\\Matrix\\MadnessWarhammer.nif"
   },
   {
     "edid": "OOOSE30MadnessMaceMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00AD23",
-    "full": "Madness Mace Matrix",
+    "full": "LOC_FN_OOOSE30MadnessMaceMatrix",
     "modl": "OOOSE\\Matrix\\MadnessMace.nif"
   },
   {
@@ -2252,7 +2252,7 @@
   {
     "edid": "OOOSE30MadnessHelmetOpenMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00C1D7",
-    "full": "Madness Open Helmet Matrix",
+    "full": "LOC_FN_OOOSE30MadnessHelmetOpenMatrix",
     "modl": "OOOSE\\Matrix\\MadnessHelmet.nif"
   },
   {
@@ -2288,7 +2288,7 @@
   {
     "edid": "OOOSE30AmberLongbowMatrix",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:012AFE",
-    "full": "Amber Composite Bow Matrix",
+    "full": "LOC_FN_OOOSE30AmberLongbowMatrix",
     "modl": "OOOSE\\Matrix\\AmberBow.nif"
   },
   {
@@ -2390,7 +2390,7 @@
   {
     "edid": "WolfPeltWargGiant",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:02929A",
-    "full": "Long Fang's Pelt",
+    "full": "LOC_FN_WolfPeltWargGiant",
     "modl": "Clutter\\WolfPelt.NIF"
   },
   {
@@ -2438,7 +2438,7 @@
   {
     "edid": "OOOSEObeliskShard",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:038467",
-    "full": "Obelisk Shard",
+    "full": "LOC_FN_OOOSEObeliskShard",
     "modl": "OOOSE\\Other\\ObeliskShard.nif"
   },
   {
@@ -2546,7 +2546,7 @@
   {
     "edid": "OOOSheepWool",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:06EA5B",
-    "full": "Wool",
+    "full": "LOC_FN_OOOSheepWool",
     "modl": "Clutter\\LionHide.NIF"
   },
   {
@@ -2558,7 +2558,7 @@
   {
     "edid": "OOOSEJayredBone",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:11F16E",
-    "full": "Bone",
+    "full": "LOC_FN_OOOSEJayredBone",
     "modl": "Dungeons\\Misc\\skelBigBone01.NIF"
   }
 ]

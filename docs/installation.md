@@ -3,20 +3,20 @@
 > **First time?** Install the [dependencies](dependencies.md) (Oblivion Remastered, UE4SS, MagicLoader, TesSyncMapInjector) before installing OOORF.
 
 > **Upgrading from alpha91 or earlier:** install "UE4SS new" (see
-> [dependencies](dependencies.md)) **before** you install beta1. Install the
-> UE4SS update and the beta1 archive together. The beta1 `RAX` DLL cannot
+> [dependencies](dependencies.md)) **before** you install OOORF. Install the
+> UE4SS update and the OOORF archive together. The new `RAX` DLL cannot
 > load on the old UE4SS, and the alpha91 `RAX` DLL is not safe on the new UE4SS.
 >
 > alpha91 also installed `Begone` and `OOO_REFRFix` into `…\Binaries\Win64\ue4ss\Mods\`
-> by default. Beta1 does not: they are optional test mods, from beta1.1 in
+> by default. The betas do not: they are optional test mods, from beta1.1 in
 > a separate download (see *Optional test mods*). Installing over alpha91 does **not** remove the old
 > copies. Delete `Mods\Begone\` and `Mods\OOO_REFRFix\` unless you want them; to
 > use them, copy in the new versions from that download.
 
-> **Upgrading from an alpha to beta1:** delete the old OOO paks from
-> `…\Content\Paks\~mods\` before you install. Beta1 has three pak sets
+> **Upgrading from an alpha to a beta:** delete the old OOO paks from
+> `…\Content\Paks\~mods\` before you install. The betas have three pak sets
 > (`OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P`) instead of up to a hundred loose
-> ones, and an old map pak left in place can win over the new one. See
+> ones. If an old map pak stays in the folder, the game can load the old map instead of the new map. See
 > *Upgrading from an alpha* below.
 
 ## Check UE4SS first
@@ -28,7 +28,7 @@ OOORF works with two versions of UE4SS. You need one of them:
 | **"UE4SS new" (v3.0.1-1164)**, recommended | [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files** | `5e627997` |
 | **v4.0.0** | [UE4SS on GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0), the file `UE4SS_v4.0.0.zip` | `30afe5ff` |
 
-Later versions are not tested. The Nexus page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load there, and without RAX the new dungeons do not load.
+Later versions are not tested. The Nexus page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load with "stable", and without RAX the new dungeons do not load.
 
 Already have UE4SS? Start the game once, open `…\Binaries\Win64\ue4ss\UE4SS.log`, and look for one of these lines near the top:
 
@@ -50,8 +50,8 @@ You need about 4 GB of free space. An existing save works. You do not need the D
 Mod managers such as Vortex and Mod Organizer 2 should work, but they are not tested and not required. The tested way is *Install — manual* below.
 
 > **Mod Organizer 2 and beta1 from GitHub:** beta1 held the optional test mods in the main archive, and MO2 installed them although you
-> did not choose them, because it moves every `ue4ss\Mods` folder that it finds in an archive into the mod. beta1.1 fixes this: replace
-> beta1 with it. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
+> did not choose them, because it moves every `ue4ss\Mods` folder that it finds in an archive into the mod. beta1.1 and later releases do
+> not have this fault: replace beta1 with the current release. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
 > alpha.
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
@@ -77,6 +77,12 @@ To enable any OptionalPatch, **drag the relevant `.esp` from `…\Data\OptionalP
 On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 there is no SyncMap file to swap: the one in `…\Data\OptionalPatches\SyncMap - DeluxeEdition\` is the same as the installed one.
 
 `OOO_NoSeducers.esp` keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
+
+`OOO_BUR_compatibility.esp` (from beta2) is for [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157). Without the patch, Balanced Unleveled Rewards replaces OOO's values on many quest rewards. Load the three plugins in this order, and keep the patch at the end of the list:
+
+> Oscuro's_Oblivion_Overhaul.esp\
+> Balanced Unleveled Rewards.esp\
+> OOO_BUR_compatibility.esp
 
 ## Install — manual
 
@@ -157,12 +163,14 @@ After the first launch, `<game>\OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.lo
 
 ```
 UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
-[RAX] build 0661ba4
+[RAX] build 55dfd55
 [RAX][levlist] classic level band on
 [RAX][formsplit] one form object per creature on
 [RAX][pairfix] on (...)
+[RAX][consolefix] console click crash fix on
 [RAX][equipfix] slot fix on
 [RAX][equipfix] torso fix on (...)
+[RAX][efficon] Oscuro's_Oblivion_Overhaul.esp (load index ...): 148 effects with the icon of their line, ...
 [RAX][AR] Maps: add "/game/maps/interiors/..." from "Oscuro's_Oblivion_Overhaul_CELLMAP.json" (MagicLoader)
 [Lua] [BB's TesSyncMapInjector v0.1.8] --[[ Got Oblivion's Unreal Sync Map! ]]--
 [Lua] [BB's TesSyncMapInjector v0.1.8] Applying Oscuro's_Oblivion_Overhaul.ini...
@@ -186,12 +194,12 @@ In-game smoke test: spawn into the world (any new game or existing save). Encoun
 
 ## Upgrading from an alpha
 
-**Mod Organizer 2:** install the beta1 archive as a new mod and disable or remove the
+**Mod Organizer 2:** install the new archive as a new mod and disable or remove the
 old OOO mod. Do not merge them.
 
 **Manual:** `old_pak_files.txt` in the archive lists every loose pak file an OOO alpha
 installed. Delete the ones you have from `…\Content\Paks\~mods\`, then install
-beta1. To do it in one step, open PowerShell in the `~mods` folder, with
+the new release. To do it in one step, open PowerShell in the `~mods` folder, with
 `old_pak_files.txt` copied into it. This shows what it would delete:
 
 ```powershell
@@ -217,4 +225,4 @@ From an alpha, follow *Upgrading from an alpha* above instead.
 ## Uninstalling
 
 - **MO2**: deactivate the mod entry, optionally delete it.
-- **Manual**: delete the `Oscuro's_Oblivion_Overhaul.esp` from `…\Data\`, the matching `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json`, the `SyncMap/Oscuro's_Oblivion_Overhaul.ini`, the RAX mod folder `…\Binaries\Win64\ue4ss\Mods\RAX\`, and the nine files `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`.pak`, `.ucas`, `.utoc`) from `…\Paks\~mods\`. For an alpha, delete the files that `old_pak_files.txt` lists instead.
+- **Manual**: delete the `Oscuro's_Oblivion_Overhaul.esp` from `…\Data\`, the matching `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json`, the `SyncMap/Oscuro's_Oblivion_Overhaul.ini`, the `EffectIcons/Oscuro's_Oblivion_Overhaul.ini`, the RAX mod folder `…\Binaries\Win64\ue4ss\Mods\RAX\`, and the nine files `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`.pak`, `.ucas`, `.utoc`) from `…\Paks\~mods\`. For an alpha, delete the files that `old_pak_files.txt` lists instead.

@@ -4,9 +4,9 @@
 
 ## Downloading a release
 
-Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. The game files of beta1.1 are those of beta1, which is also on [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
+Every release's `.7z` install archive is attached to its **GitHub Release** at <https://github.com/devakm/OblivionRemastered_OOO/releases>. The current release is also on [Nexus Mods](https://www.nexusmods.com/oblivionremastered/mods/5928). The Pages site at [https://devakm.github.io/devnull/OOO/OBR/](https://devakm.github.io/devnull/OOO/OBR/index.html) has a friendlier index + per-release changelog.
 
-**Upgrading from an alpha to beta1:** delete the old OOO paks from `…\Content\Paks\~mods\` before you install. An old map pak left in place can win over the new one. The archive lists them in `old_pak_files.txt`, and [Upgrading from an alpha](docs/installation.md#upgrading-from-an-alpha) has the steps.
+**Upgrading from an alpha:** delete the old OOO paks from `…\Content\Paks\~mods\` before you install. If an old map pak stays in the folder, the game can load the old map instead of the new map. The archive lists them in `old_pak_files.txt`, and [Upgrading from an alpha](docs/installation.md#upgrading-from-an-alpha) has the steps.
 
 Install steps: [`docs/installation.md`](docs/installation.md). What the archive contains: [`docs/overview.md`](docs/overview.md).
 
@@ -21,7 +21,7 @@ These are the runtime components a player installs separately. **None of them ar
 | **Oblivion Remastered** | The base game (Unreal Engine 5.3), Steam version. Game Pass is not supported. |
 | **[MagicLoader](https://www.nexusmods.com/oblivionremastered/mods/1966)** | OOORF ships its plugin in two complementary forms: `Oscuro's_Oblivion_Overhaul.esp` plus a per-record-type JSON family under `…\ObvData\Data\MagicLoader\` that carries localization strings and map-loading instructions. MagicLoader reads those JSONs at game start and merges them into the live record set. Required for the custom dungeons to load and for localized strings (books, creature, item, spell and location names, quest dialogue). Non-English speakers can swap the strings for their own language. |
 | **[TesSyncMapInjector](https://www.nexusmods.com/oblivionremastered/mods/1272)** (UE4SS Lua mod) | Reads `…\ObvData\Data\SyncMap\Oscuro's_Oblivion_Overhaul.ini` (`<TES4 FormID>=<UE5 SoftObjectPath>` lines) at load time and binds each FormID to its UE5 asset. Required to avoid invisible or missing assets and crashes when NPCs and creatures spawn, and for every new item set. |
-| **UE4SS — "UE4SS new", v3.0.1-1164** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. **UE4SS v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) works too (tested with beta1.1); later versions are not tested. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for "UE4SS new" and cannot load there (and the alpha91 DLL is not safe on the new one). TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with both. |
+| **UE4SS — "UE4SS new", v3.0.1-1164** | Required from alpha92. Get it from the [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files**, the file named **"UE4SS new"**; it installs over an existing UE4SS. **UE4SS v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) works too (tested with beta1.1 and beta2); later versions are not tested. The older **"UE4SS stable"** (3.0.1.a) is **not supported**: OOORF's `RAX` DLL is built for "UE4SS new" and cannot load in "UE4SS stable". The `RAX` DLL of alpha91 is not safe with "UE4SS new". TesSyncMapInjector v0.1.8 and MagicLoader v2.9 work with "UE4SS new" and with UE4SS v4.0.0. |
 
 ### Bundled UE4SS mod: RAX
 
@@ -40,11 +40,12 @@ These are the runtime components a player installs separately. **None of them ar
    [RAX][pairfix] on (default, no Mods/RAX/formsplit.json): binds a NotFoundInDatatable REFR to the cooked actor with its Guid; ...
    [RAX][equipfix] slot fix on
    [RAX][equipfix] torso fix on (...): radius 12000, every 1000 ms, ...
+   [RAX][efficon] Oscuro's_Oblivion_Overhaul.esp (load index ...): 148 effects with the icon of their line, ...
    ```
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
 
-The default install has no RAX config file. Without one, all seven fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+The default install has no RAX config file. Without one, all nine fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
 
 | Fix | The problem | What RAX does | Turn it off |
 |-----|-------------|---------------|-------------|
@@ -55,6 +56,8 @@ The default install has no RAX config file. Without one, all seven fixes below a
 | Placed-actor pairing (pairfix) | The game pairs each placed reference with the UE5 actor cooked into the map, through a table that lists only base-game references. A mod reference with its own cooked actor (OOO's snow tents at the Arctic camps) finds no row, so the game spawns a second, run-time copy at the same spot: two tents in one place. | When the game is about to spawn that copy, RAX finds the cooked actor with the same ID and binds the reference to it, so nothing extra spawns. It never binds an `Oblivion.esm` reference. Results go to `UE4SS.log` as `[RAX][pairfix]` lines. | `formsplit.json` in `Mods\RAX\` containing `{ "pairfix": false }`. `{ "pairfix_rebind": false }` turns off only its rebind step. |
 | Torso fix | An NPC asleep in a one-piece outfit and woken by combat (for example OOO's Bosmer rangers) puts on greaves, gauntlets and boots but no cuirass. The chest stays bare until the sleep package ends, although the inventory shows the cuirass equipped. The game starts loading the cuirass, then cancels that load when it takes the outfit off. | Re-sends the cuirass equip that the game cancelled, through the game's own equip function. Upper body only. Results go to `UE4SS.log` as `[RAX][equipfix]` lines. | `equipwatch.json` in `Mods\RAX\` containing `{ "torso_fix": false }` |
 | Slot fix | An NPC shows one item in a body slot while the game last asked for another, for example a shirt drawn where the NPC wears a cuirass. | When a slot (helmet, head, upper body, lower body, hands, feet) shows a different item than the newest one the game requested for it, RAX sends that request again through the game's own equip function. It needs *One form per creature* on. It does not cover an outfit that fills several slots at once (a robe over a cuirass); OOO avoids that case in its item lists. | `equipwatch.json` in `Mods\RAX\` containing `{ "slot_fix": false }` |
+| Console click crash | A bug of the base game: if you click some chests and doors in the console, the game crashes. The game reads the type of the object, but these objects have no type. | Gives the game the type `NONE` for such an object. The console then shows the name and the FormID of the object, and the game does not crash. | not possible |
+| Script effect icons (efficon) | The game shows the same Script Effect icon for every magic effect that runs a script. OOO has many script effects: the Gargoyle shards, the Geomancy spells, and unique weapons such as Light of Dawn. | Gives 191 of OOO's script effects an icon that fits the effect. RAX reads the icons from the file `…\ObvData\Data\EffectIcons\Oscuro's_Oblivion_Overhaul.ini`, which OOO installs. If a spell has more than one effect, the spell shows the icon of the effect with the highest magicka cost, as in the base game. Other mods can add an icon file for their own plugin. | delete or rename the `.ini` file |
 
 **Leveled lists example.** RAX restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. Note that the two rules only differ when your level falls between a list's entries. For example, `LL1SkeletonMelee100Pack`, the melee skeleton pack list. Its entries go up the skeleton ranks, and there's a gap between level 16 and level 26:
 
@@ -177,6 +180,7 @@ ESPs under `…\Data\OptionalPatches\`; move one up into `…\Data\` to enable i
 | `OOO_OOMC_Compatibility_Patch.esp` | [Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992) |
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477) |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457) |
+| `OOO_BUR_compatibility.esp` | [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157), from beta2. Load `Balanced Unleveled Rewards.esp` below OOORF, and this patch at the end of the list. |
 
 `OOO_NoSeducers.esp` in the same folder needs no other mod. It keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
 
@@ -194,7 +198,7 @@ Not required for normal play; they support the alpha-testing workflow. From beta
 > **Warning: the game may crash more often while logging is on.** Logging is for troubleshooting only, and it is off by default. Make a separate save before you turn a log on, turn on one log at a time, and turn it off again directly after the test.
 
 - **UE4SS:** Begone needs "UE4SS new". On an older UE4SS it writes one `[BEGONE]` line to `UE4SS.log` that says so, and stops (from v1.6.2; v1.6.1, in the beta1 archive, wrote `ERR timer` lines at each area load instead). UE4SS v4.0.0 has the same Lua functions, but Begone is not tested there.
-- **Mod Organizer 2:** MO2 installed Begone and `OOO_REFRFix` by itself from the beta1 archive on GitHub, because it moves every `ue4ss\Mods` folder in an archive into the mod. beta1.1 does not hold them: replace beta1 with it, or delete the two folders from the mod.
+- **Mod Organizer 2:** MO2 installed Begone and `OOO_REFRFix` by itself from the beta1 archive on GitHub, because it moves every `ue4ss\Mods` folder in an archive into the mod. Later releases do not hold them: replace beta1 with the current release, or delete the two folders from the mod.
 - **Log:** `C:\Temp\Begone.log`, emptied at each game start. Create the folder `C:\Temp` first; without it Begone logs nothing.
 - **Settings:** `Mods\Begone\settings.json`, plain JSON (`//` comments allowed), read once at game start. Begone ships without one (ready-made files are in the `light\` and `heavy\` sets, see *Debug options* above), so every key below has its default: every probe, the spell cast log and NavTrace off. A key the file does not set, or sets to a value of the wrong kind, keeps its default; the first `SETTINGS` lines of the log say what Begone read.
 - **Defaults:** Installed without a `settings.json`, Begone still writes a small basic log: its start lines (`SETTINGS`, `LOAD`, `BOOT`, `NAV CONFIG`), a `RESTART` line when you change area, and a `PROBE` line when the loaded interior changes or you go in or out of the water in a water cave. No setting turns that off; delete `Mods\Begone\` after the test. A spell cast writes nothing (from v1.6.0, in beta1; the alpha versions logged every cast). To record where you are with each cast, use the `light\` set's `settings.json` (`{ "cast_hook": true }`).

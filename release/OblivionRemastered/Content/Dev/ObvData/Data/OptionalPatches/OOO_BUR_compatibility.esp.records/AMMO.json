@@ -1,0 +1,98 @@
+[
+  {
+    "edid": "SE02BoneArrow1",
+    "formid": "Oblivion.esm:0135A6",
+    "full": "LOC_FN_SE02BoneArrow1",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow2",
+    "formid": "Oblivion.esm:0788DF",
+    "full": "LOC_FN_SE02BoneArrow2",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow3",
+    "formid": "Oblivion.esm:0788E0",
+    "full": "LOC_FN_SE02BoneArrow3",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow4",
+    "formid": "Oblivion.esm:0788E1",
+    "full": "LOC_FN_SE02BoneArrow4",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow5",
+    "formid": "Oblivion.esm:0788E2",
+    "full": "LOC_FN_SE02BoneArrow5",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow6",
+    "formid": "Oblivion.esm:0788E3",
+    "full": "LOC_FN_SE02BoneArrow6",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow7",
+    "formid": "Oblivion.esm:0788EE",
+    "full": "LOC_FN_SE02BoneArrow7",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02BoneArrow8",
+    "formid": "Oblivion.esm:0788EF",
+    "full": "LOC_FN_SE02BoneArrow8",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow7",
+    "formid": "Oblivion.esm:07E0B9",
+    "full": "LOC_FN_SE02GKBoneArrow7",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow6",
+    "formid": "Oblivion.esm:07E0BA",
+    "full": "LOC_FN_SE02GKBoneArrow6",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow5",
+    "formid": "Oblivion.esm:07E0BB",
+    "full": "LOC_FN_SE02GKBoneArrow5",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow4",
+    "formid": "Oblivion.esm:07E0BC",
+    "full": "LOC_FN_SE02GKBoneArrow4",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow3",
+    "formid": "Oblivion.esm:07E0BD",
+    "full": "LOC_FN_SE02GKBoneArrow3",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow2",
+    "formid": "Oblivion.esm:07E0BE",
+    "full": "LOC_FN_SE02GKBoneArrow2",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow1",
+    "formid": "Oblivion.esm:07E0BF",
+    "full": "LOC_FN_SE02GKBoneArrow1",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  },
+  {
+    "edid": "SE02GKBoneArrow8",
+    "formid": "Oblivion.esm:07E0C0",
+    "full": "LOC_FN_SE02GKBoneArrow8",
+    "modl": "Weapons\\Bone\\Arrow.NIF"
+  }
+]

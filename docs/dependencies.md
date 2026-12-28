@@ -41,8 +41,8 @@ Get it from <https://www.nexusmods.com/oblivionremastered/mods/32>, under
 installs over an existing UE4SS: overwrite the files.
 
 **UE4SS v4.0.0** from [GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0)
-(`UE4SS_v4.0.0.zip`) works too: it was tested in game with beta1.1 on
-26 December 2026. If you have it, keep it. Later versions are not tested.
+(`UE4SS_v4.0.0.zip`) works too: it was tested in game with beta1.1 and
+beta2 in December 2026. If you have it, keep it. Later versions are not tested.
 
 The **"UE4SS stable"** main file (3.0.1.a) is **not supported** from alpha92.
 OOO's `RAX` mod contains a native DLL built for "UE4SS new". On
@@ -61,6 +61,7 @@ The OptionalPatches/ subfolder ships ESPs that add compatibility with these mods
 | `OOO_OOMC_Compatibility_Patch.esp` | OOMC ([Opulent Outfits: Mages of Cyrodiil](https://www.nexusmods.com/oblivionremastered/mods/4992)). |
 | `OOO_UORP.esp` | [The Unofficial Oblivion Remaster Patch](https://www.nexusmods.com/oblivionremastered/mods/477). |
 | `OOO_UnlimitedRingsReduxPatch.esp` | [Unlimited Rings Redux](https://www.nexusmods.com/oblivionremastered/mods/2457). |
+| `OOO_BUR_compatibility.esp` | [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157), from beta2. |
 
 The subfolder also holds `OOO_NoSeducers.esp`, which needs no other mod. It keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her.
 
@@ -70,7 +71,7 @@ These ride along *inside* the OOORF archive — don't install separately, but th
 
 | Mod (under `…\Binaries\Win64\ue4ss\Mods\`) | Role |
 |--------------|------|
-| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164; it works with UE4SS v4.0.0 too. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band, creatures that share a UE5 model, placed objects that have their own cooked actor (pairfix), NPCs left without a cuirass after an outfit-to-armor swap (torso fix), and NPCs that show a different item than the one they wear (slot fix). Nothing to configure. Its debug settings are not installed by default: they ship in the separate debugging tools download, in two ready-made sets, `logging\light\` and `logging\heavy\`; copy a file into `Mods\RAX\` to turn that log on. The game may crash more often while a log is on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
+| `RAX/` | Native DLL (`dlls/main.dll`), built for "UE4SS new" v3.0.1-1164; it works with UE4SS v4.0.0 too. Do not use it with any other UE4SS version. Loads the custom UE5 maps (the new `L_*_Map` dungeons) and fixes leveled spells, the classic leveled-list level band, creatures that share a UE5 model, placed objects that have their own cooked actor (pairfix), NPCs left without a cuirass after an outfit-to-armor swap (torso fix), NPCs that show a different item than the one they wear (slot fix), a game crash when you click some chests and doors in the console, and the icons of OOO's script effects. Nothing to configure. Its debug settings are not installed by default: they ship in the separate debugging tools download, in two ready-made sets, `logging\light\` and `logging\heavy\`; copy a file into `Mods\RAX\` to turn that log on. The game may crash more often while a log is on. Setup and every option: [README: Bundled UE4SS mod: RAX](../README.md#bundled-ue4ss-mod-rax). |
 
 ## Optional test UE4SS mods (manual deploy)
 
@@ -92,6 +93,7 @@ These run on UE4SS too, but are **not required for normal play**; they support t
 │       ├── Dev\ObvData\Data\
 │       │   ├── MagicLoader\         ← MagicLoader looks here
 │       │   ├── SyncMap\             ← TesSyncMapInjector looks here
+│       │   ├── EffectIcons\         ← RAX looks here (icons of script effects)
 │       │   ├── OptionalPatches\     ← OOORF-shipped patch ESPs (move into Data\ to enable)
 │       │   ├── *.esp                ← TES4 plugins
 │       │   └── *.esm                ← TES4 master files

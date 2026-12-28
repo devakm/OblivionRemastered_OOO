@@ -11,11 +11,14 @@ This is the release staging planner (first built for alpha91). It does two jobs:
    BOTH newer (mtime) AND different (SHA-256), stages it into the repo. It only
    ever pulls files that are already tracked in `release/`.
 
-2. ADD new `~mods/` pak triplets the release introduces, and flag stale ones to
+2. ADD new `~mods/` pak triplets and data files the release introduces, and flag stale ones to
    delete -- all driven by structured upstream sources so there is nothing to
    hand-maintain. The authoritative ship-list is derived from:
 
      item paks       -- ItemClone/docs/item-tracker.html  ("dist packages" col)
+     data files      -- ItemClone/docs/item-tracker.html  ("Release data files"
+                        table): config files that a mod of ours reads, such as
+                        Data/EffectIcons/<plugin>.ini for RAX. No pak, no plugin.
      dungeon maps    -- MapClone/ooo_clone_config.json     (container_name where
                                                             status == "ready")
      map "related"   -- MapClone/ooo_exterior_foliage_config.json (cell keys ->
@@ -98,6 +101,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import hashlib
+import html
 import importlib.util
 import json
 import re
@@ -147,6 +151,7 @@ CREATURE_SHIP_READINESS = ("ready_for_release", "released")
 
 # Relative POSIX paths (from the OblivionRemastered/ root).
 MODS_DIR = "Content/Paks/~mods"
+DATA_DIR = "Content/Dev/ObvData/Data"
 PAK_EXTS = (".pak", ".ucas", ".utoc")
 
 DELUXE_INI_REL = (
@@ -157,7 +162,7 @@ DEFAULT_SYNCMAP_INI_REL = (
     "Content/Dev/ObvData/Data/SyncMap/Oscuro's_Oblivion_Overhaul.ini"
 )
 _OPT = "Content/Dev/ObvData/Data/OptionalPatches"
-_DATA = "Content/Dev/ObvData/Data"
+_DATA = DATA_DIR
 _BEGONE_CFG = "Binaries/Win64/ue4ss/Mods/Begone/Config"
 
 # Redirects: repo release-relative path -> live game-relative path, for files
@@ -175,6 +180,7 @@ REDIRECTS = {
         f"{_DATA}/OOO_UnlimitedRingsReduxPatch.esp",
     f"{_OPT}/OOO_UORP.esp": f"{_DATA}/OOO_UORP.esp",
     f"{_OPT}/OOO_NoSeducers.esp": f"{_DATA}/OOO_NoSeducers.esp",
+    f"{_OPT}/OOO_BUR_compatibility.esp": f"{_DATA}/OOO_BUR_compatibility.esp",
     # Begone config: live uses a version-stamped filename; repo keeps the plain
     # name. Track the current (v3) live file.
     f"{_BEGONE_CFG}/OscurosOblivionOverhaul.json":
@@ -218,6 +224,23 @@ def parse_item_pak_stems(path: Path) -> set[str]:
     m = re.search(r"Set summary(.*?)Set detail", text, re.S)
     segment = m.group(1) if m else text
     return {tok[:-4] for tok in re.findall(r"([A-Za-z0-9_\-]+\.pak)", segment)}
+
+
+def parse_item_data_files(path: Path) -> set[str]:
+    """Data files that ship, from the item tracker's 'Release data files' table.
+
+    Each one is a <code class="release-file"> with its path below the game's
+    OblivionRemastered/ folder. A path outside Data/ stops the gather: it would
+    be copied to a wrong place, and other folders have their own sources.
+    """
+    if not path.is_file():
+        return set()   # parse_item_pak_stems warns about the missing page
+    rels = {html.unescape(r).strip() for r in
+            re.findall(r'class="release-file"[^>]*>([^<]+)<', path.read_text(encoding="utf-8"))}
+    for rel in sorted(rels):
+        if not rel.startswith(DATA_DIR + "/") or ".." in PurePosixPath(rel).parts:
+            sys.exit(f"item tracker: release data file outside {DATA_DIR}/: {rel}")
+    return rels
 
 
 def parse_map_clone_stems(path: Path) -> set[str]:
@@ -427,12 +450,13 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
                    camps_config: Path | None = None,
                    navmesh_script: Path | None = None,
                    extra_paks: Path | None = None) -> tuple[dict, dict]:
-    """Return (rel_path -> stem, provenance) for every ~mods pak that ships.
+    """Return (rel_path -> stem, provenance) for every ~mods pak and data file that ships.
 
     Each stem expands to a .pak/.ucas/.utoc triplet under ~mods/. A source
     passed as None is skipped.
     """
     items = parse_item_pak_stems(item_tracker)
+    data = parse_item_data_files(item_tracker)
     maps = parse_map_clone_stems(clone_config)
     exts = parse_exterior_stems(exterior_config)
     creatures = parse_creature_pak_stems(creature_tracker)
@@ -444,7 +468,9 @@ def build_shiplist(item_tracker: Path, clone_config: Path,
     for stem in stems:
         for ext in PAK_EXTS:
             rel_to_stem[f"{MODS_DIR}/{stem}{ext}"] = stem
-    provenance = {"item": items, "map": maps, "exterior": exts,
+    for rel in data:
+        rel_to_stem[rel] = PurePosixPath(rel).name
+    provenance = {"item": items, "data": data, "map": maps, "exterior": exts,
                   "creature": creatures, "landscape": landscapes,
                   "navmesh": navmesh, "extra": extra}
     return rel_to_stem, provenance
@@ -663,6 +689,7 @@ def gather(game_root: Path, apply: bool, shiplist: dict,
 def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
     print("Ship-list sources: "
           f"{len(provenance['item'])} item-set stems, "
+          f"{len(provenance.get('data', ()))} data files, "
           f"{len(provenance['map'])} dungeon maps, "
           f"{len(provenance['exterior'])} exterior paks, "
           f"{len(provenance.get('landscape', ()))} camp landscape paks, "
@@ -706,8 +733,8 @@ def print_report(entries, counts, apply: bool, provenance: dict, alarms: list):
           + (f"   not-staged: {counts['not-staged']}" if counts["not-staged"] else ""))
 
     if counts["missing-from-live"]:
-        print("\nALARM: ship-list paks the tracker promises but live ~mods/ lacks "
-              "-- a set may be half-built. Inspect 'missing-from-live' rows above.")
+        print("\nALARM: ship-list paks or data files the tracker promises but the live "
+              "install lacks -- a set may be half-built. Inspect 'missing-from-live' rows above.")
     if counts["orphan"]:
         print("\nORPHANS: release ~mods/ paks with no live source and not in the "
               "ship-list. Remove with a reviewed `git rm` (paks + co-files); "
