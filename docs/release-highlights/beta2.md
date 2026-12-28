@@ -82,8 +82,8 @@ the icon of a base-game item that looks like them. The name, damage and enchantm
   one, and the base game has no model that fits it.
 - **The dagger that Priests of Order conjure** has a model, and its spell has its name and icon.
 - **The ten shards of the Gargoyles** look like gems, as their icons do.
-- **Cyrodiil:** a few single pieces, for example the Scorpion Shield and the Eboron boots. The base
-  game has no capes, so the Crimson Cape and two cloaks show as a hood.
+- **Cyrodiil:** a few single pieces, for example the Hestarius Family Crest Shield and the Boots of
+  the Void. The base game has no capes, so the Crimson Cape and two cloaks show as a hood.
 
 ### Names and icons for OOO's special effects
 
@@ -100,7 +100,7 @@ next to the `SyncMap` folder.
 ### Texts
 
 - The messages of eight scripts no longer show the `[NL]` tag: the death of Eregor, the jewel of
-  Jephre, the mortar and pestle, two scrolls and a locked cupboard.
+  Jephre, the mortar and pestle, the Arcane Theft Shard, the Elemental Shard and a locked cupboard.
 - The choices in two menus have no `[NL]` tag either: the weather menu of the Elemental Shard, and
   the menu for grinding with the mortar and pestle.
 - The golem that vampires summon is named Blood Golem, not Flesh Golem.
