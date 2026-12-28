@@ -37,7 +37,7 @@ safe to repeat, and the working tree keeps what you staged between sessions.
 | 2. Gather plan | `py -3 scripts/gather_live.py` (dry run; tag defaults to the next tag in the newest series, e.g. `beta2` after `beta1`; pass `--tag` to start a series) | yes |
 | 3. Gather copy | `py -3 scripts/gather_live.py --apply [--only GLOB ...]` | yes |
 | 4. Hand edits | edit text files in `release/` directly; resolve any `stale-mtime` rows | yes |
-| 5. Removals | delete `orphan` paks the gather reports (it never deletes) | once |
+| 5. Removals | delete `orphan` paks the gather reports (it never deletes), but first read *The live install holds pak sets* below | once |
 | 6. Audit | compare the staged files with the projects' own builds, see *Audit before the pak sets* below | after the **last** gather `--apply` |
 | 7. SyncMap | 3-gate workflow: `diff-show` → `sync-content` → `apply-swap` | after the **last** gather `--apply` |
 | 8. Highlights | write `docs/release-highlights/alphaNN.md` (hand-written headline notes; optional). The user reads them before stage 11 | yes |
@@ -84,6 +84,20 @@ Rules that keep staging safe:
   need to know first (new requirements, install changes, headline features) in
   `docs/release-highlights/<tag>.md`; step 5 places it under `## Highlights` at the
   top of `docs/per-release/<tag>.md`, which is also the GitHub release body.
+
+### The live install holds pak sets
+
+Since beta1 the game folder holds `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P`, not the loose
+containers. `gather_live.py` compares loose containers, so for the paks its report is not the to-do list:
+
+- **A rebuilt container shows as `no-source`,** the same as one that did not change. For maps, use MapClone's
+  hand-over: `X:\dev\OblivionRemastered_MapClone\docs\ooo-release-handoff.md`. For items and creatures, compare
+  with `dist/` (next section).
+- **`orphan` can be wrong.** The four water maps (`L_OOOR1waterCave_Map`, `L_OOOR2waterCave02_Map`,
+  `L_OOORCastleInterior_Map`, `L_OscuroWaterCellCHMGWell0_Map`) are in no ship-list, but they ship in `OOO_Maps_P`.
+  Do not delete them. Before you delete an orphan, look for it in `manifests/paksets/<last tag>.json`.
+- **A loose container in the game folder can be a test build.** `--apply` without `--only` stages it. Name the
+  files with `--only`.
 
 ### Audit before the pak sets
 
