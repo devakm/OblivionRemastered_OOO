@@ -71,7 +71,8 @@ All other item and creature containers are equal to `dist/` of their project.
 
 ## After that
 
-1. `release.py beta2 --test-archive` and the install test. The user removes the nine `_1_P` files first.
+1. The install test. `dist/beta2-test.7z` is built (2026-12-28, 1,423,496,254 bytes, SHA-256 `139d5485224a9ca2`, 49 files, each one equal to the staged file).
+   The user removes the nine `_1_P` files first.
 2. Texts that still say beta1 or beta1.1: README, `installation.md`, `changelog.md`, `nexus/`, the website. The icons and the
    console fix are already in README, `overview.md`, `dependencies.md`, `installation.md` and the notes, not yet in `nexus/` and on the website.
    The BUR patch is in all of them and in `nexus/page.bbcode`, so that file is ahead of the live Nexus page. It is not on the website.
