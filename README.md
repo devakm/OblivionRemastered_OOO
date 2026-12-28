@@ -40,11 +40,12 @@ These are the runtime components a player installs separately. **None of them ar
    [RAX][pairfix] on (default, no Mods/RAX/formsplit.json): binds a NotFoundInDatatable REFR to the cooked actor with its Guid; ...
    [RAX][equipfix] slot fix on
    [RAX][equipfix] torso fix on (...): radius 12000, every 1000 ms, ...
+   [RAX][efficon] Oscuro's_Oblivion_Overhaul.esp (load index ...): 148 effects with the icon of their line, ...
    ```
 
    No `[RAX] build` line means the DLL did not load (usually the wrong UE4SS version).
 
-The default install has no RAX config file. Without one, all seven fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
+The default install has no RAX config file. Without one, all nine fixes below are on and every debug option is off. There is nothing to clean up after a test: delete the config files you copied in and RAX is back to the default.
 
 | Fix | The problem | What RAX does | Turn it off |
 |-----|-------------|---------------|-------------|
@@ -55,6 +56,8 @@ The default install has no RAX config file. Without one, all seven fixes below a
 | Placed-actor pairing (pairfix) | The game pairs each placed reference with the UE5 actor cooked into the map, through a table that lists only base-game references. A mod reference with its own cooked actor (OOO's snow tents at the Arctic camps) finds no row, so the game spawns a second, run-time copy at the same spot: two tents in one place. | When the game is about to spawn that copy, RAX finds the cooked actor with the same ID and binds the reference to it, so nothing extra spawns. It never binds an `Oblivion.esm` reference. Results go to `UE4SS.log` as `[RAX][pairfix]` lines. | `formsplit.json` in `Mods\RAX\` containing `{ "pairfix": false }`. `{ "pairfix_rebind": false }` turns off only its rebind step. |
 | Torso fix | An NPC asleep in a one-piece outfit and woken by combat (for example OOO's Bosmer rangers) puts on greaves, gauntlets and boots but no cuirass. The chest stays bare until the sleep package ends, although the inventory shows the cuirass equipped. The game starts loading the cuirass, then cancels that load when it takes the outfit off. | Re-sends the cuirass equip that the game cancelled, through the game's own equip function. Upper body only. Results go to `UE4SS.log` as `[RAX][equipfix]` lines. | `equipwatch.json` in `Mods\RAX\` containing `{ "torso_fix": false }` |
 | Slot fix | An NPC shows one item in a body slot while the game last asked for another, for example a shirt drawn where the NPC wears a cuirass. | When a slot (helmet, head, upper body, lower body, hands, feet) shows a different item than the newest one the game requested for it, RAX sends that request again through the game's own equip function. It needs *One form per creature* on. It does not cover an outfit that fills several slots at once (a robe over a cuirass); OOO avoids that case in its item lists. | `equipwatch.json` in `Mods\RAX\` containing `{ "slot_fix": false }` |
+| Console click crash | A bug of the base game: with the console open, a click on some chests and doors crashes the game. | Gives the game the answer that it lacks, so the console shows the object and the game goes on. | not possible |
+| Script effect icons (efficon) | The game shows one script icon for every effect that runs a script, so OOO's shards, unique weapons and Geomancy spells all looked alike in the menus. | Gives each of these effects its own icon, from a list that OOO installs (`…\ObvData\Data\EffectIcons\Oscuro's_Oblivion_Overhaul.ini`). A spell as a whole shows the icon of its costliest effect, as in the base game. Another mod can ship such a list for its own plugin. | delete or rename the `.ini` file |
 
 **Leveled lists example.** RAX restores the classic Oblivion level band for "calculate from all levels" leveled lists: entries within 8 levels of the highest entry you qualify for. Note that the two rules only differ when your level falls between a list's entries. For example, `LL1SkeletonMelee100Pack`, the melee skeleton pack list. Its entries go up the skeleton ranks, and there's a gap between level 16 and level 26:
 

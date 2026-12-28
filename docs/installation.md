@@ -157,12 +157,14 @@ After the first launch, `<game>\OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.lo
 
 ```
 UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
-[RAX] build 0661ba4
+[RAX] build 55dfd55
 [RAX][levlist] classic level band on
 [RAX][formsplit] one form object per creature on
 [RAX][pairfix] on (...)
+[RAX][consolefix] console click crash fix on
 [RAX][equipfix] slot fix on
 [RAX][equipfix] torso fix on (...)
+[RAX][efficon] Oscuro's_Oblivion_Overhaul.esp (load index ...): 148 effects with the icon of their line, ...
 [RAX][AR] Maps: add "/game/maps/interiors/..." from "Oscuro's_Oblivion_Overhaul_CELLMAP.json" (MagicLoader)
 [Lua] [BB's TesSyncMapInjector v0.1.8] --[[ Got Oblivion's Unreal Sync Map! ]]--
 [Lua] [BB's TesSyncMapInjector v0.1.8] Applying Oscuro's_Oblivion_Overhaul.ini...
@@ -217,4 +219,4 @@ From an alpha, follow *Upgrading from an alpha* above instead.
 ## Uninstalling
 
 - **MO2**: deactivate the mod entry, optionally delete it.
-- **Manual**: delete the `Oscuro's_Oblivion_Overhaul.esp` from `…\Data\`, the matching `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json`, the `SyncMap/Oscuro's_Oblivion_Overhaul.ini`, the RAX mod folder `…\Binaries\Win64\ue4ss\Mods\RAX\`, and the nine files `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`.pak`, `.ucas`, `.utoc`) from `…\Paks\~mods\`. For an alpha, delete the files that `old_pak_files.txt` lists instead.
+- **Manual**: delete the `Oscuro's_Oblivion_Overhaul.esp` from `…\Data\`, the matching `MagicLoader/Oscuro's_Oblivion_Overhaul_*.json`, the `SyncMap/Oscuro's_Oblivion_Overhaul.ini`, the `EffectIcons/Oscuro's_Oblivion_Overhaul.ini`, the RAX mod folder `…\Binaries\Win64\ue4ss\Mods\RAX\`, and the nine files `OOO_Maps_P`, `OOO_Items_P` and `OOO_Creatures_P` (`.pak`, `.ucas`, `.utoc`) from `…\Paks\~mods\`. For an alpha, delete the files that `old_pak_files.txt` lists instead.

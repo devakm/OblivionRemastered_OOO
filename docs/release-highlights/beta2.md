@@ -15,6 +15,7 @@ quests. It is a full install, for new players and for everyone who has beta1 or 
   the OOO dungeons.
 - **The torch works as intended** when you draw a two-handed weapon, or a weapon with a shield.
 - **Script messages show without the `[NL]` tag,** for example after the death of Eregor.
+- **OOO's special effects have their own icons in the menus.** Before, they all had the same one.
 
 ### Installing over beta1 or beta1.1
 
@@ -66,6 +67,17 @@ things are better:
 A custom light in a plugin can crash Oblivion Remastered. Two were still in use: the lantern in
 Ocato's chambers in the Imperial City, and the light of a dropped torch. Both are base-game
 lights now. We have no crash report from either of them.
+
+### Icons for OOO's special effects
+
+Many effects of OOO run a script: those of the shards, of unique weapons such as Light of Dawn,
+and of the Geomancy spells. The game shows the same script icon for all of them. RAX now gives
+191 of these effects a fitting icon. For example, the Windfist Shard shows Telekinesis, and a
+Geomancy spell shows its stone on the line "Geomancy". The spell itself keeps the icon of its
+costliest effect, as in the base game.
+
+The icons need the new file `EffectIcons/Oscuro's_Oblivion_Overhaul.ini`, which beta2 installs
+next to the `SyncMap` folder.
 
 ### Texts
 
