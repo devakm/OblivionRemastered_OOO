@@ -14,8 +14,11 @@ quests. It is a full install, for new players and for everyone who has beta1 or 
 - **Objects that OOO removed are gone.** More than 70 objects of the base game still stood in
   the OOO dungeons.
 - **The torch works as intended** when you draw a two-handed weapon, or a weapon with a shield.
-- **Script messages show without the `[NL]` tag,** for example after the death of Eregor.
-- **OOO's special effects have their own icons in the menus.** Before, they all had the same one.
+- **Script messages and menus show without the `[NL]` tag,** for example after the death of Eregor.
+- **OOO's special effects have their own names and icons in the menus.** Before, many of them were
+  just called "Script Effect", and they all had the same icon.
+- **About 140 weapons, staves, robes and other items have a model and an icon now.** Most of them
+  are from the Shivering Isles. OOO already gave them to its enemies and chests.
 
 ### Installing over beta1 or beta1.1
 
@@ -68,13 +71,27 @@ A custom light in a plugin can crash Oblivion Remastered. Two were still in use:
 Ocato's chambers in the Imperial City, and the light of a dropped torch. Both are base-game
 lights now. We have no crash report from either of them.
 
-### Icons for OOO's special effects
+### Items that had no model
+
+OOO's own art for these items does not exist in Oblivion Remastered. They now use the model and
+the icon of a base-game item that looks like them. The name, damage and enchantment stay OOO's.
+
+- **Shivering Isles:** weapons of the Golden Saints and Dark Seducers, 57 staves, the robes and
+  masks of the Priests of Order, and the weapons and robes of heretics and zealots.
+- **Golden Saints** always carry a one-handed weapon now. OOO could also give them a two-handed
+  one, and the base game has no model that fits it.
+- **The dagger that Priests of Order conjure** has a model, and its spell has its name and icon.
+- **The ten shards of the Gargoyles** look like gems, as their icons do.
+- **Cyrodiil:** a few single pieces, for example the Scorpion Shield and the Eboron boots.
+
+### Names and icons for OOO's special effects
 
 Many effects of OOO run a script: those of the shards, of unique weapons such as Light of Dawn,
-and of the Geomancy spells. The game shows the same script icon for all of them. RAX now gives
-191 of these effects a fitting icon. For example, the Windfist Shard shows Telekinesis, and a
-Geomancy spell shows its stone on the line "Geomancy". The spell itself keeps the icon of its
-costliest effect, as in the base game.
+and of the Geomancy spells. The game showed the same script icon for all of them, and 75 of them
+were only called "Script Effect". Those 75 have their own names now, and RAX gives 191 effects a
+fitting icon. For example, the Windfist Shard shows Telekinesis, and a Geomancy spell shows its
+stone on the line "Geomancy". The spell itself keeps the icon of its costliest effect, as in the
+base game.
 
 The icons need the new file `EffectIcons/Oscuro's_Oblivion_Overhaul.ini`, which beta2 installs
 next to the `SyncMap` folder.
@@ -83,14 +100,18 @@ next to the `SyncMap` folder.
 
 - The messages of eight scripts no longer show the `[NL]` tag: the death of Eregor, the jewel of
   Jephre, the mortar and pestle, two scrolls and a locked cupboard.
+- The choices in two menus have no `[NL]` tag either: the weather menu of the Elemental Shard, and
+  the menu for grinding with the mortar and pestle.
 - The golem that vampires summon is named Blood Golem, not Flesh Golem.
 - The notices in Anvil have corrected wording and say "Countess Umbranox".
 
-### Two Shivering Isles rewards are no longer leveled
+### Changed item values
 
-- **Cirion's Helmet** has its highest armor rating and the same enchantment at every level.
+- **Cirion's Helmet** has an armor rating of 6.75 and the same enchantment at every level. Before,
+  the rating was 4.25 to 8, depending on your level.
 - **Bone arrows** do 17 or 18 damage at every level, depending on the type. Before, it was 11 to
   19, depending on your level.
+- **The Bound Bow** does 20 damage, not 15, as in the Unofficial Oblivion Remastered Patch.
 
 ### Known issues
 
