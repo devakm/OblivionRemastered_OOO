@@ -60,7 +60,7 @@ three `_1_P` test packs are in `OOO_Maps_P`. Log: `work/pakset_beta2_build.txt`.
 | `OOO_BUR_compatibility.esp` (Balanced Unleveled Rewards) | New optional patch. Tested and approved in game on 2026-12-28, and the installed copy is ItemClone's build (`c758403b449e6aa9`). The user decides if it ships. `gather_live.py` needs a line in `REDIRECTS`, and README, `overview.md`, `dependencies.md` and `nexus/` need a line |
 | Seducer with glowing tattoos, with tattered wings | Not tested in game, see SpawnClone `docs/creatures.toml` |
 | The lost glows of OOO | User: after beta2. MapClone `investigations/custom-lights/README.md`, section 8 |
-| `EboronMaterials` of ItemClone `dist/` (2026-12-28 09:47) | Written while another session ran the full ItemClone test suite (09:45 to 09:47). No session built it on purpose, and nobody tested it in game. The staged one (2026-10-24) is the one of beta1 |
+| `EboronMaterials` of ItemClone `dist/` (2026-12-28 09:47) | Not built on purpose: the ItemClone test `test_piece_src_token.py` runs `build_materials.py --set eboron`, which writes this file into `dist/`. Nobody tested it in game. The staged one (2026-10-24) is the one of beta1 |
 
 All other item and creature containers are equal to `dist/` of their project.
 
