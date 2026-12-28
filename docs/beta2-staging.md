@@ -76,5 +76,17 @@ All other item and creature containers are equal to `dist/` of their project.
    pack was left. The run of 17:06 to 17:25 with UE4SS v4.0.0: RAX build `55dfd55`, no error line, a normal exit.
 2. **Done: the version texts,** README, `installation.md`, `dependencies.md`, `changelog.md` and `nexus/`. `nexus/page.bbcode` is ahead of the
    live Nexus page. The website has its beta2 pages on devnull `claude/beta2-site`.
-3. `release.py beta2` on this branch, then publish on the user's word: merge (no fast-forward), push `main` and the tag, the GitHub
-   release, the website, Nexus.
+3. **Done: built locally, 2026-12-28.** Release commit and tag `beta2` on `claude/beta2`, not pushed. Every file in both archives equals the
+   tested archive. The tag was moved once, before any push, to correct three sentences in the notes.
+
+   | Archive | Files | Bytes | SHA-256 |
+   |---|---|---|---|
+   | `dist/beta2.7z` | 49 | 1,423,496,254 | `df331b1c2a27fddd171d0a9ba14774ee4da71683b725bea48e9d799be0c6ba9d` |
+   | `dist/beta2_debugging_tools.7z` | 17 | 49,214 | `3a92a5a31e1a0176c01e281a18c17a8e8ed9817362fd76053ff52d6b6a403c39` |
+
+4. **Publish, on the user's word:** merge this branch into `main` (no fast-forward), push `main` and the tag, `gh release create` with both
+   archives and `--latest`, compare the checksums on GitHub.
+5. The website: the user reads the beta2 section of the Devlog, then merge devnull `claude/beta2-site` with the `TODO-BETA2` markers filled in. Its push is asked
+   separately.
+6. Nexus: the two archives and the page text ([`nexus/README.md`](nexus/README.md)).
+7. MapClone: empty `containers` and set `since` in `ooo_release_handoff.json`.
