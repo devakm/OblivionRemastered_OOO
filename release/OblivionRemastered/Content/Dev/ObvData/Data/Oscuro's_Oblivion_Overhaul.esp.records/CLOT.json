@@ -1970,7 +1970,7 @@
   {
     "edid": "OOOSeducerClean",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0015A9",
-    "full": "Cleaning Token",
+    "full": "LOC_FN_OOOSeducerClean",
     "modl": "Clothes\\LowerClass\\05\\M\\Gauntlets.NIF"
   },
   {
@@ -2096,13 +2096,13 @@
   {
     "edid": "CrimsonCapeOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:002A8A",
-    "full": "Crimson Cape",
+    "full": "LOC_FN_CrimsonCapeOOO",
     "modl": "clothes\\cloaks and capes\\crimson\\cape.nif"
   },
   {
     "edid": "CrimsonCloakOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:002A8B",
-    "full": "Crimson Cloak",
+    "full": "LOC_FN_CrimsonCloakOOO",
     "modl": "clothes\\cloaks and capes\\crimson\\cloak.nif"
   },
   {
@@ -2618,7 +2618,7 @@
   {
     "edid": "OOOSE35BrithaurShirt",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0128B7",
-    "full": "Shirt",
+    "full": "LOC_FN_OOOSE35BrithaurShirt",
     "modl": "Clothes\\LowerClass\\05\\M\\Shirt.NIF"
   },
   {
@@ -2996,7 +2996,7 @@
   {
     "edid": "OOOSEOrderShardBlocker",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:03846A",
-    "full": "Copper Ring",
+    "full": "LOC_FN_OOOSEOrderShardBlocker",
     "modl": "Clothes\\Ring\\RingCopper.NIF"
   },
   {
@@ -3026,31 +3026,31 @@
   {
     "edid": "XOOONPCBlackCapeTinyLegionPC",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:03DA2C",
-    "full": "Black Legion Cape",
+    "full": "LOC_FN_XOOONPCBlackCapeTinyLegionPC",
     "modl": "clothes\\cloaks and capes\\legion\\Black\\tinycapePC.nif"
   },
   {
     "edid": "XOOONPCBlueCapeTinyLegionPC",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:03DA2D",
-    "full": "Blue Legion Cape",
+    "full": "LOC_FN_XOOONPCBlueCapeTinyLegionPC",
     "modl": "clothes\\cloaks and capes\\legion\\Blue\\TinycapePC.nif"
   },
   {
     "edid": "XOOONPCPurpleCapeTinyLegionPC",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:03DA2E",
-    "full": "Purple Legion Cape",
+    "full": "LOC_FN_XOOONPCPurpleCapeTinyLegionPC",
     "modl": "clothes\\cloaks and capes\\legion\\Purple\\tinycapePC.nif"
   },
   {
     "edid": "XOOONPCRedCapeTinyLegionPC",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:03DA2F",
-    "full": "Red Legion Cape",
+    "full": "LOC_FN_XOOONPCRedCapeTinyLegionPC",
     "modl": "clothes\\cloaks and capes\\legion\\Red\\tinycapePC.nif"
   },
   {
     "edid": "XOOONPCWhiteCapeLegionPC",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:03DA30",
-    "full": "White Legion Cape",
+    "full": "LOC_FN_XOOONPCWhiteCapeLegionPC",
     "modl": "clothes\\cloaks and capes\\legion\\White\\capePC.nif"
   },
   {
@@ -3410,7 +3410,7 @@
   {
     "edid": "BlackandRedCloakOOO",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:048FE3",
-    "full": "Black and Red Cloak",
+    "full": "LOC_FN_BlackandRedCloakOOO",
     "modl": "clothes\\cloaks and capes\\black02\\cloak.nif"
   },
   {
@@ -3488,7 +3488,7 @@
   {
     "edid": "OOOSE11LuminaryShoes",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:05C930",
-    "full": "Luminary Shoes",
+    "full": "LOC_FN_OOOSE11LuminaryShoes",
     "modl": "Clothes\\Wizard\\Shoes.NIF"
   },
   {
@@ -3554,19 +3554,19 @@
   {
     "edid": "OOOSEZealotHood3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39D5",
-    "full": "Zealot Proselytizer Hood",
+    "full": "LOC_FN_OOOSEZealotHood3",
     "modl": "OOOSE\\Clothes\\KobaLRobes\\ZealotRobe3Hood.nif"
   },
   {
     "edid": "OOOSEHereticHood3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39D6",
-    "full": "Heretic Crusader Hood",
+    "full": "LOC_FN_OOOSEHereticHood3",
     "modl": "OOOSE\\Clothes\\KobaLRobes\\HereticRobe3Hood.nif"
   },
   {
     "edid": "OOOSEHereticHood1",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39D7",
-    "full": "Heretic Novice Hood",
+    "full": "LOC_FN_OOOSEHereticHood1",
     "modl": "Clothes\\RobeLCGrey\\Hood.NIF"
   },
   {
@@ -3578,19 +3578,19 @@
   {
     "edid": "OOOSEHereticHood5",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39D9",
-    "full": "Heretic Transformed Hood",
+    "full": "LOC_FN_OOOSEHereticHood5",
     "modl": "OOOSE\\Clothes\\KobaLRobes\\HereticRobe5Hood.nif"
   },
   {
     "edid": "OOOSEHereticRobe1",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39DB",
-    "full": "Heretic Novice Robe",
+    "full": "LOC_FN_OOOSEHereticRobe1",
     "modl": "OOOSE\\Clothes\\KobaLRobes\\HereticRobe1M.NIF"
   },
   {
     "edid": "OOOSEHereticRobe3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39DC",
-    "full": "Heretic Crusader Robe",
+    "full": "LOC_FN_OOOSEHereticRobe3",
     "modl": "OOOSE\\Clothes\\KobaLRobes\\HereticRobe3M.NIF"
   },
   {
@@ -3620,7 +3620,7 @@
   {
     "edid": "OOOSEZealotRobe3",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0B39E1",
-    "full": "Zealot Proselytizer Robe",
+    "full": "LOC_FN_OOOSEZealotRobe3",
     "modl": "OOOSE\\Clothes\\KobaLRobes\\ZealotRobe3M.NIF"
   },
   {

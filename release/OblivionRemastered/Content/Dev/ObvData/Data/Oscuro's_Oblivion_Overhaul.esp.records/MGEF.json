@@ -440,7 +440,7 @@
   {
     "edid": "BW08",
     "formid": "Oblivion.esm:094008",
-    "full": "Bound Priest Dagger",
+    "full": "LOC_FN_BW08",
     "modl": "MagicEffects\\bindItem.NIF"
   }
 ]

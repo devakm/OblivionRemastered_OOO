@@ -1,0 +1,28 @@
+{
+  "esp": "OOO_BUR_compatibility.esp",
+  "record_types": [
+    "AMMO",
+    "ARMO",
+    "CLOT",
+    "ENCH",
+    "LVLI",
+    "WEAP"
+  ],
+  "tes4": {
+    "masters": [
+      "Oblivion.esm",
+      "DLCBattlehornCastle.esp",
+      "DLCFrostcrag.esp",
+      "DLCMehrunesRazor.esp",
+      "DLCOrrery.esp",
+      "DLCSpellTomes.esp",
+      "DLCThievesDen.esp",
+      "DLCVileLair.esp",
+      "Knights.esp",
+      "AltarESPMain.esp",
+      "Oscuro's_Oblivion_Overhaul.esp",
+      "Balanced Unleveled Rewards.esp"
+    ],
+    "version": 1.0
+  }
+}

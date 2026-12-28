@@ -7898,7 +7898,7 @@
   {
     "edid": "CMIronBattleShield09OOO2",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:00BE58",
-    "full": "Ranger's Insignia Shield",
+    "full": "LOC_FN_CMIronBattleShield09OOO2",
     "modl": "Armor\\TownguardLe\\Shield.NIF"
   },
   {
@@ -8240,13 +8240,13 @@
   {
     "edid": "ImperialPalaceCuirassCapePurple",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0116FA",
-    "full": "Imperial Watch Cuirass",
+    "full": "LOC_FN_ImperialPalaceCuirassCapePurple",
     "modl": "armor\\ICGuardCC\\ImperialWatchCuirassMPurple.nif"
   },
   {
     "edid": "ImperialPalaceCuirassCapeWhite",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:0116FB",
-    "full": "Imperial Watch Cuirass",
+    "full": "LOC_FN_ImperialPalaceCuirassCapeWhite",
     "modl": "armor\\ICGuardCC\\ImperialWatchCuirassMWhite.nif"
   },
   {
@@ -8324,7 +8324,7 @@
   {
     "edid": "ImperialPalaceCuirassCapePurpleGuard",
     "formid": "Oscuro's_Oblivion_Overhaul.esp:01882E",
-    "full": "Imperial Elite Cuirass",
+    "full": "LOC_FN_ImperialPalaceCuirassCapePurpleGuard",
     "modl": "armor\\ICGuardCC\\ImperialWatchCuirassMPurple.nif"
   },
   {

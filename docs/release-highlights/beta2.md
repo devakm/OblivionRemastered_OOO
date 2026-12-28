@@ -114,7 +114,7 @@ The game shows the tag `[NL]` in front of a text that it does not find in its te
 
 A custom light in a plugin can crash Oblivion Remastered. OOO still had two custom lights: the
 lantern in Ocato's chambers in the Imperial City, and the light of a dropped torch. beta2 replaces
-both with base-game lights. We have no report of a crash from these two lights.
+these two lights with base-game lights. We have no report of a crash from these two lights.
 
 ### Items that had no model
 
@@ -155,14 +155,14 @@ gave them.
 
 [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157) gives quest
 rewards the same values at every level. The new optional plugin `OOO_BUR_compatibility.esp` lets you
-use this mod together with OOORF:
+use Balanced Unleveled Rewards together with OOORF:
 
 - Load `Balanced Unleveled Rewards.esp` below OOORF. Load `OOO_BUR_compatibility.esp` at the end of
   the list.
 - If OOO changes a quest reward, the reward keeps OOO's values. All other quest rewards get the values
   of Balanced Unleveled Rewards.
 - The Diadem of Euphoria and the Thorn Shield are exceptions. With the patch, their values are the
-  same at every level. Without the patch, their values depend on your level.
+  same at every level. In OOORF without Balanced Unleveled Rewards, their values depend on your level.
 
 The patch is in `Data/OptionalPatches`. You need the patch only if you use Balanced Unleveled Rewards.
 

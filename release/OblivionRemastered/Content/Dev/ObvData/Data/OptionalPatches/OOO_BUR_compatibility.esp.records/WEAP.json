@@ -1,0 +1,1412 @@
+[
+  {
+    "edid": "DLCBattlehornDragonsword01",
+    "formid": "DLCBattlehornCastle.esp:012E13",
+    "full": "LOC_FN_DLCBattlehornDragonsword01",
+    "modl": "Weapons\\Dragonsword\\longsword.NIF"
+  },
+  {
+    "edid": "DLCBattlehornDragonsword02",
+    "formid": "DLCBattlehornCastle.esp:0147EC",
+    "full": "LOC_FN_DLCBattlehornDragonsword02",
+    "modl": "Weapons\\Dragonsword\\longsword.NIF"
+  },
+  {
+    "edid": "DLCBattlehornDragonsword03",
+    "formid": "DLCBattlehornCastle.esp:0147EE",
+    "full": "LOC_FN_DLCBattlehornDragonsword03",
+    "modl": "Weapons\\Dragonsword\\longsword.NIF"
+  },
+  {
+    "edid": "DLCBattlehornDragonsword04",
+    "formid": "DLCBattlehornCastle.esp:0147EF",
+    "full": "LOC_FN_DLCBattlehornDragonsword04",
+    "modl": "Weapons\\Dragonsword\\longsword.NIF"
+  },
+  {
+    "edid": "DLCBattlehornDragonsword05",
+    "formid": "DLCBattlehornCastle.esp:0147F0",
+    "full": "LOC_FN_DLCBattlehornDragonsword05",
+    "modl": "Weapons\\Dragonsword\\longsword.NIF"
+  },
+  {
+    "edid": "DLCBattlehornDragonsword06",
+    "formid": "DLCBattlehornCastle.esp:0147F1",
+    "full": "LOC_FN_DLCBattlehornDragonsword06",
+    "modl": "Weapons\\Dragonsword\\longsword.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor01",
+    "formid": "DLCMehrunesRazor.esp:001AB0",
+    "full": "LOC_FN_DL9MehrunesRazor01",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor02",
+    "formid": "DLCMehrunesRazor.esp:005FB8",
+    "full": "LOC_FN_DL9MehrunesRazor02",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor03",
+    "formid": "DLCMehrunesRazor.esp:005FB9",
+    "full": "LOC_FN_DL9MehrunesRazor03",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor04",
+    "formid": "DLCMehrunesRazor.esp:005FBA",
+    "full": "LOC_FN_DL9MehrunesRazor04",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor05",
+    "formid": "DLCMehrunesRazor.esp:005FBB",
+    "full": "LOC_FN_DL9MehrunesRazor05",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor06",
+    "formid": "DLCMehrunesRazor.esp:005FBC",
+    "full": "LOC_FN_DL9MehrunesRazor06",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor07",
+    "formid": "DLCMehrunesRazor.esp:005FBD",
+    "full": "LOC_FN_DL9MehrunesRazor07",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "DL9MehrunesRazor08",
+    "formid": "DLCMehrunesRazor.esp:005FBE",
+    "full": "LOC_FN_DL9MehrunesRazor08",
+    "modl": "Weapons\\MehrunesRazor\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator01",
+    "formid": "DLCVileLair.esp:0060B6",
+    "full": "LOC_FN_LairVileEviscerator01",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator10",
+    "formid": "DLCVileLair.esp:0060B9",
+    "full": "LOC_FN_LairVileEviscerator10",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator15",
+    "formid": "DLCVileLair.esp:0060BA",
+    "full": "LOC_FN_LairVileEviscerator15",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator20",
+    "formid": "DLCVileLair.esp:0060BB",
+    "full": "LOC_FN_LairVileEviscerator20",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator25",
+    "formid": "DLCVileLair.esp:0060BC",
+    "full": "LOC_FN_LairVileEviscerator25",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator30",
+    "formid": "DLCVileLair.esp:0060BD",
+    "full": "LOC_FN_LairVileEviscerator30",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "LairVileEviscerator05",
+    "formid": "DLCVileLair.esp:00B97E",
+    "full": "LOC_FN_LairVileEviscerator05",
+    "modl": "Weapons\\Daedric\\Dagger.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward5",
+    "formid": "Knights.esp:000F20",
+    "full": "LOC_FN_NDUmarilClaymoreReward5",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward6",
+    "formid": "Knights.esp:000F21",
+    "full": "LOC_FN_NDUmarilClaymoreReward6",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward7",
+    "formid": "Knights.esp:000F22",
+    "full": "LOC_FN_NDUmarilClaymoreReward7",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward8",
+    "formid": "Knights.esp:000F23",
+    "full": "LOC_FN_NDUmarilClaymoreReward8",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward4",
+    "formid": "Knights.esp:000F24",
+    "full": "LOC_FN_NDUmarilClaymoreReward4",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward3",
+    "formid": "Knights.esp:000F25",
+    "full": "LOC_FN_NDUmarilClaymoreReward3",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward2",
+    "formid": "Knights.esp:000F26",
+    "full": "LOC_FN_NDUmarilClaymoreReward2",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDUmarilClaymoreReward1",
+    "formid": "Knights.esp:000F27",
+    "full": "LOC_FN_NDUmarilClaymoreReward1",
+    "modl": "Weapons\\Elven\\Claymore.NIF"
+  },
+  {
+    "edid": "NDWeaponSwordPelinal",
+    "formid": "Knights.esp:000F2F",
+    "full": "LOC_FN_NDWeaponSwordPelinal",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponSword2",
+    "formid": "Knights.esp:000F30",
+    "full": "LOC_FN_NDWeaponSword2",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponSword3",
+    "formid": "Knights.esp:000F31",
+    "full": "LOC_FN_NDWeaponSword3",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponMace2",
+    "formid": "Knights.esp:000F32",
+    "full": "LOC_FN_NDWeaponMace2",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "NDWeaponMace3",
+    "formid": "Knights.esp:000F33",
+    "full": "LOC_FN_NDWeaponMace3",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "NDWeaponSword7",
+    "formid": "Knights.esp:000F3D",
+    "full": "LOC_FN_NDWeaponSword7",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponSword6",
+    "formid": "Knights.esp:000F3E",
+    "full": "LOC_FN_NDWeaponSword6",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponSword5",
+    "formid": "Knights.esp:000F3F",
+    "full": "LOC_FN_NDWeaponSword5",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponMace6",
+    "formid": "Knights.esp:000F40",
+    "full": "LOC_FN_NDWeaponMace6",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "NDWeaponMace5",
+    "formid": "Knights.esp:000F41",
+    "full": "LOC_FN_NDWeaponMace5",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "NDWeaponMace4",
+    "formid": "Knights.esp:000F42",
+    "full": "LOC_FN_NDWeaponMace4",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "NDWeaponSword4",
+    "formid": "Knights.esp:000F43",
+    "full": "LOC_FN_NDWeaponSword4",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "ND08WeaponSword4",
+    "formid": "Knights.esp:000F44",
+    "full": "LOC_FN_ND08WeaponSword4",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "ND08WeaponSword3",
+    "formid": "Knights.esp:000F45",
+    "full": "LOC_FN_ND08WeaponSword3",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "ND08WeaponSword2",
+    "formid": "Knights.esp:000F46",
+    "full": "LOC_FN_ND08WeaponSword2",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "ND08WeaponSword1",
+    "formid": "Knights.esp:000F47",
+    "full": "LOC_FN_ND08WeaponSword1",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponMace7",
+    "formid": "Knights.esp:000F48",
+    "full": "LOC_FN_NDWeaponMace7",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "ND08WeaponSword5",
+    "formid": "Knights.esp:000F49",
+    "full": "LOC_FN_ND08WeaponSword5",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponSword8",
+    "formid": "Knights.esp:000F4A",
+    "full": "LOC_FN_NDWeaponSword8",
+    "modl": "Weapons\\NDSacred\\NDLongsword.NIF"
+  },
+  {
+    "edid": "NDWeaponMace8",
+    "formid": "Knights.esp:000F4B",
+    "full": "LOC_FN_NDWeaponMace8",
+    "modl": "Weapons\\NDSacred\\NDMace.NIF"
+  },
+  {
+    "edid": "MS31BlackwaterBlade01",
+    "formid": "Oblivion.esm:00C201",
+    "full": "LOC_FN_MS31BlackwaterBlade01",
+    "modl": "Weapons\\BlackwaterBlade\\BlackwaterBlade.NIF"
+  },
+  {
+    "edid": "SQ10AfterRockshatter01",
+    "formid": "Oblivion.esm:00CF1A",
+    "full": "LOC_FN_SQ10AfterRockshatter01",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10AfterRockshatter05",
+    "formid": "Oblivion.esm:00CF1B",
+    "full": "LOC_FN_SQ10AfterRockshatter05",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10AfterRockshatter10",
+    "formid": "Oblivion.esm:00CF1C",
+    "full": "LOC_FN_SQ10AfterRockshatter10",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10AfterRockshatter15",
+    "formid": "Oblivion.esm:00CF1D",
+    "full": "LOC_FN_SQ10AfterRockshatter15",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10AfterRockshatter20",
+    "formid": "Oblivion.esm:00CF1E",
+    "full": "LOC_FN_SQ10AfterRockshatter20",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10AfterRockshatter25",
+    "formid": "Oblivion.esm:00CF1F",
+    "full": "LOC_FN_SQ10AfterRockshatter25",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricMaceHatred1",
+    "formid": "Oblivion.esm:014836",
+    "full": "LOC_FN_OBDaedricMaceHatred1",
+    "modl": "Weapons\\Daedric\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricMaceHatred2",
+    "formid": "Oblivion.esm:014C6C",
+    "full": "LOC_FN_OBDaedricMaceHatred2",
+    "modl": "Weapons\\Daedric\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricMaceHatred3",
+    "formid": "Oblivion.esm:014C6D",
+    "full": "LOC_FN_OBDaedricMaceHatred3",
+    "modl": "Weapons\\Daedric\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricMaceHatred4",
+    "formid": "Oblivion.esm:014C6E",
+    "full": "LOC_FN_OBDaedricMaceHatred4",
+    "modl": "Weapons\\Daedric\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricMaceHatred5",
+    "formid": "Oblivion.esm:014C6F",
+    "full": "LOC_FN_OBDaedricMaceHatred5",
+    "modl": "Weapons\\Daedric\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricMaceHatred6",
+    "formid": "Oblivion.esm:014C70",
+    "full": "LOC_FN_OBDaedricMaceHatred6",
+    "modl": "Weapons\\Daedric\\Mace.NIF"
+  },
+  {
+    "edid": "OBDaedricBowHatred1",
+    "formid": "Oblivion.esm:014D65",
+    "full": "LOC_FN_OBDaedricBowHatred1",
+    "modl": "Weapons\\Daedric\\Bow.NIF"
+  },
+  {
+    "edid": "OBDaedricBowHatred2",
+    "formid": "Oblivion.esm:014D66",
+    "full": "LOC_FN_OBDaedricBowHatred2",
+    "modl": "Weapons\\Daedric\\Bow.NIF"
+  },
+  {
+    "edid": "OBDaedricBowHatred3",
+    "formid": "Oblivion.esm:014D67",
+    "full": "LOC_FN_OBDaedricBowHatred3",
+    "modl": "Weapons\\Daedric\\Bow.NIF"
+  },
+  {
+    "edid": "OBDaedricBowHatred4",
+    "formid": "Oblivion.esm:014D68",
+    "full": "LOC_FN_OBDaedricBowHatred4",
+    "modl": "Weapons\\Daedric\\Bow.NIF"
+  },
+  {
+    "edid": "OBDaedricBowHatred5",
+    "formid": "Oblivion.esm:014D69",
+    "full": "LOC_FN_OBDaedricBowHatred5",
+    "modl": "Weapons\\Daedric\\Bow.NIF"
+  },
+  {
+    "edid": "OBDaedricBowHatred6",
+    "formid": "Oblivion.esm:014D6A",
+    "full": "LOC_FN_OBDaedricBowHatred6",
+    "modl": "Weapons\\Daedric\\Bow.NIF"
+  },
+  {
+    "edid": "SQ10Rockshatter01",
+    "formid": "Oblivion.esm:014EC2",
+    "full": "LOC_FN_SQ10Rockshatter01",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10Rockshatter05",
+    "formid": "Oblivion.esm:014EC3",
+    "full": "LOC_FN_SQ10Rockshatter05",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10Rockshatter10",
+    "formid": "Oblivion.esm:014EC4",
+    "full": "LOC_FN_SQ10Rockshatter10",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10Rockshatter20",
+    "formid": "Oblivion.esm:014EC5",
+    "full": "LOC_FN_SQ10Rockshatter20",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SQ10Rockshatter25",
+    "formid": "Oblivion.esm:014EC6",
+    "full": "LOC_FN_SQ10Rockshatter25",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter01",
+    "formid": "Oblivion.esm:0171F7",
+    "full": "LOC_FN_SE07Nerveshatter01",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "MS29AgarmirsSword01",
+    "formid": "Oblivion.esm:01D0B4",
+    "full": "LOC_FN_MS29AgarmirsSword01",
+    "modl": "Weapons\\Silver\\ms29agarmirssword.NIF"
+  },
+  {
+    "edid": "MG08RewardStaffTele01",
+    "formid": "Oblivion.esm:01FE15",
+    "full": "LOC_FN_MG08RewardStaffTele01",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MG08RewardStaffDispel01",
+    "formid": "Oblivion.esm:01FE16",
+    "full": "LOC_FN_MG08RewardStaffDispel01",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "Dark01KnifeBlade",
+    "formid": "Oblivion.esm:022BA8",
+    "full": "LOC_FN_Dark01KnifeBlade",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "MS13Thornblade01",
+    "formid": "Oblivion.esm:0335AE",
+    "full": "LOC_FN_MS13Thornblade01",
+    "modl": "Weapons\\Silver\\ms13thornblade.NIF"
+  },
+  {
+    "edid": "MS13StaffIndarys01",
+    "formid": "Oblivion.esm:0335AF",
+    "full": "LOC_FN_MS13StaffIndarys01",
+    "modl": "Staffs\\ms13IndarysStaff.NIF"
+  },
+  {
+    "edid": "DBDaggerReward01",
+    "formid": "Oblivion.esm:0347EB",
+    "full": "LOC_FN_DBDaggerReward01",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBDaggerReward05",
+    "formid": "Oblivion.esm:0347EC",
+    "full": "LOC_FN_DBDaggerReward05",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBDaggerReward10",
+    "formid": "Oblivion.esm:0347ED",
+    "full": "LOC_FN_DBDaggerReward10",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBDaggerReward15",
+    "formid": "Oblivion.esm:0347EE",
+    "full": "LOC_FN_DBDaggerReward15",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBDaggerReward20",
+    "formid": "Oblivion.esm:0347EF",
+    "full": "LOC_FN_DBDaggerReward20",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBDaggerReward25",
+    "formid": "Oblivion.esm:0347F0",
+    "full": "LOC_FN_DBDaggerReward25",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBDaggerReward30",
+    "formid": "Oblivion.esm:0347F1",
+    "full": "LOC_FN_DBDaggerReward30",
+    "modl": "Weapons\\Elven\\Dagger.NIF"
+  },
+  {
+    "edid": "DBSteelBow01",
+    "formid": "Oblivion.esm:034897",
+    "full": "LOC_FN_DBSteelBow01",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "DBSteelBow05",
+    "formid": "Oblivion.esm:034898",
+    "full": "LOC_FN_DBSteelBow05",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "DBSteelBow10",
+    "formid": "Oblivion.esm:034899",
+    "full": "LOC_FN_DBSteelBow10",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "DBSteelBow15",
+    "formid": "Oblivion.esm:03489A",
+    "full": "LOC_FN_DBSteelBow15",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "DBSteelBow20",
+    "formid": "Oblivion.esm:03489B",
+    "full": "LOC_FN_DBSteelBow20",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "DBSteelBow25",
+    "formid": "Oblivion.esm:03489C",
+    "full": "LOC_FN_DBSteelBow25",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "DBSteelBow30",
+    "formid": "Oblivion.esm:03489D",
+    "full": "LOC_FN_DBSteelBow30",
+    "modl": "Weapons\\Steel\\Bow.NIF"
+  },
+  {
+    "edid": "MQMankarCamoranStaffBase",
+    "formid": "Oblivion.esm:0477FC",
+    "full": "LOC_FN_MQMankarCamoranStaffBase",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MS27StaffofNenalata01",
+    "formid": "Oblivion.esm:058EEC",
+    "full": "LOC_FN_MS27StaffofNenalata01",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "SE03ObeliskStaff01",
+    "formid": "Oblivion.esm:05E236",
+    "full": "LOC_FN_SE03ObeliskStaff01",
+    "modl": "Weapons\\Gromite\\ObeliskStaff01.NIF"
+  },
+  {
+    "edid": "SEObeliskPriestStaff01",
+    "formid": "Oblivion.esm:05EE23",
+    "full": "LOC_FN_SEObeliskPriestStaff01",
+    "modl": "Weapons\\Gromite\\ObeliskPriestStaff01.NIF"
+  },
+  {
+    "edid": "SQ10Rockshatter15",
+    "formid": "Oblivion.esm:061421",
+    "full": "LOC_FN_SQ10Rockshatter15",
+    "modl": "Weapons\\Dwarven\\Mace.NIF"
+  },
+  {
+    "edid": "MS18Chillrend01",
+    "formid": "Oblivion.esm:068BFC",
+    "full": "LOC_FN_MS18Chillrend01",
+    "modl": "Weapons\\Glass\\MS18Chillrend.NIF"
+  },
+  {
+    "edid": "MS18Chillrend05",
+    "formid": "Oblivion.esm:068BFD",
+    "full": "LOC_FN_MS18Chillrend05",
+    "modl": "Weapons\\Glass\\MS18Chillrend.NIF"
+  },
+  {
+    "edid": "MS18Chillrend10",
+    "formid": "Oblivion.esm:068BFE",
+    "full": "LOC_FN_MS18Chillrend10",
+    "modl": "Weapons\\Glass\\MS18Chillrend.NIF"
+  },
+  {
+    "edid": "MS18Chillrend15",
+    "formid": "Oblivion.esm:068BFF",
+    "full": "LOC_FN_MS18Chillrend15",
+    "modl": "Weapons\\Glass\\MS18Chillrend.NIF"
+  },
+  {
+    "edid": "MS18Chillrend20",
+    "formid": "Oblivion.esm:068C00",
+    "full": "LOC_FN_MS18Chillrend20",
+    "modl": "Weapons\\Glass\\MS18Chillrend.NIF"
+  },
+  {
+    "edid": "MS18Chillrend25",
+    "formid": "Oblivion.esm:068C01",
+    "full": "LOC_FN_MS18Chillrend25",
+    "modl": "Weapons\\Glass\\MS18Chillrend.NIF"
+  },
+  {
+    "edid": "SE03ObeliskStaff03",
+    "formid": "Oblivion.esm:069682",
+    "full": "LOC_FN_SE03ObeliskStaff03",
+    "modl": "Weapons\\Gromite\\ObeliskStaff01.NIF"
+  },
+  {
+    "edid": "SE03ObeliskStaff02",
+    "formid": "Oblivion.esm:0696A1",
+    "full": "LOC_FN_SE03ObeliskStaff02",
+    "modl": "Weapons\\Gromite\\ObeliskStaff01.NIF"
+  },
+  {
+    "edid": "MS04Witsplinter01",
+    "formid": "Oblivion.esm:06B1B9",
+    "full": "LOC_FN_MS04Witsplinter01",
+    "modl": "Weapons\\Elven\\MS04Witsplinter.NIF"
+  },
+  {
+    "edid": "MS04Witsplinter05",
+    "formid": "Oblivion.esm:06B1C0",
+    "full": "LOC_FN_MS04Witsplinter05",
+    "modl": "Weapons\\Elven\\MS04Witsplinter.NIF"
+  },
+  {
+    "edid": "MS04Witsplinter10",
+    "formid": "Oblivion.esm:06B1C1",
+    "full": "LOC_FN_MS04Witsplinter10",
+    "modl": "Weapons\\Elven\\MS04Witsplinter.NIF"
+  },
+  {
+    "edid": "MS04Witsplinter15",
+    "formid": "Oblivion.esm:06B1C2",
+    "full": "LOC_FN_MS04Witsplinter15",
+    "modl": "Weapons\\Elven\\MS04Witsplinter.NIF"
+  },
+  {
+    "edid": "MS04Witsplinter20",
+    "formid": "Oblivion.esm:06B1C3",
+    "full": "LOC_FN_MS04Witsplinter20",
+    "modl": "Weapons\\Elven\\MS04Witsplinter.NIF"
+  },
+  {
+    "edid": "MS04Witsplinter25",
+    "formid": "Oblivion.esm:06B1C4",
+    "full": "LOC_FN_MS04Witsplinter25",
+    "modl": "Weapons\\Elven\\MS04Witsplinter.NIF"
+  },
+  {
+    "edid": "MS13Thornblade05",
+    "formid": "Oblivion.esm:06B661",
+    "full": "LOC_FN_MS13Thornblade05",
+    "modl": "Weapons\\Silver\\ms13thornblade.NIF"
+  },
+  {
+    "edid": "MS13Thornblade10",
+    "formid": "Oblivion.esm:06B662",
+    "full": "LOC_FN_MS13Thornblade10",
+    "modl": "Weapons\\Silver\\ms13thornblade.NIF"
+  },
+  {
+    "edid": "MS13Thornblade15",
+    "formid": "Oblivion.esm:06B663",
+    "full": "LOC_FN_MS13Thornblade15",
+    "modl": "Weapons\\Silver\\ms13thornblade.NIF"
+  },
+  {
+    "edid": "MS13Thornblade20",
+    "formid": "Oblivion.esm:06B664",
+    "full": "LOC_FN_MS13Thornblade20",
+    "modl": "Weapons\\Silver\\ms13thornblade.NIF"
+  },
+  {
+    "edid": "MS13Thornblade25",
+    "formid": "Oblivion.esm:06B665",
+    "full": "LOC_FN_MS13Thornblade25",
+    "modl": "Weapons\\Silver\\ms13thornblade.NIF"
+  },
+  {
+    "edid": "MS13StaffIndarys05",
+    "formid": "Oblivion.esm:06B66D",
+    "full": "LOC_FN_MS13StaffIndarys05",
+    "modl": "Staffs\\ms13IndarysStaff.NIF"
+  },
+  {
+    "edid": "MS13StaffIndarys10",
+    "formid": "Oblivion.esm:06B66E",
+    "full": "LOC_FN_MS13StaffIndarys10",
+    "modl": "Staffs\\ms13IndarysStaff.NIF"
+  },
+  {
+    "edid": "MS13StaffIndarys15",
+    "formid": "Oblivion.esm:06B66F",
+    "full": "LOC_FN_MS13StaffIndarys15",
+    "modl": "Staffs\\ms13IndarysStaff.NIF"
+  },
+  {
+    "edid": "MS13StaffIndarys20",
+    "formid": "Oblivion.esm:06B670",
+    "full": "LOC_FN_MS13StaffIndarys20",
+    "modl": "Staffs\\ms13IndarysStaff.NIF"
+  },
+  {
+    "edid": "MS13StaffIndarys25",
+    "formid": "Oblivion.esm:06B671",
+    "full": "LOC_FN_MS13StaffIndarys25",
+    "modl": "Staffs\\ms13IndarysStaff.NIF"
+  },
+  {
+    "edid": "MS31BlackwaterBlade05",
+    "formid": "Oblivion.esm:06B697",
+    "full": "LOC_FN_MS31BlackwaterBlade05",
+    "modl": "Weapons\\BlackwaterBlade\\BlackwaterBlade.NIF"
+  },
+  {
+    "edid": "MS31BlackwaterBlade10",
+    "formid": "Oblivion.esm:06B698",
+    "full": "LOC_FN_MS31BlackwaterBlade10",
+    "modl": "Weapons\\BlackwaterBlade\\BlackwaterBlade.NIF"
+  },
+  {
+    "edid": "MS31BlackwaterBlade15",
+    "formid": "Oblivion.esm:06B699",
+    "full": "LOC_FN_MS31BlackwaterBlade15",
+    "modl": "Weapons\\BlackwaterBlade\\BlackwaterBlade.NIF"
+  },
+  {
+    "edid": "MS31BlackwaterBlade20",
+    "formid": "Oblivion.esm:06B69A",
+    "full": "LOC_FN_MS31BlackwaterBlade20",
+    "modl": "Weapons\\BlackwaterBlade\\BlackwaterBlade.NIF"
+  },
+  {
+    "edid": "MS31BlackwaterBlade25",
+    "formid": "Oblivion.esm:06B69B",
+    "full": "LOC_FN_MS31BlackwaterBlade25",
+    "modl": "Weapons\\BlackwaterBlade\\BlackwaterBlade.NIF"
+  },
+  {
+    "edid": "MS29AgarmirsSword05",
+    "formid": "Oblivion.esm:06BD81",
+    "full": "LOC_FN_MS29AgarmirsSword05",
+    "modl": "Weapons\\Silver\\ms29agarmirssword.NIF"
+  },
+  {
+    "edid": "MS29AgarmirsSword10",
+    "formid": "Oblivion.esm:06BD82",
+    "full": "LOC_FN_MS29AgarmirsSword10",
+    "modl": "Weapons\\Silver\\ms29agarmirssword.NIF"
+  },
+  {
+    "edid": "MS29AgarmirsSword15",
+    "formid": "Oblivion.esm:06BD83",
+    "full": "LOC_FN_MS29AgarmirsSword15",
+    "modl": "Weapons\\Silver\\ms29agarmirssword.NIF"
+  },
+  {
+    "edid": "MS29AgarmirsSword20",
+    "formid": "Oblivion.esm:06BD84",
+    "full": "LOC_FN_MS29AgarmirsSword20",
+    "modl": "Weapons\\Silver\\ms29agarmirssword.NIF"
+  },
+  {
+    "edid": "MS29AgarmirsSword25",
+    "formid": "Oblivion.esm:06BD85",
+    "full": "LOC_FN_MS29AgarmirsSword25",
+    "modl": "Weapons\\Silver\\ms29agarmirssword.NIF"
+  },
+  {
+    "edid": "SE03ObeliskStaff04",
+    "formid": "Oblivion.esm:077B46",
+    "full": "LOC_FN_SE03ObeliskStaff04",
+    "modl": "Weapons\\Gromite\\ObeliskStaff01.NIF"
+  },
+  {
+    "edid": "SE03ObeliskStaff05",
+    "formid": "Oblivion.esm:077B47",
+    "full": "LOC_FN_SE03ObeliskStaff05",
+    "modl": "Weapons\\Gromite\\ObeliskStaff01.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang01",
+    "formid": "Oblivion.esm:079058",
+    "full": "LOC_FN_SE03Dawnfang01",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Duskfang05",
+    "formid": "Oblivion.esm:079059",
+    "full": "LOC_FN_SE03Duskfang05",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang10",
+    "formid": "Oblivion.esm:07905A",
+    "full": "LOC_FN_SE03Duskfang10",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang15",
+    "formid": "Oblivion.esm:07905B",
+    "full": "LOC_FN_SE03Duskfang15",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang20",
+    "formid": "Oblivion.esm:07905C",
+    "full": "LOC_FN_SE03Duskfang20",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang25",
+    "formid": "Oblivion.esm:07905D",
+    "full": "LOC_FN_SE03Duskfang25",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang30",
+    "formid": "Oblivion.esm:07905E",
+    "full": "LOC_FN_SE03Duskfang30",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang01",
+    "formid": "Oblivion.esm:07905F",
+    "full": "LOC_FN_SE03Duskfang01",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang05",
+    "formid": "Oblivion.esm:079061",
+    "full": "LOC_FN_SE03Dawnfang05",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang10",
+    "formid": "Oblivion.esm:079062",
+    "full": "LOC_FN_SE03Dawnfang10",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang15",
+    "formid": "Oblivion.esm:079063",
+    "full": "LOC_FN_SE03Dawnfang15",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang20",
+    "formid": "Oblivion.esm:079064",
+    "full": "LOC_FN_SE03Dawnfang20",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang25",
+    "formid": "Oblivion.esm:079065",
+    "full": "LOC_FN_SE03Dawnfang25",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang30",
+    "formid": "Oblivion.esm:079066",
+    "full": "LOC_FN_SE03Dawnfang30",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang01A",
+    "formid": "Oblivion.esm:07D436",
+    "full": "LOC_FN_SE03Dawnfang01A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang05A",
+    "formid": "Oblivion.esm:07D437",
+    "full": "LOC_FN_SE03Dawnfang05A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang10A",
+    "formid": "Oblivion.esm:07D438",
+    "full": "LOC_FN_SE03Dawnfang10A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang15A",
+    "formid": "Oblivion.esm:07D439",
+    "full": "LOC_FN_SE03Dawnfang15A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang20A",
+    "formid": "Oblivion.esm:07D43A",
+    "full": "LOC_FN_SE03Dawnfang20A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang25A",
+    "formid": "Oblivion.esm:07D43B",
+    "full": "LOC_FN_SE03Dawnfang25A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Dawnfang30A",
+    "formid": "Oblivion.esm:07D43C",
+    "full": "LOC_FN_SE03Dawnfang30A",
+    "modl": "Weapons\\Adventurer\\AdventurersSword1.NIF"
+  },
+  {
+    "edid": "SE03Duskfang01A",
+    "formid": "Oblivion.esm:07D43D",
+    "full": "LOC_FN_SE03Duskfang01A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang05A",
+    "formid": "Oblivion.esm:07D43E",
+    "full": "LOC_FN_SE03Duskfang05A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang10A",
+    "formid": "Oblivion.esm:07D43F",
+    "full": "LOC_FN_SE03Duskfang10A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang15A",
+    "formid": "Oblivion.esm:07D440",
+    "full": "LOC_FN_SE03Duskfang15A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang20A",
+    "formid": "Oblivion.esm:07D441",
+    "full": "LOC_FN_SE03Duskfang20A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang25A",
+    "formid": "Oblivion.esm:07D442",
+    "full": "LOC_FN_SE03Duskfang25A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE03Duskfang30A",
+    "formid": "Oblivion.esm:07D443",
+    "full": "LOC_FN_SE03Duskfang30A",
+    "modl": "Weapons\\Adventurer\\TsaesciDuskBlade.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter05",
+    "formid": "Oblivion.esm:07E098",
+    "full": "LOC_FN_SE07Nerveshatter05",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter10",
+    "formid": "Oblivion.esm:07E099",
+    "full": "LOC_FN_SE07Nerveshatter10",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter15",
+    "formid": "Oblivion.esm:07E09A",
+    "full": "LOC_FN_SE07Nerveshatter15",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter20",
+    "formid": "Oblivion.esm:07E09B",
+    "full": "LOC_FN_SE07Nerveshatter20",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter25",
+    "formid": "Oblivion.esm:07E09C",
+    "full": "LOC_FN_SE07Nerveshatter25",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "SE07Nerveshatter30",
+    "formid": "Oblivion.esm:07E09D",
+    "full": "LOC_FN_SE07Nerveshatter30",
+    "modl": "Weapons\\SylsWarhammer\\SylsWarhammer.NIF"
+  },
+  {
+    "edid": "SE03SyndelShockStaff01",
+    "formid": "Oblivion.esm:07F3D5",
+    "full": "LOC_FN_SE03SyndelShockStaff01",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "SE03SyndelShockStaff02",
+    "formid": "Oblivion.esm:07F3D6",
+    "full": "LOC_FN_SE03SyndelShockStaff02",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "SE03SyndelShockStaff03",
+    "formid": "Oblivion.esm:07F3D7",
+    "full": "LOC_FN_SE03SyndelShockStaff03",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "SE03SyndelShockStaff04",
+    "formid": "Oblivion.esm:07F3D8",
+    "full": "LOC_FN_SE03SyndelShockStaff04",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade01",
+    "formid": "Oblivion.esm:08078A",
+    "full": "LOC_FN_SE11ShadowBlade01",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade05",
+    "formid": "Oblivion.esm:08078B",
+    "full": "LOC_FN_SE11ShadowBlade05",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade10",
+    "formid": "Oblivion.esm:08078C",
+    "full": "LOC_FN_SE11ShadowBlade10",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade15",
+    "formid": "Oblivion.esm:08078D",
+    "full": "LOC_FN_SE11ShadowBlade15",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade20",
+    "formid": "Oblivion.esm:08078E",
+    "full": "LOC_FN_SE11ShadowBlade20",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe01",
+    "formid": "Oblivion.esm:08078F",
+    "full": "LOC_FN_SE11ShadowAxe01",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe05",
+    "formid": "Oblivion.esm:080790",
+    "full": "LOC_FN_SE11ShadowAxe05",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe10",
+    "formid": "Oblivion.esm:080791",
+    "full": "LOC_FN_SE11ShadowAxe10",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe15",
+    "formid": "Oblivion.esm:080792",
+    "full": "LOC_FN_SE11ShadowAxe15",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe20",
+    "formid": "Oblivion.esm:080793",
+    "full": "LOC_FN_SE11ShadowAxe20",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SEObeliskPriestStaff02",
+    "formid": "Oblivion.esm:08E32D",
+    "full": "LOC_FN_SEObeliskPriestStaff02",
+    "modl": "Weapons\\Gromite\\ObeliskPriestStaff01.NIF"
+  },
+  {
+    "edid": "SEObeliskPriestStaff03",
+    "formid": "Oblivion.esm:08E32E",
+    "full": "LOC_FN_SEObeliskPriestStaff03",
+    "modl": "Weapons\\Gromite\\ObeliskPriestStaff01.NIF"
+  },
+  {
+    "edid": "SEObeliskPriestStaff04",
+    "formid": "Oblivion.esm:08E32F",
+    "full": "LOC_FN_SEObeliskPriestStaff04",
+    "modl": "Weapons\\Gromite\\ObeliskPriestStaff01.NIF"
+  },
+  {
+    "edid": "SEObeliskPriestStaff05",
+    "formid": "Oblivion.esm:08E330",
+    "full": "LOC_FN_SEObeliskPriestStaff05",
+    "modl": "Weapons\\Gromite\\ObeliskPriestStaff01.NIF"
+  },
+  {
+    "edid": "SEObeliskPriestStaff06",
+    "formid": "Oblivion.esm:08E331",
+    "full": "LOC_FN_SEObeliskPriestStaff06",
+    "modl": "Weapons\\Gromite\\ObeliskPriestStaff01.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe01",
+    "formid": "Oblivion.esm:0918FF",
+    "full": "LOC_FN_DarkBladeWoe01",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe05",
+    "formid": "Oblivion.esm:091900",
+    "full": "LOC_FN_DarkBladeWoe05",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe10",
+    "formid": "Oblivion.esm:091901",
+    "full": "LOC_FN_DarkBladeWoe10",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe15",
+    "formid": "Oblivion.esm:091902",
+    "full": "LOC_FN_DarkBladeWoe15",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe20",
+    "formid": "Oblivion.esm:091903",
+    "full": "LOC_FN_DarkBladeWoe20",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe25",
+    "formid": "Oblivion.esm:091904",
+    "full": "LOC_FN_DarkBladeWoe25",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "DarkBladeWoe30",
+    "formid": "Oblivion.esm:091905",
+    "full": "LOC_FN_DarkBladeWoe30",
+    "modl": "Weapons\\Ebony\\Dagger.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe25",
+    "formid": "Oblivion.esm:09535D",
+    "full": "LOC_FN_SE11ShadowAxe25",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SE11ShadowAxe30",
+    "formid": "Oblivion.esm:09535E",
+    "full": "LOC_FN_SE11ShadowAxe30",
+    "modl": "Weapons\\BlackAxe\\BattleAxe.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade25",
+    "formid": "Oblivion.esm:09535F",
+    "full": "LOC_FN_SE11ShadowBlade25",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "SE11ShadowBlade30",
+    "formid": "Oblivion.esm:095360",
+    "full": "LOC_FN_SE11ShadowBlade30",
+    "modl": "Weapons\\Blacksword\\Longsword.NIF"
+  },
+  {
+    "edid": "MS93Redwave05",
+    "formid": "Oblivion.esm:095A39",
+    "full": "LOC_FN_MS93Redwave05",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "MS93Redwave01",
+    "formid": "Oblivion.esm:095A3A",
+    "full": "LOC_FN_MS93Redwave01",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "MS93Redwave10",
+    "formid": "Oblivion.esm:095A3B",
+    "full": "LOC_FN_MS93Redwave10",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "MS93Redwave15",
+    "formid": "Oblivion.esm:095A3C",
+    "full": "LOC_FN_MS93Redwave15",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "MS93Redwave20",
+    "formid": "Oblivion.esm:095A3D",
+    "full": "LOC_FN_MS93Redwave20",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "MS93Redwave25",
+    "formid": "Oblivion.esm:095A3E",
+    "full": "LOC_FN_MS93Redwave25",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "MS93Redwave30",
+    "formid": "Oblivion.esm:095A3F",
+    "full": "LOC_FN_MS93Redwave30",
+    "modl": "Weapons\\Cutlass\\Cutlass.NIF"
+  },
+  {
+    "edid": "SE13TrophySword6",
+    "formid": "Oblivion.esm:09669D",
+    "full": "LOC_FN_SE13TrophySword6",
+    "modl": "Weapons\\Jyygylag\\Claymore.NIF"
+  },
+  {
+    "edid": "SE13TrophySword5",
+    "formid": "Oblivion.esm:0966A1",
+    "full": "LOC_FN_SE13TrophySword5",
+    "modl": "Weapons\\Jyygylag\\Claymore.NIF"
+  },
+  {
+    "edid": "SE13TrophySword4",
+    "formid": "Oblivion.esm:0966A4",
+    "full": "LOC_FN_SE13TrophySword4",
+    "modl": "Weapons\\Jyygylag\\Claymore.NIF"
+  },
+  {
+    "edid": "SE13TrophySword3",
+    "formid": "Oblivion.esm:0966A6",
+    "full": "LOC_FN_SE13TrophySword3",
+    "modl": "Weapons\\Jyygylag\\Claymore.NIF"
+  },
+  {
+    "edid": "SE13TrophySword2",
+    "formid": "Oblivion.esm:0966A7",
+    "full": "LOC_FN_SE13TrophySword2",
+    "modl": "Weapons\\Jyygylag\\Claymore.NIF"
+  },
+  {
+    "edid": "SE13TrophySword1",
+    "formid": "Oblivion.esm:0966A9",
+    "full": "LOC_FN_SE13TrophySword1",
+    "modl": "Weapons\\Jyygylag\\Claymore.NIF"
+  },
+  {
+    "edid": "MQMankarCamoranStaffL6",
+    "formid": "Oblivion.esm:0BE320",
+    "full": "LOC_FN_MQMankarCamoranStaffL6",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MQMankarCamoranStaffL12",
+    "formid": "Oblivion.esm:0BE321",
+    "full": "LOC_FN_MQMankarCamoranStaffL12",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MQMankarCamoranStaffL18",
+    "formid": "Oblivion.esm:0BE322",
+    "full": "LOC_FN_MQMankarCamoranStaffL18",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MS27StaffofNenalata25",
+    "formid": "Oblivion.esm:0BE5DC",
+    "full": "LOC_FN_MS27StaffofNenalata25",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MS27StaffofNenalata05",
+    "formid": "Oblivion.esm:0BE5DD",
+    "full": "LOC_FN_MS27StaffofNenalata05",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MS27StaffofNenalata10",
+    "formid": "Oblivion.esm:0BE5DE",
+    "full": "LOC_FN_MS27StaffofNenalata10",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MS27StaffofNenalata15",
+    "formid": "Oblivion.esm:0BE5DF",
+    "full": "LOC_FN_MS27StaffofNenalata15",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MS27StaffofNenalata20",
+    "formid": "Oblivion.esm:0BE5E0",
+    "full": "LOC_FN_MS27StaffofNenalata20",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "FGBurzGlassMace5",
+    "formid": "Oblivion.esm:0C760E",
+    "full": "LOC_FN_FGBurzGlassMace5",
+    "modl": "Weapons\\Glass\\Mace.NIF"
+  },
+  {
+    "edid": "FGBurzGlassMace10",
+    "formid": "Oblivion.esm:0C760F",
+    "full": "LOC_FN_FGBurzGlassMace10",
+    "modl": "Weapons\\Glass\\Mace.NIF"
+  },
+  {
+    "edid": "FGBurzGlassMace15",
+    "formid": "Oblivion.esm:0C7610",
+    "full": "LOC_FN_FGBurzGlassMace15",
+    "modl": "Weapons\\Glass\\Mace.NIF"
+  },
+  {
+    "edid": "MG08RewardStaffDispel05",
+    "formid": "Oblivion.esm:0E9445",
+    "full": "LOC_FN_MG08RewardStaffDispel05",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MG08RewardStaffDispel10",
+    "formid": "Oblivion.esm:0E9446",
+    "full": "LOC_FN_MG08RewardStaffDispel10",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MG08RewardStaffTele05",
+    "formid": "Oblivion.esm:0E945B",
+    "full": "LOC_FN_MG08RewardStaffTele05",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MG08RewardStaffTele10",
+    "formid": "Oblivion.esm:0E945C",
+    "full": "LOC_FN_MG08RewardStaffTele10",
+    "modl": "Staffs\\TestStaff.NIF"
+  },
+  {
+    "edid": "MQ09Akaviri2HSword20",
+    "formid": "Oblivion.esm:187BC0",
+    "full": "LOC_FN_MQ09Akaviri2HSword20",
+    "modl": "Weapons\\Akaviri weapon\\Claymore.NIF"
+  },
+  {
+    "edid": "MQ09AkaviriFrostSword10",
+    "formid": "Oblivion.esm:187BC1",
+    "full": "LOC_FN_MQ09AkaviriFrostSword10",
+    "modl": "Weapons\\Akaviri weapon\\LongSword.NIF"
+  },
+  {
+    "edid": "MQ09AkaviriFrostSword15",
+    "formid": "Oblivion.esm:187BC2",
+    "full": "LOC_FN_MQ09AkaviriFrostSword15",
+    "modl": "Weapons\\Akaviri weapon\\LongSword.NIF"
+  },
+  {
+    "edid": "MQ09AkaviriFrostSword20",
+    "formid": "Oblivion.esm:187BC3",
+    "full": "LOC_FN_MQ09AkaviriFrostSword20",
+    "modl": "Weapons\\Akaviri weapon\\LongSword.NIF"
+  },
+  {
+    "edid": "MQ09AkaviriFrostSword01",
+    "formid": "Oblivion.esm:187BC4",
+    "full": "LOC_FN_MQ09AkaviriFrostSword01",
+    "modl": "Weapons\\Akaviri weapon\\LongSword.NIF"
+  },
+  {
+    "edid": "MQ09Akaviri2HSword01",
+    "formid": "Oblivion.esm:187BC5",
+    "full": "LOC_FN_MQ09Akaviri2HSword01",
+    "modl": "Weapons\\Akaviri weapon\\Claymore.NIF"
+  },
+  {
+    "edid": "MQ09Akaviri2HSword10",
+    "formid": "Oblivion.esm:187BC6",
+    "full": "LOC_FN_MQ09Akaviri2HSword10",
+    "modl": "Weapons\\Akaviri weapon\\Claymore.NIF"
+  },
+  {
+    "edid": "MQ09Akaviri2HSword15",
+    "formid": "Oblivion.esm:187BC7",
+    "full": "LOC_FN_MQ09Akaviri2HSword15",
+    "modl": "Weapons\\Akaviri weapon\\Claymore.NIF"
+  }
+]

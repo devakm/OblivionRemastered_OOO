@@ -1,0 +1,722 @@
+[
+  {
+    "edid": "DL9MTongCuirass01",
+    "formid": "DLCMehrunesRazor.esp:001B89",
+    "full": "LOC_FN_DL9MTongCuirass01",
+    "modl": "Armor\\Thief\\M\\Cuirass.NIF"
+  },
+  {
+    "edid": "DL9MTongGloves01",
+    "formid": "DLCMehrunesRazor.esp:001B8A",
+    "full": "LOC_FN_DL9MTongGloves01",
+    "modl": "Armor\\Thief\\M\\Gauntlets.NIF"
+  },
+  {
+    "edid": "DL9MTongGreaves01",
+    "formid": "DLCMehrunesRazor.esp:001B8B",
+    "full": "LOC_FN_DL9MTongGreaves01",
+    "modl": "Armor\\Thief\\M\\Greaves.NIF"
+  },
+  {
+    "edid": "DL9MTongBoots01",
+    "formid": "DLCMehrunesRazor.esp:001B8C",
+    "full": "LOC_FN_DL9MTongBoots01",
+    "modl": "Armor\\Thief\\M\\Boots.NIF"
+  },
+  {
+    "edid": "DL9MTongCuirass02",
+    "formid": "DLCMehrunesRazor.esp:002085",
+    "full": "LOC_FN_DL9MTongCuirass02",
+    "modl": "Armor\\Thief\\M\\Cuirass.NIF"
+  },
+  {
+    "edid": "DL9MTongGloves02",
+    "formid": "DLCMehrunesRazor.esp:002086",
+    "full": "LOC_FN_DL9MTongGloves02",
+    "modl": "Armor\\Thief\\M\\Gauntlets.NIF"
+  },
+  {
+    "edid": "DL9MTongGreaves02",
+    "formid": "DLCMehrunesRazor.esp:002087",
+    "full": "LOC_FN_DL9MTongGreaves02",
+    "modl": "Armor\\Thief\\M\\Greaves.NIF"
+  },
+  {
+    "edid": "DL9MTongBoots02",
+    "formid": "DLCMehrunesRazor.esp:002088",
+    "full": "LOC_FN_DL9MTongBoots02",
+    "modl": "Armor\\Thief\\M\\Boots.NIF"
+  },
+  {
+    "edid": "DL9MTongBoots03",
+    "formid": "DLCMehrunesRazor.esp:00208F",
+    "full": "LOC_FN_DL9MTongBoots03",
+    "modl": "Armor\\Thief\\M\\Boots.NIF"
+  },
+  {
+    "edid": "DL9MTongCuirass03",
+    "formid": "DLCMehrunesRazor.esp:002090",
+    "full": "LOC_FN_DL9MTongCuirass03",
+    "modl": "Armor\\Thief\\M\\Cuirass.NIF"
+  },
+  {
+    "edid": "DL9MTongGloves03",
+    "formid": "DLCMehrunesRazor.esp:002091",
+    "full": "LOC_FN_DL9MTongGloves03",
+    "modl": "Armor\\Thief\\M\\Gauntlets.NIF"
+  },
+  {
+    "edid": "DL9MTongGreaves03",
+    "formid": "DLCMehrunesRazor.esp:002092",
+    "full": "LOC_FN_DL9MTongGreaves03",
+    "modl": "Armor\\Thief\\M\\Greaves.NIF"
+  },
+  {
+    "edid": "DL9MTongBoots04",
+    "formid": "DLCMehrunesRazor.esp:002099",
+    "full": "LOC_FN_DL9MTongBoots04",
+    "modl": "Armor\\Thief\\M\\Boots.NIF"
+  },
+  {
+    "edid": "DL9MTongCuirass04",
+    "formid": "DLCMehrunesRazor.esp:00209A",
+    "full": "LOC_FN_DL9MTongCuirass04",
+    "modl": "Armor\\Thief\\M\\Cuirass.NIF"
+  },
+  {
+    "edid": "DL9MTongGloves04",
+    "formid": "DLCMehrunesRazor.esp:00209B",
+    "full": "LOC_FN_DL9MTongGloves04",
+    "modl": "Armor\\Thief\\M\\Gauntlets.NIF"
+  },
+  {
+    "edid": "DL9MTongGreaves04",
+    "formid": "DLCMehrunesRazor.esp:00209C",
+    "full": "LOC_FN_DL9MTongGreaves04",
+    "modl": "Armor\\Thief\\M\\Greaves.NIF"
+  },
+  {
+    "edid": "DL9MTongBoots05",
+    "formid": "DLCMehrunesRazor.esp:0020A3",
+    "full": "LOC_FN_DL9MTongBoots05",
+    "modl": "Armor\\Thief\\M\\Boots.NIF"
+  },
+  {
+    "edid": "DL9MTongCuirass05",
+    "formid": "DLCMehrunesRazor.esp:0020A4",
+    "full": "LOC_FN_DL9MTongCuirass05",
+    "modl": "Armor\\Thief\\M\\Cuirass.NIF"
+  },
+  {
+    "edid": "DL9MTongGloves05",
+    "formid": "DLCMehrunesRazor.esp:0020A5",
+    "full": "LOC_FN_DL9MTongGloves05",
+    "modl": "Armor\\Thief\\M\\Gauntlets.NIF"
+  },
+  {
+    "edid": "DL9MTongGreaves05",
+    "formid": "DLCMehrunesRazor.esp:0020A6",
+    "full": "LOC_FN_DL9MTongGreaves05",
+    "modl": "Armor\\Thief\\M\\Greaves.NIF"
+  },
+  {
+    "edid": "LairVileCrimsonScarRaiment01",
+    "formid": "DLCVileLair.esp:00BE65",
+    "full": "LOC_FN_LairVileCrimsonScarRaiment01",
+    "modl": "Armor\\DarkBrotherhood\\M\\DarkBrotherhoodM.NIF"
+  },
+  {
+    "edid": "LairVileCrimsonScarRaiment05",
+    "formid": "DLCVileLair.esp:00BE66",
+    "full": "LOC_FN_LairVileCrimsonScarRaiment05",
+    "modl": "Armor\\DarkBrotherhood\\M\\DarkBrotherhoodM.NIF"
+  },
+  {
+    "edid": "LairVileCrimsonScarRaiment10",
+    "formid": "DLCVileLair.esp:00BE67",
+    "full": "LOC_FN_LairVileCrimsonScarRaiment10",
+    "modl": "Armor\\DarkBrotherhood\\M\\DarkBrotherhoodM.NIF"
+  },
+  {
+    "edid": "LairVileCrimsonScarRaiment15",
+    "formid": "DLCVileLair.esp:00BE68",
+    "full": "LOC_FN_LairVileCrimsonScarRaiment15",
+    "modl": "Armor\\DarkBrotherhood\\M\\DarkBrotherhoodM.NIF"
+  },
+  {
+    "edid": "LairVileCrimsonScarRaiment25",
+    "formid": "DLCVileLair.esp:00BE6A",
+    "full": "LOC_FN_LairVileCrimsonScarRaiment25",
+    "modl": "Armor\\DarkBrotherhood\\M\\DarkBrotherhoodM.NIF"
+  },
+  {
+    "edid": "LairVileCrimsonScarRaiment20",
+    "formid": "DLCVileLair.esp:00C35E",
+    "full": "LOC_FN_LairVileCrimsonScarRaiment20",
+    "modl": "Armor\\DarkBrotherhood\\M\\DarkBrotherhoodM.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyShield5",
+    "formid": "Knights.esp:000EB0",
+    "full": "LOC_FN_NDArmorHeavyShield5",
+    "modl": "Armor\\NDPelinal\\M\\NDShield.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyHelmet5",
+    "formid": "Knights.esp:000EB1",
+    "full": "LOC_FN_NDArmorHeavyHelmet5",
+    "modl": "Armor\\NDPelinal\\M\\NDHelmet.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGreaves5",
+    "formid": "Knights.esp:000EB2",
+    "full": "LOC_FN_NDArmorHeavyGreaves5",
+    "modl": "Armor\\NDPelinal\\M\\NDGreaves.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGauntlets5",
+    "formid": "Knights.esp:000EB3",
+    "full": "LOC_FN_NDArmorHeavyGauntlets5",
+    "modl": "Armor\\NDPelinal\\M\\NDGauntlets.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyCuirass5",
+    "formid": "Knights.esp:000EB4",
+    "full": "LOC_FN_NDArmorHeavyCuirass5",
+    "modl": "Armor\\NDPelinal\\M\\NDCuirass.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyBoots5",
+    "formid": "Knights.esp:000EB5",
+    "full": "LOC_FN_NDArmorHeavyBoots5",
+    "modl": "Armor\\NDPelinal\\M\\NDBoots.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyShield4",
+    "formid": "Knights.esp:000EB6",
+    "full": "LOC_FN_NDArmorHeavyShield4",
+    "modl": "Armor\\NDPelinal\\M\\NDShield.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyHelmet4",
+    "formid": "Knights.esp:000EB7",
+    "full": "LOC_FN_NDArmorHeavyHelmet4",
+    "modl": "Armor\\NDPelinal\\M\\NDHelmet.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGreaves4",
+    "formid": "Knights.esp:000EB8",
+    "full": "LOC_FN_NDArmorHeavyGreaves4",
+    "modl": "Armor\\NDPelinal\\M\\NDGreaves.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGauntlets4",
+    "formid": "Knights.esp:000EB9",
+    "full": "LOC_FN_NDArmorHeavyGauntlets4",
+    "modl": "Armor\\NDPelinal\\M\\NDGauntlets.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyCuirass4",
+    "formid": "Knights.esp:000EBA",
+    "full": "LOC_FN_NDArmorHeavyCuirass4",
+    "modl": "Armor\\NDPelinal\\M\\NDCuirass.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyBoots4",
+    "formid": "Knights.esp:000EBB",
+    "full": "LOC_FN_NDArmorHeavyBoots4",
+    "modl": "Armor\\NDPelinal\\M\\NDBoots.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyShield3",
+    "formid": "Knights.esp:000EBC",
+    "full": "LOC_FN_NDArmorHeavyShield3",
+    "modl": "Armor\\NDPelinal\\M\\NDShield.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyHelmet3",
+    "formid": "Knights.esp:000EBD",
+    "full": "LOC_FN_NDArmorHeavyHelmet3",
+    "modl": "Armor\\NDPelinal\\M\\NDHelmet.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGreaves3",
+    "formid": "Knights.esp:000EBE",
+    "full": "LOC_FN_NDArmorHeavyGreaves3",
+    "modl": "Armor\\NDPelinal\\M\\NDGreaves.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGauntlets3",
+    "formid": "Knights.esp:000EBF",
+    "full": "LOC_FN_NDArmorHeavyGauntlets3",
+    "modl": "Armor\\NDPelinal\\M\\NDGauntlets.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyCuirass3",
+    "formid": "Knights.esp:000EC0",
+    "full": "LOC_FN_NDArmorHeavyCuirass3",
+    "modl": "Armor\\NDPelinal\\M\\NDCuirass.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyBoots3",
+    "formid": "Knights.esp:000EC1",
+    "full": "LOC_FN_NDArmorHeavyBoots3",
+    "modl": "Armor\\NDPelinal\\M\\NDBoots.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyShield2",
+    "formid": "Knights.esp:000EC2",
+    "full": "LOC_FN_NDArmorHeavyShield2",
+    "modl": "Armor\\NDPelinal\\M\\NDShield.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyHelmet2",
+    "formid": "Knights.esp:000EC3",
+    "full": "LOC_FN_NDArmorHeavyHelmet2",
+    "modl": "Armor\\NDPelinal\\M\\NDHelmet.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGreaves2",
+    "formid": "Knights.esp:000EC4",
+    "full": "LOC_FN_NDArmorHeavyGreaves2",
+    "modl": "Armor\\NDPelinal\\M\\NDGreaves.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGauntlets2",
+    "formid": "Knights.esp:000EC5",
+    "full": "LOC_FN_NDArmorHeavyGauntlets2",
+    "modl": "Armor\\NDPelinal\\M\\NDGauntlets.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyCuirass2",
+    "formid": "Knights.esp:000EC6",
+    "full": "LOC_FN_NDArmorHeavyCuirass2",
+    "modl": "Armor\\NDPelinal\\M\\NDCuirass.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyBoots2",
+    "formid": "Knights.esp:000EC7",
+    "full": "LOC_FN_NDArmorHeavyBoots2",
+    "modl": "Armor\\NDPelinal\\M\\NDBoots.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyShield1",
+    "formid": "Knights.esp:000ECA",
+    "full": "LOC_FN_NDArmorHeavyShield1",
+    "modl": "Armor\\NDPelinal\\M\\NDShield.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyHelmet1",
+    "formid": "Knights.esp:000ECB",
+    "full": "LOC_FN_NDArmorHeavyHelmet1",
+    "modl": "Armor\\NDPelinal\\M\\NDHelmet.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGreaves1",
+    "formid": "Knights.esp:000ECC",
+    "full": "LOC_FN_NDArmorHeavyGreaves1",
+    "modl": "Armor\\NDPelinal\\M\\NDGreaves.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyGauntlets1",
+    "formid": "Knights.esp:000ECD",
+    "full": "LOC_FN_NDArmorHeavyGauntlets1",
+    "modl": "Armor\\NDPelinal\\M\\NDGauntlets.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyCuirass1",
+    "formid": "Knights.esp:000ECE",
+    "full": "LOC_FN_NDArmorHeavyCuirass1",
+    "modl": "Armor\\NDPelinal\\M\\NDCuirass.NIF"
+  },
+  {
+    "edid": "NDArmorHeavyBoots1",
+    "formid": "Knights.esp:000ECF",
+    "full": "LOC_FN_NDArmorHeavyBoots1",
+    "modl": "Armor\\NDPelinal\\M\\NDBoots.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet",
+    "formid": "Oblivion.esm:0135CC",
+    "full": "LOC_FN_SE32CirionsHelmet",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintShield1Iron",
+    "formid": "Oblivion.esm:04121C",
+    "full": "LOC_FN_SEGoldenSaintShield1Iron",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerShield1Fur",
+    "formid": "Oblivion.esm:04121F",
+    "full": "LOC_FN_SEDarkSeducerShield1Fur",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerShield2Leather",
+    "formid": "Oblivion.esm:0414EB",
+    "full": "LOC_FN_SEDarkSeducerShield2Leather",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerShield3Chain",
+    "formid": "Oblivion.esm:0414EE",
+    "full": "LOC_FN_SEDarkSeducerShield3Chain",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerShield4Mithril",
+    "formid": "Oblivion.esm:0414F1",
+    "full": "LOC_FN_SEDarkSeducerShield4Mithril",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerShield5Elven",
+    "formid": "Oblivion.esm:0414F4",
+    "full": "LOC_FN_SEDarkSeducerShield5Elven",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerShield6Glass",
+    "formid": "Oblivion.esm:0414F9",
+    "full": "LOC_FN_SEDarkSeducerShield6Glass",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintShield2Steel",
+    "formid": "Oblivion.esm:0414FC",
+    "full": "LOC_FN_SEGoldenSaintShield2Steel",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintShield3Dwarven",
+    "formid": "Oblivion.esm:0414FF",
+    "full": "LOC_FN_SEGoldenSaintShield3Dwarven",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintShield4Orcish",
+    "formid": "Oblivion.esm:041502",
+    "full": "LOC_FN_SEGoldenSaintShield4Orcish",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintShield5Ebony",
+    "formid": "Oblivion.esm:041505",
+    "full": "LOC_FN_SEGoldenSaintShield5Ebony",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintShield6Daedric",
+    "formid": "Oblivion.esm:041508",
+    "full": "LOC_FN_SEGoldenSaintShield6Daedric",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SE08GoldenSaintShield",
+    "formid": "Oblivion.esm:041EC0",
+    "full": "LOC_FN_SE08GoldenSaintShield",
+    "modl": "Armor\\GoldenSaint\\Shield.NIF"
+  },
+  {
+    "edid": "SE08DarkSeducerShield",
+    "formid": "Oblivion.esm:041EC1",
+    "full": "LOC_FN_SE08DarkSeducerShield",
+    "modl": "Armor\\DarkSeducer\\Shield.NIF"
+  },
+  {
+    "edid": "SE07ADarkSeducerEliteHelmet",
+    "formid": "Oblivion.esm:061CFD",
+    "full": "LOC_FN_SE07ADarkSeducerEliteHelmet",
+    "modl": "Armor\\DarkSeducer\\HelmetElite.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield01",
+    "formid": "Oblivion.esm:066FF2",
+    "full": "LOC_FN_SE34KnightsoftheThornShield01",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield05",
+    "formid": "Oblivion.esm:066FF3",
+    "full": "LOC_FN_SE34KnightsoftheThornShield05",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield10",
+    "formid": "Oblivion.esm:066FF4",
+    "full": "LOC_FN_SE34KnightsoftheThornShield10",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield15",
+    "formid": "Oblivion.esm:066FF5",
+    "full": "LOC_FN_SE34KnightsoftheThornShield15",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield20",
+    "formid": "Oblivion.esm:066FF6",
+    "full": "LOC_FN_SE34KnightsoftheThornShield20",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield25",
+    "formid": "Oblivion.esm:067000",
+    "full": "LOC_FN_SE34KnightsoftheThornShield25",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE34KnightsoftheThornShield30",
+    "formid": "Oblivion.esm:067003",
+    "full": "LOC_FN_SE34KnightsoftheThornShield30",
+    "modl": "Armor\\ShieldKnightoftheThorn\\ShieldKnightoftheThorn.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown01",
+    "formid": "Oblivion.esm:07B6AB",
+    "full": "LOC_FN_SE07ThadonsCrown01",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown05",
+    "formid": "Oblivion.esm:07B6AC",
+    "full": "LOC_FN_SE07ThadonsCrown05",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown10",
+    "formid": "Oblivion.esm:07B6AD",
+    "full": "LOC_FN_SE07ThadonsCrown10",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown15",
+    "formid": "Oblivion.esm:07B6AE",
+    "full": "LOC_FN_SE07ThadonsCrown15",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown20",
+    "formid": "Oblivion.esm:07B6AF",
+    "full": "LOC_FN_SE07ThadonsCrown20",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown25",
+    "formid": "Oblivion.esm:07B6B0",
+    "full": "LOC_FN_SE07ThadonsCrown25",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SE07ThadonsCrown30",
+    "formid": "Oblivion.esm:07B6B1",
+    "full": "LOC_FN_SE07ThadonsCrown30",
+    "modl": "Armor\\SEThadonsCrown\\Helmet.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerArmorReward1Fur",
+    "formid": "Oblivion.esm:07EB09",
+    "full": "LOC_FN_SEDarkSeducerArmorReward1Fur",
+    "modl": "Armor\\DarkSeducer\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerArmorReward2Leather",
+    "formid": "Oblivion.esm:07EB0A",
+    "full": "LOC_FN_SEDarkSeducerArmorReward2Leather",
+    "modl": "Armor\\DarkSeducer\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerArmorReward3Chain",
+    "formid": "Oblivion.esm:07EB0B",
+    "full": "LOC_FN_SEDarkSeducerArmorReward3Chain",
+    "modl": "Armor\\DarkSeducer\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerArmorReward4Mithril",
+    "formid": "Oblivion.esm:07EB0C",
+    "full": "LOC_FN_SEDarkSeducerArmorReward4Mithril",
+    "modl": "Armor\\DarkSeducer\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerArmorReward5Elven",
+    "formid": "Oblivion.esm:07EB0D",
+    "full": "LOC_FN_SEDarkSeducerArmorReward5Elven",
+    "modl": "Armor\\DarkSeducer\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerArmorReward6Glass",
+    "formid": "Oblivion.esm:07EB0E",
+    "full": "LOC_FN_SEDarkSeducerArmorReward6Glass",
+    "modl": "Armor\\DarkSeducer\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerHelmetReward1Fur",
+    "formid": "Oblivion.esm:07EB0F",
+    "full": "LOC_FN_SEDarkSeducerHelmetReward1Fur",
+    "modl": "Armor\\DarkSeducer\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerHelmetReward2Leather",
+    "formid": "Oblivion.esm:07EB10",
+    "full": "LOC_FN_SEDarkSeducerHelmetReward2Leather",
+    "modl": "Armor\\DarkSeducer\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerHelmetReward3Chain",
+    "formid": "Oblivion.esm:07EB11",
+    "full": "LOC_FN_SEDarkSeducerHelmetReward3Chain",
+    "modl": "Armor\\DarkSeducer\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerHelmetReward4Mithril",
+    "formid": "Oblivion.esm:07EB12",
+    "full": "LOC_FN_SEDarkSeducerHelmetReward4Mithril",
+    "modl": "Armor\\DarkSeducer\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerHelmetReward5Elven",
+    "formid": "Oblivion.esm:07EB13",
+    "full": "LOC_FN_SEDarkSeducerHelmetReward5Elven",
+    "modl": "Armor\\DarkSeducer\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEDarkSeducerHelmetReward6Glass",
+    "formid": "Oblivion.esm:07EB14",
+    "full": "LOC_FN_SEDarkSeducerHelmetReward6Glass",
+    "modl": "Armor\\DarkSeducer\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintArmorReward1Iron",
+    "formid": "Oblivion.esm:07EB15",
+    "full": "LOC_FN_SEGoldenSaintArmorReward1Iron",
+    "modl": "Armor\\GoldenSaint\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintArmorReward2Steel",
+    "formid": "Oblivion.esm:07EB16",
+    "full": "LOC_FN_SEGoldenSaintArmorReward2Steel",
+    "modl": "Armor\\GoldenSaint\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintArmorReward3Dwarven",
+    "formid": "Oblivion.esm:07EB17",
+    "full": "LOC_FN_SEGoldenSaintArmorReward3Dwarven",
+    "modl": "Armor\\GoldenSaint\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintArmorReward4Orcish",
+    "formid": "Oblivion.esm:07EB18",
+    "full": "LOC_FN_SEGoldenSaintArmorReward4Orcish",
+    "modl": "Armor\\GoldenSaint\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintArmorReward5Ebony",
+    "formid": "Oblivion.esm:07EB19",
+    "full": "LOC_FN_SEGoldenSaintArmorReward5Ebony",
+    "modl": "Armor\\GoldenSaint\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintArmorReward6Daedric",
+    "formid": "Oblivion.esm:07EB1A",
+    "full": "LOC_FN_SEGoldenSaintArmorReward6Daedric",
+    "modl": "Armor\\GoldenSaint\\M\\Armor.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintHelmetReward1Iron",
+    "formid": "Oblivion.esm:07EB1B",
+    "full": "LOC_FN_SEGoldenSaintHelmetReward1Iron",
+    "modl": "Armor\\GoldenSaint\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintHelmetReward2Steel",
+    "formid": "Oblivion.esm:07EB1C",
+    "full": "LOC_FN_SEGoldenSaintHelmetReward2Steel",
+    "modl": "Armor\\GoldenSaint\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintHelmetReward3Dwarven",
+    "formid": "Oblivion.esm:07EB1D",
+    "full": "LOC_FN_SEGoldenSaintHelmetReward3Dwarven",
+    "modl": "Armor\\GoldenSaint\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintHelmetReward4Orcish",
+    "formid": "Oblivion.esm:07EB1E",
+    "full": "LOC_FN_SEGoldenSaintHelmetReward4Orcish",
+    "modl": "Armor\\GoldenSaint\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintHelmetReward5Ebony",
+    "formid": "Oblivion.esm:07EB1F",
+    "full": "LOC_FN_SEGoldenSaintHelmetReward5Ebony",
+    "modl": "Armor\\GoldenSaint\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SEGoldenSaintHelmetReward6Daedric",
+    "formid": "Oblivion.esm:07EB20",
+    "full": "LOC_FN_SEGoldenSaintHelmetReward6Daedric",
+    "modl": "Armor\\GoldenSaint\\M\\Helmet.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet5",
+    "formid": "Oblivion.esm:09725A",
+    "full": "LOC_FN_SE32CirionsHelmet5",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet6",
+    "formid": "Oblivion.esm:09726D",
+    "full": "LOC_FN_SE32CirionsHelmet6",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet1",
+    "formid": "Oblivion.esm:097271",
+    "full": "LOC_FN_SE32CirionsHelmet1",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet2",
+    "formid": "Oblivion.esm:0972AA",
+    "full": "LOC_FN_SE32CirionsHelmet2",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet3",
+    "formid": "Oblivion.esm:0972B4",
+    "full": "LOC_FN_SE32CirionsHelmet3",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "SE32CirionsHelmet4",
+    "formid": "Oblivion.esm:0972BB",
+    "full": "LOC_FN_SE32CirionsHelmet4",
+    "modl": "Armor\\Madness\\HelmetCirion.NIF"
+  },
+  {
+    "edid": "MQ09ReflectDamageShield01",
+    "formid": "Oblivion.esm:187BB9",
+    "full": "LOC_FN_MQ09ReflectDamageShield01",
+    "modl": "Armor\\Blades\\Shield.NIF"
+  },
+  {
+    "edid": "MQ09ReflectDamageShield10",
+    "formid": "Oblivion.esm:187BBA",
+    "full": "LOC_FN_MQ09ReflectDamageShield10",
+    "modl": "Armor\\Blades\\Shield.NIF"
+  },
+  {
+    "edid": "MQ09ReflectDamageShield15",
+    "formid": "Oblivion.esm:187BBB",
+    "full": "LOC_FN_MQ09ReflectDamageShield15",
+    "modl": "Armor\\Blades\\Shield.NIF"
+  },
+  {
+    "edid": "MQ09ReflectDamageShield20",
+    "formid": "Oblivion.esm:187BBC",
+    "full": "LOC_FN_MQ09ReflectDamageShield20",
+    "modl": "Armor\\Blades\\Shield.NIF"
+  }
+]

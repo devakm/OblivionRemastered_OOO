@@ -1,0 +1,332 @@
+[
+  {
+    "edid": "SE03AdventurersAmulet05",
+    "formid": "Oblivion.esm:01353D",
+    "full": "LOC_FN_SE03AdventurersAmulet05",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "MS12RingVipereye01",
+    "formid": "Oblivion.esm:01C4DA",
+    "full": "LOC_FN_MS12RingVipereye01",
+    "modl": "Clothes\\Ring\\RingSilverEmerald.NIF"
+  },
+  {
+    "edid": "DBUpperShirt01",
+    "formid": "Oblivion.esm:03489F",
+    "full": "LOC_FN_DBUpperShirt01",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "DBUpperShirt05",
+    "formid": "Oblivion.esm:0348A0",
+    "full": "LOC_FN_DBUpperShirt05",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "DBUpperShirt10",
+    "formid": "Oblivion.esm:0348A1",
+    "full": "LOC_FN_DBUpperShirt10",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "DBUpperShirt15",
+    "formid": "Oblivion.esm:0348A2",
+    "full": "LOC_FN_DBUpperShirt15",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "DBUpperShirt20",
+    "formid": "Oblivion.esm:0348A3",
+    "full": "LOC_FN_DBUpperShirt20",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "DBUpperShirt25",
+    "formid": "Oblivion.esm:0348A4",
+    "full": "LOC_FN_DBUpperShirt25",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "DBUpperShirt30",
+    "formid": "Oblivion.esm:0348A5",
+    "full": "LOC_FN_DBUpperShirt30",
+    "modl": "Clothes\\UpperClass\\02\\M\\Shirt.NIF"
+  },
+  {
+    "edid": "SE02EnchAmuletCharity1",
+    "formid": "Oblivion.esm:05574F",
+    "full": "LOC_FN_SE02EnchAmuletCharity1",
+    "modl": "Clothes\\Amulet\\AmuletCopperJeweled.NIF"
+  },
+  {
+    "edid": "SE02EnchAmuletCharity2",
+    "formid": "Oblivion.esm:055750",
+    "full": "LOC_FN_SE02EnchAmuletCharity2",
+    "modl": "Clothes\\Amulet\\amuletjeweled.NIF"
+  },
+  {
+    "edid": "SE02EnchAmuletCharity3",
+    "formid": "Oblivion.esm:055751",
+    "full": "LOC_FN_SE02EnchAmuletCharity3",
+    "modl": "Clothes\\Amulet\\amuletjeweled.NIF"
+  },
+  {
+    "edid": "SE02EnchAmuletCharity4",
+    "formid": "Oblivion.esm:055752",
+    "full": "LOC_FN_SE02EnchAmuletCharity4",
+    "modl": "Clothes\\Amulet\\amuletjeweled.NIF"
+  },
+  {
+    "edid": "MS12RingVipereye05",
+    "formid": "Oblivion.esm:06B654",
+    "full": "LOC_FN_MS12RingVipereye05",
+    "modl": "Clothes\\Ring\\RingSilverEmerald.NIF"
+  },
+  {
+    "edid": "MS12RingVipereye10",
+    "formid": "Oblivion.esm:06B655",
+    "full": "LOC_FN_MS12RingVipereye10",
+    "modl": "Clothes\\Ring\\RingSilverEmerald.NIF"
+  },
+  {
+    "edid": "MS12RingVipereye15",
+    "formid": "Oblivion.esm:06B656",
+    "full": "LOC_FN_MS12RingVipereye15",
+    "modl": "Clothes\\Ring\\RingSilverEmerald.NIF"
+  },
+  {
+    "edid": "MS12RingVipereye20",
+    "formid": "Oblivion.esm:06B657",
+    "full": "LOC_FN_MS12RingVipereye20",
+    "modl": "Clothes\\Ring\\RingSilverEmerald.NIF"
+  },
+  {
+    "edid": "MS12RingVipereye25",
+    "formid": "Oblivion.esm:06B658",
+    "full": "LOC_FN_MS12RingVipereye25",
+    "modl": "Clothes\\Ring\\RingSilverEmerald.NIF"
+  },
+  {
+    "edid": "SE41CircletofVerdure01",
+    "formid": "Oblivion.esm:06EA54",
+    "full": "LOC_FN_SE41CircletofVerdure01",
+    "modl": "Clothes\\Ring\\RingJadeTopaz.NIF"
+  },
+  {
+    "edid": "SE41CircletofVerdure05",
+    "formid": "Oblivion.esm:06EA5A",
+    "full": "LOC_FN_SE41CircletofVerdure05",
+    "modl": "Clothes\\Ring\\RingJadeTopaz.NIF"
+  },
+  {
+    "edid": "SE41CircletofVerdure10",
+    "formid": "Oblivion.esm:06EA5B",
+    "full": "LOC_FN_SE41CircletofVerdure10",
+    "modl": "Clothes\\Ring\\RingJadeTopaz.NIF"
+  },
+  {
+    "edid": "SE41CircletofVerdure15",
+    "formid": "Oblivion.esm:06EA6A",
+    "full": "LOC_FN_SE41CircletofVerdure15",
+    "modl": "Clothes\\Ring\\RingJadeTopaz.NIF"
+  },
+  {
+    "edid": "SE41CircletofVerdure20",
+    "formid": "Oblivion.esm:06EA6D",
+    "full": "LOC_FN_SE41CircletofVerdure20",
+    "modl": "Clothes\\Ring\\RingJadeTopaz.NIF"
+  },
+  {
+    "edid": "SE41CircletofVerdure25",
+    "formid": "Oblivion.esm:06EA70",
+    "full": "LOC_FN_SE41CircletofVerdure25",
+    "modl": "Clothes\\Ring\\RingJadeTopaz.NIF"
+  },
+  {
+    "edid": "SE36EnchRingHappiness1",
+    "formid": "Oblivion.esm:0708B5",
+    "full": "LOC_FN_SE36EnchRingHappiness1",
+    "modl": "Clothes\\Ring\\RingSilverSapphire.NIF"
+  },
+  {
+    "edid": "SE36EnchRingHappiness2",
+    "formid": "Oblivion.esm:0708B6",
+    "full": "LOC_FN_SE36EnchRingHappiness2",
+    "modl": "Clothes\\Ring\\RingSilverSapphire.NIF"
+  },
+  {
+    "edid": "SE36EnchRingHappiness3",
+    "formid": "Oblivion.esm:0708B7",
+    "full": "LOC_FN_SE36EnchRingHappiness3",
+    "modl": "Clothes\\Ring\\RingSilverSapphire.NIF"
+  },
+  {
+    "edid": "SE36EnchRingHappiness4",
+    "formid": "Oblivion.esm:0708B8",
+    "full": "LOC_FN_SE36EnchRingHappiness4",
+    "modl": "Clothes\\Ring\\RingSilverSapphire.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia01",
+    "formid": "Oblivion.esm:079D55",
+    "full": "LOC_FN_SE07ARingofLordshipDementia01",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania01",
+    "formid": "Oblivion.esm:079D56",
+    "full": "LOC_FN_SE07BRingofLordshipMania01",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia05",
+    "formid": "Oblivion.esm:079D65",
+    "full": "LOC_FN_SE07ARingofLordshipDementia05",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia10",
+    "formid": "Oblivion.esm:079D66",
+    "full": "LOC_FN_SE07ARingofLordshipDementia10",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia15",
+    "formid": "Oblivion.esm:079D67",
+    "full": "LOC_FN_SE07ARingofLordshipDementia15",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia20",
+    "formid": "Oblivion.esm:079D68",
+    "full": "LOC_FN_SE07ARingofLordshipDementia20",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia25",
+    "formid": "Oblivion.esm:079D69",
+    "full": "LOC_FN_SE07ARingofLordshipDementia25",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania05",
+    "formid": "Oblivion.esm:079D6A",
+    "full": "LOC_FN_SE07BRingofLordshipMania05",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania10",
+    "formid": "Oblivion.esm:079D6B",
+    "full": "LOC_FN_SE07BRingofLordshipMania10",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania15",
+    "formid": "Oblivion.esm:079D6C",
+    "full": "LOC_FN_SE07BRingofLordshipMania15",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania20",
+    "formid": "Oblivion.esm:079D6D",
+    "full": "LOC_FN_SE07BRingofLordshipMania20",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania25",
+    "formid": "Oblivion.esm:079D6E",
+    "full": "LOC_FN_SE07BRingofLordshipMania25",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  },
+  {
+    "edid": "SE03AdventurersAmulet01",
+    "formid": "Oblivion.esm:07F3D9",
+    "full": "LOC_FN_SE03AdventurersAmulet01",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "SE03AdventurersAmulet10",
+    "formid": "Oblivion.esm:07F3DA",
+    "full": "LOC_FN_SE03AdventurersAmulet10",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "SE03AdventurersAmulet15",
+    "formid": "Oblivion.esm:07F3DB",
+    "full": "LOC_FN_SE03AdventurersAmulet15",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "SE03AdventurersAmulet20",
+    "formid": "Oblivion.esm:07F3DC",
+    "full": "LOC_FN_SE03AdventurersAmulet20",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "SE03AdventurersAmulet25",
+    "formid": "Oblivion.esm:07F3DD",
+    "full": "LOC_FN_SE03AdventurersAmulet25",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "SE03AdventurersAmulet30",
+    "formid": "Oblivion.esm:07F3DE",
+    "full": "LOC_FN_SE03AdventurersAmulet30",
+    "modl": "Clothes\\Amulet\\AdventurersAmulet.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward01",
+    "formid": "Oblivion.esm:07FF50",
+    "full": "LOC_FN_SE06ManiaReward01",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward05",
+    "formid": "Oblivion.esm:07FF51",
+    "full": "LOC_FN_SE06ManiaReward05",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward10",
+    "formid": "Oblivion.esm:07FF52",
+    "full": "LOC_FN_SE06ManiaReward10",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward15",
+    "formid": "Oblivion.esm:07FF53",
+    "full": "LOC_FN_SE06ManiaReward15",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward20",
+    "formid": "Oblivion.esm:07FF54",
+    "full": "LOC_FN_SE06ManiaReward20",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward25",
+    "formid": "Oblivion.esm:07FF55",
+    "full": "LOC_FN_SE06ManiaReward25",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE06ManiaReward30",
+    "formid": "Oblivion.esm:0895D8",
+    "full": "LOC_FN_SE06ManiaReward30",
+    "modl": "Clothes\\UpperClass\\SEMania\\M\\Finery.NIF"
+  },
+  {
+    "edid": "SE07ARingofLordshipDementia30",
+    "formid": "Oblivion.esm:0895D9",
+    "full": "LOC_FN_SE07ARingofLordshipDementia30",
+    "modl": "Clothes\\Ring\\RingOfLordshipDementia.NIF"
+  },
+  {
+    "edid": "SE07BRingofLordshipMania30",
+    "formid": "Oblivion.esm:0895DA",
+    "full": "LOC_FN_SE07BRingofLordshipMania30",
+    "modl": "Clothes\\Ring\\RingOfLordshipMania.NIF"
+  }
+]
