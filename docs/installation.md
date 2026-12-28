@@ -16,7 +16,7 @@
 > **Upgrading from an alpha to a beta:** delete the old OOO paks from
 > `…\Content\Paks\~mods\` before you install. The betas have three pak sets
 > (`OOO_Maps_P`, `OOO_Items_P`, `OOO_Creatures_P`) instead of up to a hundred loose
-> ones, and an old map pak left in place can win over the new one. See
+> ones. If an old map pak stays in the folder, the game can load the old map instead of the new map. See
 > *Upgrading from an alpha* below.
 
 ## Check UE4SS first
@@ -28,7 +28,7 @@ OOORF works with two versions of UE4SS. You need one of them:
 | **"UE4SS new" (v3.0.1-1164)**, recommended | [UE4SS Nexus page](https://www.nexusmods.com/oblivionremastered/mods/32), under **Update files** | `5e627997` |
 | **v4.0.0** | [UE4SS on GitHub](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0), the file `UE4SS_v4.0.0.zip` | `30afe5ff` |
 
-Later versions are not tested. The Nexus page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load there, and without RAX the new dungeons do not load.
+Later versions are not tested. The Nexus page tells you to try "stable" first, but "stable" does not work with OOORF: the bundled `RAX` mod cannot load with "stable", and without RAX the new dungeons do not load.
 
 Already have UE4SS? Start the game once, open `…\Binaries\Win64\ue4ss\UE4SS.log`, and look for one of these lines near the top:
 
@@ -78,7 +78,7 @@ On the Deluxe Edition, enable `OOO_DeluxeEdition.esp` the same way. From beta1 t
 
 `OOO_NoSeducers.esp` keeps the Seducer out of OOO's spawn lists, for players who do not want to meet her. Enable it in the same way, and load it below `Oscuro's_Oblivion_Overhaul.esp`.
 
-`OOO_BUR_compatibility.esp` (from beta2) is for [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157). Without the patch, that mod puts its own values over many quest rewards that OOO changes. Load the three plugins in this order, the patch at the end of the list:
+`OOO_BUR_compatibility.esp` (from beta2) is for [Balanced Unleveled Rewards](https://www.nexusmods.com/oblivionremastered/mods/157). Without the patch, Balanced Unleveled Rewards replaces OOO's values on many quest rewards. Load the three plugins in this order, and keep the patch at the end of the list:
 
 > Oscuro's_Oblivion_Overhaul.esp\
 > Balanced Unleveled Rewards.esp\
