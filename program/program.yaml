@@ -1,5 +1,5 @@
 goal: "Oscuro's Oblivion Overhaul Remastered FULL — through the alpha series to beta, then general availability"
-current_focus: "beta2 is out on GitHub; the website and Nexus wait for the user (docs/beta2-staging.md)"
+current_focus: "beta2 is out on GitHub, Nexus and the website; bug reports and fixes for the next release (docs/beta2-staging.md)"
 
 # The CURRENT and NEXT version are NOT declared here -- releases.collect()
 # derives them from the tags, manifests and dist archives that actually exist.

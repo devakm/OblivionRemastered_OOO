@@ -1,6 +1,6 @@
 # beta2 staging state
 
-> **beta2 is released on GitHub (2026-12-28), and the website is live.** Open: the last points on Nexus, step 6 at the end.
+> **beta2 is released (2026-12-28): GitHub, Nexus Mods and the website.** Open: only the Nexus links on the website, step 6 at the end.
 
 State: 2026-12-28, 14:20, branch `claude/beta2`. Runbook: [`release-process.md`](release-process.md).
 Scope, user 2026-12-27: *"I want a fast release to fix more critical issues."* The release notes are in
@@ -93,5 +93,5 @@ All other item and creature containers are equal to `dist/` of their project.
 6. Nexus ([`nexus/README.md`](nexus/README.md)): the main file is built and checked, `dist/nexus/OOORF_beta2.7z`, 1,423,308,522 bytes, 48 files, SHA-256
    `e63b73ac522fc16309d04e9a85e4e8b8d0174c93a7d44bb575c3f4cef9952659`: `beta2.7z` without the installer picture. The debugging tools have the same files as `OOORF_beta1_debugging_tools_2.7z`, which is on Nexus, so they need no new upload.
    **Uploaded by the user, 2026-12-28 19:06,** with the page text and the changelog. The three requirements of the file are
-   set. Open: the virus scan, and Beta1 to *Old files*. Then the website gets its Nexus links back (devnull: `git revert 0446c9b`).
+   set, the virus scan is done, and Beta1 is in *Old files*. The website session puts the Nexus links back (devnull: `git revert 0446c9b`).
 7. **Done:** MapClone's `ooo_release_handoff.json` is empty again and counts from beta2.
