@@ -22,6 +22,7 @@ Mod Organizer 2.
 **beta2.1 (2026-12-29), the file is on Nexus:** a patch with one file. The user uploaded `dist/nexus/OOORF_beta2.1_patch.7z` (the same bytes as `dist/beta2.1.7z`, SHA-256 `75739a3f64d1d140`) at 13:45. It is under **Optional files** (user, 2026-12-29), and the debugging tools are under **Miscellaneous files** since then. Name
 "OOORF Beta2.1 Patch", version `beta2.1`. The page version is `beta2.1` too. `OOORF_beta2.7z` stays the main file. The texts name the file, not its category.
 Page text and changelog are online and checked on the public page (2026-12-29, 14:10). The changelog is on the edit page `edit/documents`. A closed row on the Files tab hides the download buttons: open it before you say that they are missing.
+**Changed after that, not yet on Nexus:** one sentence at the end of the entry "Does the game crash each time you come near the same place?" The patch works with a save that already has the fault (a player confirmed it, 2026-12-29). The user pastes it.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
