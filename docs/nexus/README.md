@@ -9,11 +9,11 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 | `changelog-<tag>.txt` | The entries for the changelog of the Nexus page, one in each line. |
 
-**State on 2026-12-28, 19:15:** the user uploaded `OOORF_beta2.7z` as "OOORF Beta2" at 19:06 (file version "2") and put the page text and the changelog
+**State on 2026-12-28, 19:13:** the user uploaded `OOORF_beta2.7z` as "OOORF Beta2" at 19:06 (file version "2") and put the page text and the changelog
 online. Checked on the public page: the text equals `page.bbcode`, the page version is `beta2`, all nine changelog entries and 28 pictures are there.
 The optional file stays `OOORF_beta1_debugging_tools_2.7z`, because the debugging tools did not change. Checksums: [`../beta2-staging.md`](../beta2-staging.md),
 for beta1 [`../beta1-release-record.md`](../beta1-release-record.md).
-The three requirements of the Beta2 file were added at 19:26, equal to Beta1.
+The three requirements of the Beta2 file were added at 19:12, equal to Beta1.
 Open: the virus scan of Beta2 (no download before it ends), and Beta1 to *Old files*.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
