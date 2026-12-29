@@ -19,6 +19,9 @@ The virus scan says "Safe to use", and Beta2 can be downloaded. Beta1 is in *Old
 **Page text checked again on 2026-12-29:** the public page equals `page.bbcode`, with the steps for the Standard Edition with Vortex and with
 Mod Organizer 2.
 
+**beta2.1 (2026-12-29), the file is on Nexus:** a patch with one file. The user uploaded `dist/nexus/OOORF_beta2.1_patch.7z` (the same bytes as `dist/beta2.1.7z`, SHA-256 `75739a3f64d1d140`) at 13:45, under **Miscellaneous files**, name
+"OOORF Beta2.1 Patch", version `beta2.1`. The page version is `beta2.1` too. `OOORF_beta2.7z` stays the main file. The texts name the file, not its category.
+
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
 - `tools/prep_images.py` makes the page pictures, the banners and the gallery crops. Its tables name the original and the crop of each picture.

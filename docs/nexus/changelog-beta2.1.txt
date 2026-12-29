@@ -1,0 +1,4 @@
+beta2.1 is a small patch for beta2. It replaces one file, the RAX mod file main.dll. Install beta2 first.
+OOORF and OblivionPerfFix 2.1.0 work together now. With both installed, creatures show their own name, stats and loot again, and the tents in snowy bandit camps show only once.
+RAX prevents a crash at spawn points that have a wrong XAAG entry from another mod, for example Sheep.esp and Little Quests.esp.
+Full release notes: https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta2.1
