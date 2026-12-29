@@ -181,11 +181,12 @@ After the first launch, `<game>\OblivionRemastered\Binaries\Win64\ue4ss\UE4SS.lo
 
 ```
 UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
-[RAX] build 55dfd55
+[RAX] build 17f3d4d
 [RAX][levlist] classic level band on
 [RAX][formsplit] one form object per creature on
 [RAX][pairfix] on (...)
 [RAX][consolefix] console click crash fix on
+[RAX][xaagfix] spawn point pairing ID fix on
 [RAX][equipfix] slot fix on
 [RAX][equipfix] torso fix on (...)
 [RAX][efficon] Oscuro's_Oblivion_Overhaul.esp (load index ...): 148 effects with the icon of their line, ...
@@ -195,6 +196,8 @@ UE4SS - v3.0.1 Beta #0 - Git SHA #5e627997
 ```
 
 With UE4SS v4.0.0, the first line is `UE4SS - v4.0.0 - Git SHA #30afe5ff`.
+
+Build `17f3d4d` is the RAX of the patch beta2.1. With beta2 alone the line says `[RAX] build 55dfd55`, and there is no `xaagfix` line.
 
 If the log looks different:
 
