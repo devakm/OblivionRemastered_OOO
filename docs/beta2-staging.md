@@ -91,5 +91,7 @@ All other item and creature containers are equal to `dist/` of their project.
    above, and the text of the release equals `per-release/beta2.md`.
 5. The website: the user reads the beta2 section of the Devlog, then merge devnull `claude/beta2-site` with the `TODO-BETA2` markers filled in. Its push is asked
    separately.
-6. Nexus: the two archives and the page text ([`nexus/README.md`](nexus/README.md)).
+6. Nexus ([`nexus/README.md`](nexus/README.md)): the main file is built and checked, `dist/nexus/OOORF_beta2.7z`, 1,423,308,522 bytes, 48 files, SHA-256
+   `e63b73ac522fc16309d04e9a85e4e8b8d0174c93a7d44bb575c3f4cef9952659`: `beta2.7z` without the installer picture. The debugging tools have the same files as `OOORF_beta1_debugging_tools_2.7z`, which is on Nexus, so they need no new upload.
+   The user uploads the main file. The page text and the changelog entries are ready.
 7. **Done:** MapClone's `ooo_release_handoff.json` is empty again and counts from beta2.
