@@ -194,7 +194,16 @@ These steps assume a manual install. Mod managers such as Vortex should work too
 
 You need the Steam version of the game (Game Pass is not supported) and about 4 GB of free space. An existing save works. You do not need the Deluxe Edition.
 
-[b]Why the Standard Edition needs #AltarDeluxe.esp:[/b] Steam installs that file with the Standard Edition too, but the game does not load it. TesSyncMapInjector still counts it, and then OOORF's creatures and items do not get their models. If your mod manager changes the line back, move it to the end of the list, below OOORF and all other mods. You can do this with an existing save. If you own the Deluxe Edition, leave the line as it is.
+[b]Why the Standard Edition needs #AltarDeluxe.esp:[/b] Steam installs that file with the Standard Edition too, but the game does not load it. TesSyncMapInjector still counts it, and then OOORF's creatures and items do not get their models. Keep the line at its place in the list. You can do this with an existing save. If you own the Deluxe Edition, do not change the line.
+
+[b]Standard Edition with Vortex:[/b] Vortex writes [i]Plugins.txt[/i] itself. A change that you make by hand can be lost. Make the change in Vortex:
+[list=1]
+[*]Open the [b]Load order[/b] page for Oblivion Remastered.
+[*]Uncheck [b]AltarDeluxe.esp[/b]. Do not move it. Vortex saves the change immediately.
+[*]Vortex shows the warning "Native plugins are disabled, this may cause crashes!". Ignore this warning. Do not click [b]Fix[/b], because [b]Fix[/b] switches AltarDeluxe.esp on again.
+[*]Do not use [b]Sort via LOOT[/b] or [b]Reset Plugins File[/b]. Each of these buttons switches AltarDeluxe.esp on again.
+[/list]
+[b]Standard Edition with Mod Organizer 2:[/b] MO2 keeps AltarDeluxe.esp switched on, and you cannot uncheck it. There is no tested way to use OOORF with MO2 on the Standard Edition. Use the manual install.
 
 [b]Example load order[/b]
 [spoiler]This is [i]Plugins.txt[/i] with the game's own files first, then the Unofficial Patch, then OOORF, then other mods. Leave out every line that you have no file for.

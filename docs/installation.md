@@ -54,13 +54,14 @@ Mod managers such as Vortex and Mod Organizer 2 should work, but they are not te
 > not have this fault: replace beta1 with the current release. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
 > alpha.
 
+> **Standard Edition:** MO2 keeps `AltarDeluxe.esp` switched on, and you cannot uncheck it. There is no tested way to use OOORF with MO2 on the Standard Edition. Use *Install — manual* below (see [why](#standard-edition-switch-off-altardeluxeesp)).
+
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
 2. Select the OOORF `.7z` you downloaded.
 3. MO2 will detect the `OblivionRemastered\` root and offer to install it as a "Game data" mod. Accept.
 4. Activate the mod (check it in the left pane).
 5. In the right-pane plugin list, ensure `Oscuro's_Oblivion_Overhaul.esp` is checked. Optionally check any of the OptionalPatches that match your other mods.
 6. Sort load order with LOOT (or your preferred tool).
-7. **Standard Edition only:** uncheck `AltarDeluxe.esp`. If MO2 does not let you, move it below OOORF and all other mods (see [why](#standard-edition-switch-off-altardeluxeesp)).
 
 ### Optional test mods
 
@@ -104,9 +105,26 @@ If you do not own the Deluxe Edition, change the line `AltarDeluxe.esp` in `Plug
 
 Steam installs this file with the Standard Edition too, but the game does not load it. TesSyncMapInjector still counts it. Every plugin below it then gets the wrong number, and OOORF's creatures and items do not get their models. The game can crash when the first OOORF creature appears, for example as soon as you leave the starter dungeon.
 
-- If your mod manager changes the line back, move `AltarDeluxe.esp` to the end of the list, below OOORF and all other mods.
+- Keep the line at its place in the list.
 - You can do this with an existing save.
-- If you own the Deluxe Edition, leave the line as it is.
+- If you own the Deluxe Edition, do not change the line.
+
+#### Standard Edition with Vortex
+
+Vortex writes `Plugins.txt` itself. A change that you make by hand can be lost. Make the change in Vortex:
+
+1. Open the **Load order** page for Oblivion Remastered.
+2. Uncheck `AltarDeluxe.esp`. Do not move it. Vortex saves the change immediately.
+3. Vortex shows the warning "Native plugins are disabled, this may cause crashes!". Ignore this warning. Do not click **Fix**, because **Fix** switches `AltarDeluxe.esp` on again.
+4. Do not use **Sort via LOOT** or **Reset Plugins File**. Each of these buttons switches `AltarDeluxe.esp` on again.
+
+#### Standard Edition with Mod Organizer 2
+
+MO2 keeps `AltarDeluxe.esp` switched on, and you cannot uncheck it. There is no tested way to use OOORF with MO2 on the Standard Edition. Use the manual install.
+
+#### Check the change
+
+Start the game and wait at the main menu. `UE4SS.log` must contain this line: `#AltarDeluxe.esp skipped! No esp found.`
 
 ### Example load order
 
