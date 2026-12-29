@@ -92,6 +92,6 @@ All other item and creature containers are equal to `dist/` of their project.
 5. **Done:** the website is live with beta2, 2026-12-28 (devnull `main` `854cdfa`).
 6. Nexus ([`nexus/README.md`](nexus/README.md)): the main file is built and checked, `dist/nexus/OOORF_beta2.7z`, 1,423,308,522 bytes, 48 files, SHA-256
    `e63b73ac522fc16309d04e9a85e4e8b8d0174c93a7d44bb575c3f4cef9952659`: `beta2.7z` without the installer picture. The debugging tools have the same files as `OOORF_beta1_debugging_tools_2.7z`, which is on Nexus, so they need no new upload.
-   **Uploaded by the user, 2026-12-28 19:06,** with the page text and the changelog. Open: the virus scan, the three requirements of the file, and
-   Beta1 to *Old files*. Then the website gets its Nexus links back (devnull: `git revert 0446c9b`).
+   **Uploaded by the user, 2026-12-28 19:06,** with the page text and the changelog. The three requirements of the file are
+   set. Open: the virus scan, and Beta1 to *Old files*. Then the website gets its Nexus links back (devnull: `git revert 0446c9b`).
 7. **Done:** MapClone's `ooo_release_handoff.json` is empty again and counts from beta2.
