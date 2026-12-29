@@ -8,10 +8,10 @@ quests. It is a full install, for new players and for everyone who has beta1 or 
 - **The droppable torch works as intended** when you draw a two-handed weapon, or a weapon with a shield. When you pick the torch up again with your weapon sheathed, you automatically start carrying it again. Message spam from the process is suppressed.
 - **OOO's added script magic effects have their own names and icons in the menus.** Before, many of them were
   just called "Script Effect", and they all had the generic Script Effect icon. These are fixed now using an extensible system in RAX that works much like SyncMap to define the script effect icons for any mod. 
+- **More script messages and menus show without the `[NL]` tag,** for example after the death of Eregor. More also show variable values now, such as your current gem count during grinding and the amount of gem dust you received.
 - **168 weapons, staves, robes and other items have a SyncMap model and an icon now.** Most of them are from the Shivering Isles. 
 - **More chests sit flat on solid surfaces.** After recent build process changes, 47 chests, barrels and other containers in 10 dungeons hung in the air, leaned or were sunk into the floor. These are fixed now.
 - **Objects that OOO removed are actually gone again.** Recent build process changes to pair UE5 and TES4 objects caused removed items to reappear. More than 70 objects are now removed again in the OOO dungeons.
-- **More script messages and menus show without the `[NL]` tag,** for example after the death of Eregor. More also show variable values now, such as your current gem count during grinding and the amount of gem dust you received.
 - **A crash in the console is fixed.** Using the console to get the id of some objects (vanilla or modded) can cause the game to crash. This is especially true for containers and doors. This is a base game engine bug, and RAX now prevents it.
 
 ### Installing over beta1 or beta1.1
