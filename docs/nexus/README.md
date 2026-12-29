@@ -9,12 +9,11 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 | `changelog-<tag>.txt` | The entries for the changelog of the Nexus page, one in each line. |
 
-**State on 2026-12-28:** the page is live with beta1: main file `OOORF_beta1.7z`, optional file
-`OOORF_beta1_debugging_tools_2.7z` (checksums in [`../beta1-release-record.md`](../beta1-release-record.md)). The game files equal
-beta1.1, so there is no beta1.1 file on Nexus. The live text was compared again on 2026-12-28 at 18:58: it equals the `page.bbcode` of beta1.
-`page.bbcode` and `meta.json` are ready for beta2 and ahead of the live page in four places: the patch for Balanced Unleveled Rewards, the
-RAX line (effect icons, console crash), the loading screen crash ("not seen since beta1"), and the floating rangers ("in a later version").
-Paste the text when the beta2 files are on Nexus. `changelog-beta2.txt` is the text for the changelog of the page, one entry in each line.
+**State on 2026-12-28, 19:15:** the user uploaded `OOORF_beta2.7z` as "OOORF Beta2" at 19:06 (file version "2") and put the page text and the changelog
+online. Checked on the public page: the text equals `page.bbcode`, the page version is `beta2`, all nine changelog entries and 28 pictures are there.
+The optional file stays `OOORF_beta1_debugging_tools_2.7z`, because the debugging tools did not change. Checksums: [`../beta2-staging.md`](../beta2-staging.md),
+for beta1 [`../beta1-release-record.md`](../beta1-release-record.md).
+Open: the virus scan of Beta2 (no download before it ends), the three requirements of the Beta2 file, and Beta1 to *Old files*.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
@@ -40,6 +39,7 @@ The user signs in, uploads the main file and publishes. An agent can do the rest
    Nexus copied that to the page: check the page version after each upload.
 3. **Debugging tools:** optional file, with "not needed to play" in the name. Move the old file to *Old files*.
 4. **Requirements of the main file:** UE4SS (the file "UE4SS new"), MagicLoader 2, and the **Steam** file of TesSyncMapInjector. Never the Game Pass file.
+   They belong to the file, not to the page, and a new file starts with none (Beta2, 2026-12-28). Set them again for each main file.
 5. **Description:** first compare the live text with `page.bbcode`. The user sometimes corrects a word on Nexus directly; copy that into the file
    before you paste. Paste in the BBCode view.
 6. Set `version` in `meta.json`.

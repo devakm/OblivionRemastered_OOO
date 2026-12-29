@@ -1,6 +1,6 @@
 # beta2 staging state
 
-> **beta2 is released on GitHub (2026-12-28).** Open: the website and Nexus, steps 5 and 6 at the end.
+> **beta2 is released on GitHub (2026-12-28), and the website is live.** Open: the last points on Nexus, step 6 at the end.
 
 State: 2026-12-28, 14:20, branch `claude/beta2`. Runbook: [`release-process.md`](release-process.md).
 Scope, user 2026-12-27: *"I want a fast release to fix more critical issues."* The release notes are in
@@ -89,9 +89,9 @@ All other item and creature containers are equal to `dist/` of their project.
 4. **Done: published on GitHub, 2026-12-28 18:00 (US Central), marked as Latest.** User: *"Publish beta2. Merge into main, push with the tag, release
    as Latest. Website and Nexus wait"*. Merge `0e94b53`, tag `beta2` = `120e9c8`. The size and SHA-256 of both archives on GitHub equal the table
    above, and the text of the release equals `per-release/beta2.md`.
-5. The website: the user reads the beta2 section of the Devlog, then merge devnull `claude/beta2-site` with the `TODO-BETA2` markers filled in. Its push is asked
-   separately.
+5. **Done:** the website is live with beta2, 2026-12-28 (devnull `main` `854cdfa`).
 6. Nexus ([`nexus/README.md`](nexus/README.md)): the main file is built and checked, `dist/nexus/OOORF_beta2.7z`, 1,423,308,522 bytes, 48 files, SHA-256
    `e63b73ac522fc16309d04e9a85e4e8b8d0174c93a7d44bb575c3f4cef9952659`: `beta2.7z` without the installer picture. The debugging tools have the same files as `OOORF_beta1_debugging_tools_2.7z`, which is on Nexus, so they need no new upload.
-   The user uploads the main file. The page text and the changelog entries are ready.
+   **Uploaded by the user, 2026-12-28 19:06,** with the page text and the changelog. Open: the virus scan, the three requirements of the file, and
+   Beta1 to *Old files*. Then the website gets its Nexus links back (devnull: `git revert 0446c9b`).
 7. **Done:** MapClone's `ooo_release_handoff.json` is empty again and counts from beta2.
