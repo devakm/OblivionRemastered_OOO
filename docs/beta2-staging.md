@@ -1,5 +1,7 @@
 # beta2 staging state
 
+> **beta2 is released on GitHub (2026-12-28).** Open: the website and Nexus, steps 5 and 6 at the end.
+
 State: 2026-12-28, 14:20, branch `claude/beta2`. Runbook: [`release-process.md`](release-process.md).
 Scope, user 2026-12-27: *"I want a fast release to fix more critical issues."* The release notes are in
 [`release-highlights/beta2.md`](release-highlights/beta2.md).
@@ -84,9 +86,10 @@ All other item and creature containers are equal to `dist/` of their project.
    | `dist/beta2.7z` | 49 | 1,423,496,254 | `df331b1c2a27fddd171d0a9ba14774ee4da71683b725bea48e9d799be0c6ba9d` |
    | `dist/beta2_debugging_tools.7z` | 17 | 49,214 | `3a92a5a31e1a0176c01e281a18c17a8e8ed9817362fd76053ff52d6b6a403c39` |
 
-4. **Publish, on the user's word:** merge this branch into `main` (no fast-forward), push `main` and the tag, `gh release create` with both
-   archives and `--latest`, compare the checksums on GitHub.
+4. **Done: published on GitHub, 2026-12-28 18:00 (US Central), marked as Latest.** User: *"Publish beta2. Merge into main, push with the tag, release
+   as Latest. Website and Nexus wait"*. Merge `0e94b53`, tag `beta2` = `120e9c8`. The size and SHA-256 of both archives on GitHub equal the table
+   above, and the text of the release equals `per-release/beta2.md`.
 5. The website: the user reads the beta2 section of the Devlog, then merge devnull `claude/beta2-site` with the `TODO-BETA2` markers filled in. Its push is asked
    separately.
 6. Nexus: the two archives and the page text ([`nexus/README.md`](nexus/README.md)).
-7. MapClone: empty `containers` and set `since` in `ooo_release_handoff.json`.
+7. **Done:** MapClone's `ooo_release_handoff.json` is empty again and counts from beta2.
