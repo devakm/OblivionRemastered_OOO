@@ -156,7 +156,7 @@ Pictures and stats of every item: [url=https://devakm.github.io/devnull/OOO/OBR/
 [*][b]Tougher fights.[/b] Enemies rush, dodge and attack more, and whole groups join in. Two-handed weapons do about twice the damage of the base game.
 [*][b]Stronger attack spells.[/b] They hit harder and cost less magicka for their strength. Restore potions work over a few seconds, not at once.
 [*][b]Slower growth.[/b] Skills rise at about a third of the normal speed (though Remastered interferes with some of the classic slowdown changes). Training and custom enchanting cost much more gold.
-[*][b]Powered by RAX.[/b] The bundled RAX mod, first made by Antrix, loads OOO's fully custom UE5 dungeons from their own pak files. It also makes leveled spells work, corrects creatures that show the wrong look or level and people who fight without the cuirass they own, gives OOO's script effects their own icons, and prevents a game crash when you click some chests and doors in the console.
+[*][b]Powered by RAX.[/b] The bundled RAX mod, first made by Antrix, loads OOO's fully custom UE5 dungeons from their own pak files. It also makes leveled spells work, corrects creatures that show the wrong look or level and people who fight without the cuirass they own, gives OOO's script effects their own icons, and prevents a game crash when you click some chests and doors in the console. With the patch beta2.1 it also works together with OblivionPerfFix 2.1.0, and it prevents a crash that some other mods cause (see below).
 [/list]
 Knights of the Nine, Mehrunes' Razor and the Shivering Isles are balanced to match.
 
@@ -185,6 +185,7 @@ Want the new balance without the new places, quests and people? That is [url=htt
 [b]Then OOORF:[/b]
 [list=1]
 [*]Copy the [i]OblivionRemastered[/i] folder from the archive into your game folder and let it merge.
+[*][b]Install the patch beta2.1[/b] (the file [b]OOORF Beta2.1 Patch[/b], 0.5 MB) in the same way, and replace [i]main.dll[/i]. If you have beta2 already, you need only this patch.
 [*]Open [i]Plugins.txt[/i] in [i]OblivionRemastered\Content\Dev\ObvData\Data[/i] and add this line at the end: [b]Oscuro's_Oblivion_Overhaul.esp[/b] (see the example load order below)
 [*][b]Standard Edition only:[/b] in the same file, change the line [b]AltarDeluxe.esp[/b] to [b]#AltarDeluxe.esp[/b]. Without this, the game can crash as soon as you leave the starter dungeon (see below)
 [*]Run MagicLoader, then start the game.
@@ -261,6 +262,7 @@ Delete the old OOO paks first and read the [url=https://devakm.github.io/devnull
 This is a beta. It is feature complete, but only a small group has played it so far, and your reports will help.
 [list]
 [*][b]Before you report a crash or a bug, check your UE4SS[/b] (see the red warning under Install), and send [i]UE4SS.log[/i] with the report.
+[*][b]Does the game crash each time you come near the same place?[/b] Another mod can be the cause. A popular xEdit script for modders adds a pairing ID (XAAG) to spawn points, which must not have one. We know two mods with this fault: [i]Sheep.esp[/i] near Barren Cave, and [i]Little Quests.esp[/i] in Fort Black Boot. The patch beta2.1 prevents this crash. It should also work with a save that already has the fault, so you should not need a new game.
 [*]The game can crash at the end of loading a save file, most often in the first few loads after you install, because UE4SS is rebuilding its cached changes. This crash was routine for our alpha versions, and we have not seen it since beta1. If you get it, keep trying and the issue will stop after a few attempts. As a general precaution for playing any mods, save often and always keep more than one save.
 [*]If the game crashes every time you leave the starter dungeon and you have the Standard Edition, check the line [i]AltarDeluxe.esp[/i] in [i]Plugins.txt[/i] (see Install).
 [*]At the Strid River and West Kvatch camps, one or two rangers can float a little above their bedrolls. This will be fixed in a later version.
