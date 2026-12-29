@@ -20,7 +20,8 @@ git diff alpha75..alpha90 -- manifests/
 
 The full list lives at [`per-release/`](per-release/). Open any specific release's diff:
 
-- Latest: see [`per-release/beta2.md`](per-release/beta2.md) (bug fixes for beta1, names and icons for OOO's special effects)
+- Latest: see [`per-release/beta2.1.md`](per-release/beta2.1.md) (patch over beta2: a new RAX that works beside OblivionPerfFix and stops a crash at spawn points that other mods tagged)
+- Before that: see [`per-release/beta2.md`](per-release/beta2.md) (bug fixes for beta1, names and icons for OOO's special effects)
 - Before that: see [`per-release/beta1.1.md`](per-release/beta1.1.md) (the game files of beta1; the test mods are a separate download)
 - Before that: see [`per-release/beta1.md`](per-release/beta1.md) (the first beta)
 - Previous: see [`per-release/alpha93.md`](per-release/alpha93.md)
