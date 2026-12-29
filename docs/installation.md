@@ -45,16 +45,16 @@ Download the latest `.7z` from the [GitHub Releases page](https://github.com/dev
 
 You need about 4 GB of free space. An existing save works. You do not need the Deluxe Edition, but on the Standard Edition one line in `Plugins.txt` must change: see [Standard Edition: switch off AltarDeluxe.esp](#standard-edition-switch-off-altardeluxeesp).
 
-## Install — Mod Organizer 2
+## Install — Mod Organizer 2 (Deluxe Edition only)
 
-Mod managers such as Vortex and Mod Organizer 2 should work, but they are not tested and not required. The tested way is *Install — manual* below.
+The tested way to install OOORF is *Install — manual* below. You do not need a mod manager. With the Deluxe Edition, Mod Organizer 2 should work, but we did not test it. For Vortex, see [Standard Edition with Vortex](#standard-edition-with-vortex).
 
 > **Mod Organizer 2 and beta1 from GitHub:** beta1 held the optional test mods in the main archive, and MO2 installed them although you
 > did not choose them, because it moves every `ue4ss\Mods` folder that it finds in an archive into the mod. beta1.1 and later releases do
 > not have this fault: replace beta1 with the current release. Or delete `UE4SS\Begone\` from the OOORF mod folder, and `UE4SS\OOO_REFRFix\` too unless you play a save from an old
 > alpha.
 
-> **Standard Edition:** MO2 keeps `AltarDeluxe.esp` switched on, and you cannot uncheck it. There is no tested way to use OOORF with MO2 on the Standard Edition. Use *Install — manual* below (see [why](#standard-edition-switch-off-altardeluxeesp)).
+> **Standard Edition:** do not use the steps in this section. MO2 keeps `AltarDeluxe.esp` switched on, and you cannot uncheck it. There is no tested way to use OOORF with MO2 on the Standard Edition. Use *Install — manual* below (see [why](#standard-edition-switch-off-altardeluxeesp)).
 
 1. In MO2, **Add a new mod** → **Install a new mod from archive**.
 2. Select the OOORF `.7z` you downloaded.
