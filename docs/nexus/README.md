@@ -9,12 +9,12 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
 | `changelog-<tag>.txt` | The entries for the changelog of the Nexus page, one in each line. |
 
-**State on 2026-12-28, 19:13:** the user uploaded `OOORF_beta2.7z` as "OOORF Beta2" at 19:06 (file version "2") and put the page text and the changelog
+**State on 2026-12-28, 21:44, beta2 is complete:** the user uploaded `OOORF_beta2.7z` as "OOORF Beta2" at 19:06 (file version "2") and put the page text and the changelog
 online. Checked on the public page: the text equals `page.bbcode`, the page version is `beta2`, all nine changelog entries and 28 pictures are there.
 The optional file stays `OOORF_beta1_debugging_tools_2.7z`, because the debugging tools did not change. Checksums: [`../beta2-staging.md`](../beta2-staging.md),
 for beta1 [`../beta1-release-record.md`](../beta1-release-record.md).
 The three requirements of the Beta2 file were added at 19:12, equal to Beta1.
-Open: the virus scan of Beta2 (no download before it ends), and Beta1 to *Old files*.
+The virus scan says "Safe to use", and Beta2 can be downloaded. Beta1 is in *Old files*.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
@@ -52,7 +52,10 @@ The user signs in, uploads the main file and publishes. An agent can do the rest
 5. **Description:** first compare the live text with `page.bbcode`. The user sometimes corrects a word on Nexus directly; copy that into the file
    before you paste. Paste in the BBCode view.
 6. Set `version` in `meta.json`.
-7. Look at the page signed out: text, pictures, requirements, version, virus scan.
+7. **When the virus scan is done** (beta2: under three hours; no download before): move the old main file to *Old files*. On the *Files* step, its
+   menu, *Edit*, category *Old*. *Archive* would hide it from the players. **This save also sets the page version to the file version of the
+   primary file** ("2"), although "Update mod version" is off. Set *Mod version* on the *General* step to `<tag>` again.
+8. Look at the page signed out: text, pictures, requirements, version, virus scan.
 
 **Settled by the user, do not ask again:** "AI Assisted" is ticked for the mod, "AI-Generated" under Media stays unticked. The Seducer is
 not adult content. The Frost Titan is the header picture. Mod managers should work but are not tested and not required.
