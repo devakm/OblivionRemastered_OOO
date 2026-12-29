@@ -7,12 +7,14 @@ The text of the [OOORF page on Nexus Mods](https://www.nexusmods.com/oblivionrem
 | `page.bbcode` | The description, exactly as it goes into Nexus, with the real picture addresses. The only copy: edit this file. |
 | `meta.json` | Title, version, summary, tags, header picture, and the gallery pictures in their order. |
 | `urls.json` | The address of each picture on Nexus (mod 5928, stored as hidden images). |
+| `changelog-<tag>.txt` | The entries for the changelog of the Nexus page, one in each line. |
 
-**State on 2026-12-28:** the page is live with beta1: main file `OOORF_beta1.7z`, optional file
-`OOORF_beta1_debugging_tools_2.7z` (checksums in [`../beta1-release-record.md`](../beta1-release-record.md)). The game files equal
-beta1.1, so there is no beta1.1 file on Nexus. `page.bbcode` and `meta.json` are ready for beta2 and ahead of the live page in three
-places: the patch for Balanced Unleveled Rewards, the RAX line (effect icons, console crash), and the floating rangers ("in a later
-version"). Paste the text when the beta2 files are on Nexus.
+**State on 2026-12-28, 19:13:** the user uploaded `OOORF_beta2.7z` as "OOORF Beta2" at 19:06 (file version "2") and put the page text and the changelog
+online. Checked on the public page: the text equals `page.bbcode`, the page version is `beta2`, all nine changelog entries and 28 pictures are there.
+The optional file stays `OOORF_beta1_debugging_tools_2.7z`, because the debugging tools did not change. Checksums: [`../beta2-staging.md`](../beta2-staging.md),
+for beta1 [`../beta1-release-record.md`](../beta1-release-record.md).
+The three requirements of the Beta2 file were added at 19:12, equal to Beta1.
+Open: the virus scan of Beta2 (no download before it ends), and Beta1 to *Old files*.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
@@ -38,6 +40,15 @@ The user signs in, uploads the main file and publishes. An agent can do the rest
    Nexus copied that to the page: check the page version after each upload.
 3. **Debugging tools:** optional file, with "not needed to play" in the name. Move the old file to *Old files*.
 4. **Requirements of the main file:** UE4SS (the file "UE4SS new"), MagicLoader 2, and the **Steam** file of TesSyncMapInjector. Never the Game Pass file.
+   They belong to the file, not to the page, and a new file starts with none (Beta2, 2026-12-28). Set them again for each main file, in the user's
+   Chrome: `https://www.nexusmods.com/games/oblivionremastered/mods/5928/edit/requirements`, *Add requirement*:
+
+   | Mod | File | Min. version | Max. version |
+   |---|---|---|---|
+   | UE4SS for OblivionRemastered | UE4SS | 3.0.1-1164 | 3.0.1-1164 (not the default "Latest") |
+   | MagicLoader 2 (VibrantLGBT) | MagicLoader 2.9b | 2.9b | Latest |
+   | UE4SS TesSyncMapInjector (GodschildGaming) | Steam | 0.1.8 | Latest |
+
 5. **Description:** first compare the live text with `page.bbcode`. The user sometimes corrects a word on Nexus directly; copy that into the file
    before you paste. Paste in the BBCode view.
 6. Set `version` in `meta.json`.

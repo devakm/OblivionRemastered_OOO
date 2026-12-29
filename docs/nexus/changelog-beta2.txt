@@ -1,0 +1,9 @@
+The droppable torch works as intended when you draw a two-handed weapon, or a weapon with a shield.
+OOO's added script magic effects have their own names and icons in the menus.
+More script messages and menus show without the [NL] tag, for example after the death of Eregor.
+168 weapons, staves, robes and other items have a SyncMap model and an icon now. Most of them are from the Shivering Isles.
+More chests sit flat on solid surfaces: 47 chests, barrels and other containers in 10 dungeons.
+Objects that OOO removed are actually gone again: more than 70 objects in the OOO dungeons.
+A crash in the console is fixed. This is a base game engine bug, and RAX now prevents it.
+New optional patch for Balanced Unleveled Rewards.
+Full release notes: https://github.com/devakm/OblivionRemastered_OOO/releases/tag/beta2
