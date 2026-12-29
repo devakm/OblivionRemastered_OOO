@@ -19,8 +19,9 @@ The virus scan says "Safe to use", and Beta2 can be downloaded. Beta1 is in *Old
 **Page text checked again on 2026-12-29:** the public page equals `page.bbcode`, with the steps for the Standard Edition with Vortex and with
 Mod Organizer 2.
 
-**beta2.1 (2026-12-29), the file is on Nexus:** a patch with one file. The user uploaded `dist/nexus/OOORF_beta2.1_patch.7z` (the same bytes as `dist/beta2.1.7z`, SHA-256 `75739a3f64d1d140`) at 13:45, under **Miscellaneous files**, name
+**beta2.1 (2026-12-29), the file is on Nexus:** a patch with one file. The user uploaded `dist/nexus/OOORF_beta2.1_patch.7z` (the same bytes as `dist/beta2.1.7z`, SHA-256 `75739a3f64d1d140`) at 13:45. It is under **Optional files** (user, 2026-12-29), and the debugging tools are under **Miscellaneous files** since then. Name
 "OOORF Beta2.1 Patch", version `beta2.1`. The page version is `beta2.1` too. `OOORF_beta2.7z` stays the main file. The texts name the file, not its category.
+Page text and changelog are online and checked on the public page (2026-12-29, 14:10). The changelog is on the edit page `edit/documents`. A closed row on the Files tab hides the download buttons: open it before you say that they are missing.
 
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
@@ -44,7 +45,7 @@ The user signs in, uploads the main file and publishes. An agent can do the rest
 2. **Main file:** the user adds it on the page's *Files* step, category Main, display name `OOORF <tag>`, **version `<tag>`**. The
    browser tools of an agent stop at 10 MB, so an agent cannot upload it. The beta1 upload was saved as version "1", and
    Nexus copied that to the page: check the page version after each upload.
-3. **Debugging tools:** optional file, with "not needed to play" in the name. Move the old file to *Old files*.
+3. **Debugging tools:** miscellaneous file, below a patch in *Optional*, with "not needed to play" in the name. Move the old file to *Old files*.
 4. **Requirements of the main file:** UE4SS (the file "UE4SS new"), MagicLoader 2, and the **Steam** file of TesSyncMapInjector. Never the Game Pass file.
    They belong to the file, not to the page, and a new file starts with none (Beta2, 2026-12-28). Set them again for each main file, in the user's
    Chrome: `https://www.nexusmods.com/games/oblivionremastered/mods/5928/edit/requirements`, *Add requirement*:
