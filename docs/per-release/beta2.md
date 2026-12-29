@@ -175,10 +175,10 @@ The patch is in `Data/OptionalPatches`. You need the patch only if you use Balan
 ### Known issues
 
 - **Crash at the end of a loading screen:** this crash happens most often in the first few loads
-  after you install new map files. The crash is older than beta1, and beta2 does not fix it.
-  We have not seen this crash since beta1, but we do not know the reason. It could be the smaller
-  number of pak files (97 in alpha93, 3 since beta1), or that we removed the test mods `Begone` and
-  `OOO_REFRFix` from our setup, or that recent builds changed other kinds of things.
+  after you install new map files. The crash was routine for our alpha versions. We have not seen this
+  crash since beta1, but the reason is not clear. It can be the smaller number of pak files (3 sets
+  since beta1, 97 in alpha93), the removal of the test mods `Begone` and `OOO_REFRFix` from our
+  setup, or the different kind of changes in recent builds.
 - **Strid River and West Kvatch camps:** one or two rangers float a little above their bedrolls when
   they sleep.
 - **Blood Golem:** after a hit, a fire-and-shock vapour can stay around the golem for up to a minute,
