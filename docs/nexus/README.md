@@ -16,6 +16,9 @@ for beta1 [`../beta1-release-record.md`](../beta1-release-record.md).
 The three requirements of the Beta2 file were added at 19:12, equal to Beta1.
 The virus scan says "Safe to use", and Beta2 can be downloaded. Beta1 is in *Old files*.
 
+**Not pasted yet (2026-12-28):** the steps for the Standard Edition with Vortex and with Mod Organizer 2. The live page still tells
+players to move `AltarDeluxe.esp` to the end of the list. After you paste `page.bbcode`, delete this paragraph.
+
 The pictures and the tools that make them are local, in `work/nexus_page/` (not in git):
 
 - `tools/prep_images.py` makes the page pictures, the banners and the gallery crops. Its tables name the original and the crop of each picture.
